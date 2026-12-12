@@ -118,7 +118,7 @@ public struct GlowHomeScreen: View {
             Spacer()
 
             VStack(spacing: 2) {
-                Text("YDS & YÖKDİL")
+                Text("YÖKDİL")
                     .font(.system(size: 13, weight: .bold, design: .rounded))
                     .foregroundStyle(AppTheme.Colors.primary700)
                     .tracking(1.2)
@@ -229,7 +229,7 @@ public struct GlowHomeScreen: View {
 
                     notificationRow(
                         icon: "clock.badge.checkmark",
-                        title: "YDS İlkbahar Sınavı Geri Sayımı",
+                        title: "e-YÖKDİL Sınavı Geri Sayımı",
                         subtitle: "Sınava 47 gün kaldı. Haftalık deneme sınavın seni bekliyor.",
                         timeAgo: "Dün"
                     )
@@ -294,7 +294,7 @@ public struct GlowHomeScreen: View {
                         )
 
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("YDS & YÖKDİL Adayı")
+                        Text("YÖKDİL Adayı")
                             .font(AppTheme.Typography.titleLarge)
                             .foregroundStyle(AppTheme.Colors.neutral900)
                         Text("Hedef: 85.00 • Sağlık Bilimleri")

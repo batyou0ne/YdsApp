@@ -1,6 +1,6 @@
 import Foundation
 
-/// 36 Adet (Sağlık: 12, Fen: 12, Sosyal: 12) 3 Boyutlu Akademik Kelime, Zorunlu Edat ve YDS İkizleri Paketi
+/// 36 Adet (Sağlık: 12, Fen: 12, Sosyal: 12) 3 Boyutlu Akademik Kelime, Zorunlu Edat ve YÖKDİL İkizleri Paketi
 public enum Vocab3DSeedData {
     public static let allCards: [Vocab3DCard] = healthCards + naturalCards + socialCards
 

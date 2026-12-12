@@ -28,7 +28,7 @@ public struct EvaluateVocab3DMasteryUseCase: Sendable {
         }
     }
 
-    /// Kullanıcının ilgili boyuttaki (Anlam / Edat / YDS İkizi) cevabını değerlendirir.
+    /// Kullanıcının ilgili boyuttaki (Anlam / Edat / YÖKDİL İkizi) cevabını değerlendirir.
     public func evaluateAnswer(
         card: Vocab3DCard,
         dimension: VocabQuizDimension,
@@ -99,7 +99,7 @@ public struct EvaluateVocab3DMasteryUseCase: Sendable {
         if isCorrect {
             if fullyLearned {
                 scoreDelta = 0.15
-                feedback = "Tebrikler! '\(card.formattedWithPreposition)' kelimesinin 3 boyutunu da (Anlam + Edat + YDS İkizi) ustalıkla tamamladın (+0.15 puan)!"
+                feedback = "Tebrikler! '\(card.formattedWithPreposition)' kelimesinin 3 boyutunu da (Anlam + Edat + YÖKDİL İkizi) ustalıkla tamamladın (+0.15 puan)!"
             } else {
                 scoreDelta = 0.05
                 feedback = "\(dimension.titleTr) doğrulandı (\(masteredCount)/3 boyut). Tam ustalık için kalan boyutları tamamla (+0.05 puan)."

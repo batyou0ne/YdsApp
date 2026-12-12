@@ -13,7 +13,7 @@ public enum VocabQuizDimension: String, Codable, CaseIterable, Equatable, Sendab
         case .preposition:
             return "2. Boyut: Zorunlu Edat"
         case .synonym:
-            return "3. Boyut: YDS İkizi (Eş Anlam)"
+            return "3. Boyut: YÖKDİL İkizi (Eş Anlam)"
         }
     }
 
@@ -70,7 +70,7 @@ public struct VocabMasteryProgress: Codable, Equatable, Sendable {
     }
 }
 
-/// 3 Boyutlu Kelime, Zorunlu Edat ve YDS İkizleri Paketi
+/// 3 Boyutlu Kelime, Zorunlu Edat ve YÖKDİL İkizleri Paketi
 public struct Vocab3DCard: Identifiable, Codable, Equatable, Sendable {
     public let id: String
     public let headword: String

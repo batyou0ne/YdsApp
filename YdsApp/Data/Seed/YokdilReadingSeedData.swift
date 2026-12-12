@@ -40,7 +40,7 @@ public enum YokdilReadingSeedData {
         return SprintQuestion(
             id: "\(prefix)\(id)",
             category: category,
-            sprintMode: diagnostic ? .diagnosticMiniTest : .readingAndParagraphLab,
+            sprintMode: diagnostic ? .diagnosticMiniTest : (category == .translation ? .translation10SecHunt : .readingAndParagraphLab),
             track: track,
             isDiagnosticOnboarding: diagnostic,
             difficultyBand: band,

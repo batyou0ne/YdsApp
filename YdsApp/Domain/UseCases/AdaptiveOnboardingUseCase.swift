@@ -23,6 +23,9 @@ public struct RunAdaptiveOnboardingDiagnosticUseCase: Sendable {
     private let engine: AdaptiveDiagnosticEngine
     private let scoreCalculator: CalculateEstimatedScoreUseCase
 
+    /// Sınav günü dalgalanmasına karşı önerilen güvenlik payı (puan)
+    public static let examDaySafetyMargin: Double = 5.0
+
     public init(
         engine: AdaptiveDiagnosticEngine = AdaptiveDiagnosticEngine(),
         scoreCalculator: CalculateEstimatedScoreUseCase = CalculateEstimatedScoreUseCase()
@@ -87,14 +90,23 @@ public struct RunAdaptiveOnboardingDiagnosticUseCase: Sendable {
     ) -> AdaptiveOnboardingEvaluation {
         let outcome = engine.finalize(session: session, declaredBaseline: declaredBaseline)
         let score = outcome.estimatedScore
-        let effectiveTarget = min(100.0, max(targetScore, score + 10.0))
+        // YÖKDİL hedefi kullanıcının amacından (lisansüstü, doçentlik, kadro…) gelir; ölçüm yüksek çıksa da hedef ezilmez.
+        let effectiveTarget = min(100.0, max(0.0, targetScore))
         let needed = scoreCalculator.roundToQuarterPoint(max(0.0, effectiveTarget - score))
         let weakest = outcome.weakestTwoCategories
         let weakNames = weakest.map(\.shortTitleTr).joined(separator: " ve ")
+        let safetyMargin = Self.examDaySafetyMargin
 
         let headline: String
         let detail: String
-        if outcome.confidenceLevel == .low {
+        if needed <= 0 {
+            headline = "Hedefin şu an cepte görünüyor. Sırada güvenlik payı var: \(weakNames)"
+            detail = String(
+                format: "Ölçülen tahmini puanın %.2f, hedefin %.2f. Sınav günü dalgalanmasına karşı en az +%.2f puanlık güvenlik payı (%.2f) bırakmanı öneriyoruz; günlük reçeten bu payı korumak için hazır.",
+                locale: Locale(identifier: "en_US_POSIX"),
+                score, effectiveTarget, safetyMargin, min(100.0, effectiveTarget + safetyMargin)
+            )
+        } else if outcome.confidenceLevel == .low {
             headline = "İlk adımda odaklanacağımız alanlar: \(weakNames)"
             detail = String(
                 format: "Başlangıç tahmini puanın %.2f. Birkaç gün çalışınca puanını netleştireceğiz. Hedefin %.2f için +%.2f puanlık yol var; günlük reçeten bunun için hazır.",

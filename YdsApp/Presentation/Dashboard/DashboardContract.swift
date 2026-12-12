@@ -42,6 +42,9 @@ public struct DashboardViewState: Equatable, Sendable {
     public let checkInEligibility: CheckInEligibility
     public let latestCheckInReport: CheckInReport?
     public let isWeeklyCheckInSheetPresented: Bool
+    public let isMockExamPresented: Bool
+    /// Alanına göre en yakın e-YÖKDİL oturumu (Domain'de hesaplanır)
+    public let examCountdown: YokdilExamCountdownUseCase.Countdown?
 
     public init(
         profile: UserStudyProfile = UserStudyProfile(hasCompletedOnboarding: true),
@@ -62,7 +65,9 @@ public struct DashboardViewState: Equatable, Sendable {
         recentScoreEvents: [ScoreEvent] = [],
         checkInEligibility: CheckInEligibility = CheckInEligibility(isEligible: true),
         latestCheckInReport: CheckInReport? = nil,
-        isWeeklyCheckInSheetPresented: Bool = false
+        isWeeklyCheckInSheetPresented: Bool = false,
+        isMockExamPresented: Bool = false,
+        examCountdown: YokdilExamCountdownUseCase.Countdown? = nil
     ) {
         self.profile = profile
         self.reportCard = reportCard
@@ -75,6 +80,24 @@ public struct DashboardViewState: Equatable, Sendable {
         self.checkInEligibility = checkInEligibility
         self.latestCheckInReport = latestCheckInReport
         self.isWeeklyCheckInSheetPresented = isWeeklyCheckInSheetPresented
+        self.isMockExamPresented = isMockExamPresented
+        self.examCountdown = examCountdown
+    }
+
+    /// Geri sayım: takvimden gelen gün, yoksa profildeki manuel değer
+    public var daysRemainingUntilExam: Int {
+        examCountdown?.daysRemaining ?? profile.daysRemainingUntilExam
+    }
+
+    public var examSessionTitleTr: String {
+        examCountdown?.session.titleTr ?? "YÖKDİL"
+    }
+
+    /// Hedefe ulaşmak için günlük gereken puan artışı (örn. "+0.09 puan/gün")
+    public var requiredDailyGainTr: String? {
+        guard let countdown = examCountdown else { return nil }
+        let gain = countdown.requiredDailyGain(currentScore: profile.currentEstimatedScore, targetScore: profile.targetScore)
+        return gain > 0 ? String(format: "+%.2f puan/gün", gain) : nil
     }
 
     public var formattedCurrentScore: String {
@@ -166,4 +189,6 @@ public enum DashboardUiEvent: Sendable {
     case restartOnboardingDiagnostic
     case openWeeklyCheckIn
     case dismissWeeklyCheckIn
+    case openMockExam
+    case dismissMockExam
 }

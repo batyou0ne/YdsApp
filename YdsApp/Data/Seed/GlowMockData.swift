@@ -41,7 +41,7 @@ public enum GlowMockData {
         BannerSlide(
             id: "slide_2",
             badgeText: "Sınav Sayacı",
-            title: "YDS İlkbahar Sınavına 47 Gün Kaldı\nÖzel Deneme Sınavını Başlat",
+            title: "e-YÖKDİL Sınavına 47 Gün Kaldı\nÖzel Deneme Sınavını Başlat",
             ctaText: "Denemeye Başla",
             targetRoute: "mock_exam",
             artworkSymbol: "timer"
@@ -69,7 +69,7 @@ public enum GlowMockData {
             instructorName: "Akademik Sınav Enstitüsü",
             instructorSubtitle: "Resmî İçerik • Dr. Ayhan Demir",
             isFollowingInstructor: true,
-            summaryTr: "YDS ve YÖKDİL'de her yıl en az 4-6 soruda doğrudan veya dolaylı test edilen 'which, who, whom, whose, that, preposition + which' yapılarının akademik makale düzeyinde pratik analizi.",
+            summaryTr: "YÖKDİL'de her yıl en az 4-6 soruda doğrudan veya dolaylı test edilen 'which, who, whom, whose, that, preposition + which' yapılarının akademik makale düzeyinde pratik analizi.",
             examTipsTr: [
                 "Virgülden sonra ASLA 'that' gelmez; non-defining yapılarda 'which' veya 'who' aranmalıdır.",
                 "'whose' sonrasında daima eksiz ve yalın bir isim bulunmalıdır.",
@@ -215,7 +215,7 @@ public enum GlowMockData {
         )
     ]
 
-    // MARK: - 20 Özgün YDS/YÖKDİL Soru Modeli
+    // MARK: - 20 Özgün YÖKDİL Soru Modeli
     public struct MockQuizQuestion: Identifiable, Sendable {
         public let id: String
         public let questionText: String

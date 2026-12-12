@@ -11,7 +11,7 @@ public enum OnboardingStep: Int, CaseIterable, Equatable, Sendable {
     public var stepTitleTr: String {
         switch self {
         case .step1ExamAndTrack:
-            return "Adım 1/5 • Hedef Sınav ve Akademik Alan"
+            return "Adım 1/5 • YÖKDİL Alanı ve Amacın"
         case .step2ScoreAndTimeGoal:
             return "Adım 2/5 • Puan ve Zaman Hedefi"
         case .step3DiagnosticTest:
@@ -105,6 +105,9 @@ public struct OnboardingViewState: Equatable, Sendable {
     public let selectedSubscriptionTier: SubscriptionTier
     public let isCompleted: Bool
 
+    /// YÖKDİL'e giriş amacı (hedef puan ön ayarını belirler)
+    public let selectedGoal: YokdilGoal?
+
     public init(
         currentStep: OnboardingStep = .step1ExamAndTrack,
         selectedExam: ExamType = .yokdil,
@@ -130,8 +133,10 @@ public struct OnboardingViewState: Equatable, Sendable {
         diagnosticResult: EvaluateDiagnosticTestUseCase.DiagnosticEvaluationResult? = nil,
         previewPrescription: DailyPrescription? = nil,
         selectedSubscriptionTier: SubscriptionTier = .proAnnual,
-        isCompleted: Bool = false
+        isCompleted: Bool = false,
+        selectedGoal: YokdilGoal? = nil
     ) {
+        self.selectedGoal = selectedGoal
         self.currentStep = currentStep
         self.selectedExam = selectedExam
         self.selectedTrack = selectedTrack
@@ -239,6 +244,7 @@ public enum OnboardingUiEvent: Sendable {
     case onAppear
     case selectExam(ExamType)
     case selectTrack(AcademicTrack)
+    case selectGoal(YokdilGoal)
     case updateDeclaredBaselineScore(Double)
     case updateTargetScore(Double)
     case updateDaysRemaining(Int)

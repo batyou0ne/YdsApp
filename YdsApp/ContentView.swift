@@ -2,7 +2,7 @@
 //  ContentView.swift
 //  YdsApp
 //
-//  Glow Nature Tasarım Sistemi ve YDS/YÖKDİL Çalışma Platformu Ana Kabuğu
+//  Glow Nature Tasarım Sistemi ve YÖKDİL Çalışma Platformu Ana Kabuğu
 //
 
 import Combine
@@ -151,7 +151,7 @@ public struct ContentView: View {
     }
 
     public var body: some View {
-        GlowAppShellView()
+        RootContainerView(container: container)
     }
 }
 

@@ -39,12 +39,15 @@ public struct DashboardScreen: View {
                     todayDeltaText: state.formattedTodayDelta,
                     examTitle: state.profile.targetExam.displayName,
                     trackTitle: state.profile.academicTrack.shortTitleTr,
-                    daysRemaining: state.profile.daysRemainingUntilExam,
+                    daysRemaining: state.daysRemainingUntilExam,
                     streakDays: state.profile.streakDays,
                     gaugeFraction: state.gaugeProgressFraction
                 )
 
-                // 2. Haftalık Check-In Kartı
+                // 2. e-YÖKDİL Geri Sayım + Deneme Kartı
+                yokdilMockExamCard(state: state)
+
+                // 3. Haftalık Check-In Kartı
                 weeklyCheckInCard(state: state)
 
                 // 3. Akademik Alan Filtre Çubuğu (Sağlık / Fen / Sosyal / Genel)
@@ -53,7 +56,7 @@ public struct DashboardScreen: View {
                 // 4. Günün 15 Dakikalık Reçetesi (14 Adım + %50 Freemium Kilidi)
                 dailyPrescriptionCard(state: state)
 
-                // 5. Soru Tipi Karnesi (80 Soruluk YDS/YÖKDİL Ağırlıklı)
+                // 5. Soru Tipi Karnesi (80 Soruluk YÖKDİL Ağırlıklı)
                 ScoreReportCardView(reportCard: state.reportCard)
             }
             .padding(18)
@@ -69,6 +72,14 @@ public struct DashboardScreen: View {
             )
         ) {
             WeeklyCheckInScreen(viewModel: WeeklyCheckInViewModel(container: container))
+        }
+        .fullScreenCover(
+            isPresented: Binding(
+                get: { state.isMockExamPresented },
+                set: { if !$0 { viewModel.onEvent(.dismissMockExam) } }
+            )
+        ) {
+            YokdilMockExamScreen(viewModel: YokdilMockExamViewModel(container: container))
         }
         .sheet(
             isPresented: Binding(
@@ -95,7 +106,7 @@ public struct DashboardScreen: View {
     private func topStatusHeader(state: DashboardViewState) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text("YDS & YÖKDİL Strateji Merkezi")
+                Text("YÖKDİL Strateji Merkezi")
                     .font(.title3.weight(.heavy))
                     .foregroundStyle(AppTheme.textPrimary)
                 Text(state.freeTierGatingSubtitleTr)
@@ -141,7 +152,7 @@ public struct DashboardScreen: View {
     private func academicTrackFilterBar(state: DashboardViewState) -> some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 10) {
-                ForEach(AcademicTrack.allCases, id: \.self) { track in
+                ForEach(AcademicTrack.yokdilTracks, id: \.self) { track in
                     let isSelected = state.profile.academicTrack == track
                     Button {
                         viewModel.onEvent(.selectAcademicTrackFilter(track))
@@ -289,6 +300,55 @@ public struct DashboardScreen: View {
                 .stroke(AppTheme.borderSubtle, lineWidth: 1)
         )
         .clipShape(RoundedRectangle(cornerRadius: 20))
+    }
+
+    private func yokdilMockExamCard(state: DashboardViewState) -> some View {
+        Button {
+            viewModel.onEvent(.openMockExam)
+        } label: {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(alignment: .firstTextBaseline) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(state.examSessionTitleTr)
+                            .font(AppTheme.Typography.caption.weight(.semibold))
+                            .foregroundStyle(AppTheme.Colors.neutral500)
+                        Text("\(state.daysRemainingUntilExam) gün kaldı")
+                            .font(AppTheme.Typography.titleLarge)
+                            .foregroundStyle(AppTheme.Colors.neutral900)
+                    }
+                    Spacer()
+                    if let gain = state.requiredDailyGainTr {
+                        Text(gain)
+                            .font(.system(size: 11, weight: .heavy))
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(AppTheme.Colors.primary100)
+                            .foregroundStyle(AppTheme.Colors.primary700)
+                            .clipShape(Capsule())
+                    }
+                }
+                HStack(spacing: 10) {
+                    Image(systemName: "doc.text.fill")
+                        .foregroundStyle(AppTheme.Colors.primary700)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("YÖKDİL Deneme Sınavı")
+                            .font(AppTheme.Typography.bodyLarge.weight(.bold))
+                            .foregroundStyle(AppTheme.Colors.neutral900)
+                        Text("Gerçek bölüm sırası · 20 / 40 / 80 soru · bölüm karnesi")
+                            .font(AppTheme.Typography.caption)
+                            .foregroundStyle(AppTheme.Colors.neutral500)
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .foregroundStyle(AppTheme.Colors.neutral300)
+                }
+            }
+            .padding(16)
+            .background(AppTheme.Colors.surface)
+            .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.card))
+            .shadow(color: Color.black.opacity(0.05), radius: 6, x: 0, y: 2)
+        }
+        .buttonStyle(.plain)
     }
 
     private func weeklyCheckInCard(state: DashboardViewState) -> some View {

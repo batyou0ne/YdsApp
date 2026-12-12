@@ -16,6 +16,8 @@ public final class DashboardViewModel: ObservableObject {
     private let generatePrescriptionUseCase: GenerateDailyPrescriptionUseCase
     private let checkEntitlementUseCase: CheckEntitlementUseCase
     private let checkInEligibilityUseCase: CheckInEligibilityUseCase
+    private let examCalendarRepository: any ExamCalendarRepository
+    private let countdownUseCase: YokdilExamCountdownUseCase
     private let onRequestOnboardingReset: (@Sendable () -> Void)?
 
     public init(
@@ -34,6 +36,8 @@ public final class DashboardViewModel: ObservableObject {
         self.generatePrescriptionUseCase = container.generateDailyPrescriptionUseCase
         self.checkEntitlementUseCase = container.checkEntitlementUseCase
         self.checkInEligibilityUseCase = container.checkInEligibilityUseCase
+        self.examCalendarRepository = container.examCalendarRepository
+        self.countdownUseCase = container.yokdilExamCountdownUseCase
         self.onRequestOnboardingReset = onRequestOnboardingReset
     }
 
@@ -77,6 +81,13 @@ public final class DashboardViewModel: ObservableObject {
 
         case .dismissWeeklyCheckIn:
             updateState(isWeeklyCheckInSheetPresented: false)
+            Task { await refreshDashboardData() }
+
+        case .openMockExam:
+            updateState(isMockExamPresented: true)
+
+        case .dismissMockExam:
+            updateState(isMockExamPresented: false)
             Task { await refreshDashboardData() }
 
         case .restartOnboardingDiagnostic:
@@ -127,13 +138,17 @@ public final class DashboardViewModel: ObservableObject {
             lastReportDate: latestCheckIn?.date
         )
 
+        let sessions = await examCalendarRepository.getUpcomingSessions()
+        let countdown = countdownUseCase.execute(sessions: sessions, track: profile.academicTrack, now: Date())
+
         updateState(
             profile: profile,
             reportCard: reportCard,
             dailyPrescription: prescription,
             recentScoreEvents: events,
             checkInEligibility: eligibility,
-            latestCheckInReport: .some(latestCheckIn)
+            latestCheckInReport: .some(latestCheckIn),
+            examCountdown: .some(countdown)
         )
     }
 
@@ -144,7 +159,7 @@ public final class DashboardViewModel: ObservableObject {
         ) {
             updateState(
                 isPaywallPresented: true,
-                paywallTriggerReasonTr: "Ücretsiz kullanıcılar günlük 14 adımlık reçetenin ilk 7 adımını (%50) tamamlayabilir. \(step.stepIndex). adıma (\(step.titleTr)) geçmek ve günde +0.55 puana kadar kazanmak için YDS Pro'yu aç."
+                paywallTriggerReasonTr: "Ücretsiz kullanıcılar günlük 14 adımlık reçetenin ilk 7 adımını (%50) tamamlayabilir. \(step.stepIndex). adıma (\(step.titleTr)) geçmek ve günde +0.55 puana kadar kazanmak için YÖKDİL Pro'yu aç."
             )
             return
         }
@@ -206,7 +221,7 @@ public final class DashboardViewModel: ObservableObject {
             !checkEntitlementUseCase.canSwitchAcademicTrackFilter(tier: state.profile.subscriptionTier) {
             updateState(
                 isPaywallPresented: true,
-                paywallTriggerReasonTr: "YÖKDİL Sağlık, Fen ve Sosyal Bilimler alan filtreleri arasında sınırsız geçiş yapmak için YDS Pro'ya yükselt."
+                paywallTriggerReasonTr: "YÖKDİL Sağlık, Fen ve Sosyal Bilimler alan filtreleri arasında sınırsız geçiş yapmak için YÖKDİL Pro'ya yükselt."
             )
             return
         }
@@ -267,7 +282,9 @@ public final class DashboardViewModel: ObservableObject {
         recentScoreEvents: [ScoreEvent]? = nil,
         checkInEligibility: CheckInEligibility? = nil,
         latestCheckInReport: CheckInReport?? = nil,
-        isWeeklyCheckInSheetPresented: Bool? = nil
+        isWeeklyCheckInSheetPresented: Bool? = nil,
+        isMockExamPresented: Bool? = nil,
+        examCountdown: YokdilExamCountdownUseCase.Countdown?? = nil
     ) {
         state = DashboardViewState(
             profile: profile ?? state.profile,
@@ -280,7 +297,9 @@ public final class DashboardViewModel: ObservableObject {
             recentScoreEvents: recentScoreEvents ?? state.recentScoreEvents,
             checkInEligibility: checkInEligibility ?? state.checkInEligibility,
             latestCheckInReport: latestCheckInReport != nil ? latestCheckInReport! : state.latestCheckInReport,
-            isWeeklyCheckInSheetPresented: isWeeklyCheckInSheetPresented ?? state.isWeeklyCheckInSheetPresented
+            isWeeklyCheckInSheetPresented: isWeeklyCheckInSheetPresented ?? state.isWeeklyCheckInSheetPresented,
+            isMockExamPresented: isMockExamPresented ?? state.isMockExamPresented,
+            examCountdown: examCountdown != nil ? examCountdown! : state.examCountdown
         )
     }
 }

@@ -81,56 +81,20 @@ public struct OnboardingScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Hedef Sınavını ve Akademik Alanını Seç")
+                    Text("YÖKDİL Alanını ve Amacını Seç")
                         .font(.title2.weight(.heavy))
                         .foregroundStyle(AppTheme.textPrimary)
-                    Text("Cümle Röntgenleri, 3 boyutlu kelime paketleri ve Mikro-Sprint soruları seçtiğin alana göre filtrelenir.")
+                    Text("Okuma parçaları, kelime paketleri ve deneme sınavları seçtiğin alan kitapçığına (Fen / Sağlık / Sosyal) göre hazırlanır.")
                         .font(.subheadline)
                         .foregroundStyle(AppTheme.textSecondary)
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("1. Hangi Sınava Hazırlanıyorsun?")
+                    Text("1. YÖKDİL Alan Kitapçığın")
                         .font(.subheadline.weight(.bold))
                         .foregroundStyle(AppTheme.textPrimary)
 
-                    ForEach(ExamType.allCases, id: \.self) { exam in
-                        let isSelected = state.selectedExam == exam
-                        Button {
-                            viewModel.onEvent(.selectExam(exam))
-                        } label: {
-                            HStack {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(exam.displayName)
-                                        .font(.headline.weight(.bold))
-                                        .foregroundStyle(AppTheme.textPrimary)
-                                    Text(exam.subtitleTr)
-                                        .font(.caption)
-                                        .foregroundStyle(AppTheme.textSecondary)
-                                }
-                                Spacer()
-                                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                                    .font(.title3)
-                                    .foregroundStyle(isSelected ? AppTheme.emeraldSuccess : AppTheme.textSecondary)
-                            }
-                            .padding(14)
-                            .background(AppTheme.surfaceCard)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 14)
-                                    .stroke(isSelected ? AppTheme.emeraldSuccess : AppTheme.borderSubtle, lineWidth: isSelected ? 2 : 1)
-                            )
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("2. Akademik Alan Filtresi (YÖKDİL & YDS)")
-                        .font(.subheadline.weight(.bold))
-                        .foregroundStyle(AppTheme.textPrimary)
-
-                    ForEach(AcademicTrack.allCases, id: \.self) { track in
+                    ForEach(AcademicTrack.yokdilTracks, id: \.self) { track in
                         let isSelected = state.selectedTrack == track
                         Button {
                             viewModel.onEvent(.selectTrack(track))
@@ -165,6 +129,43 @@ public struct OnboardingScreen: View {
                         }
                         .buttonStyle(.plain)
                     }
+                }
+
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("2. YÖKDİL Puanına Neden İhtiyacın Var?")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(AppTheme.textPrimary)
+
+                    ForEach(YokdilGoal.allCases, id: \.self) { goal in
+                        let isSelected = state.selectedGoal == goal
+                        Button {
+                            viewModel.onEvent(.selectGoal(goal))
+                        } label: {
+                            HStack {
+                                Text(goal.titleTr)
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(AppTheme.textPrimary)
+                                Spacer()
+                                Text(String(format: "Hedef %.0f", goal.suggestedTargetScore))
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(isSelected ? AppTheme.emeraldSuccess : AppTheme.textSecondary)
+                                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                                    .foregroundStyle(isSelected ? AppTheme.emeraldSuccess : AppTheme.textSecondary)
+                            }
+                            .padding(12)
+                            .background(AppTheme.surfaceCard)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 14)
+                                    .stroke(isSelected ? AppTheme.emeraldSuccess : AppTheme.borderSubtle, lineWidth: isSelected ? 2 : 1)
+                            )
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    Text(YokdilGoal.masters.disclaimerTr)
+                        .font(.caption2)
+                        .foregroundStyle(AppTheme.textSecondary)
                 }
 
                 Button {

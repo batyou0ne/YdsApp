@@ -367,6 +367,7 @@ public struct AppDependencyContainer: Sendable {
     public let sprintQuestionRepository: any SprintQuestionRepository
     public let mistakeVaultRepository: any MistakeVaultRepository
     public let weeklyCheckInRepository: any WeeklyCheckInRepository
+    public let examCalendarRepository: any ExamCalendarRepository
 
     public let calculateEstimatedScoreUseCase: CalculateEstimatedScoreUseCase
     public let evaluateVocab3DMasteryUseCase: EvaluateVocab3DMasteryUseCase
@@ -378,6 +379,9 @@ public struct AppDependencyContainer: Sendable {
     public let evaluateWeeklyCheckInUseCase: EvaluateWeeklyCheckInUseCase
     public let checkInEligibilityUseCase: CheckInEligibilityUseCase
     public let checkInReminderPolicy: CheckInReminderPolicy
+    public let buildYokdilMockExamUseCase: BuildYokdilMockExamUseCase
+    public let evaluateYokdilMockExamUseCase: EvaluateYokdilMockExamUseCase
+    public let yokdilExamCountdownUseCase: YokdilExamCountdownUseCase
 
     public init(
         userStudyRepository: any UserStudyRepository = DefaultUserStudyRepository(),
@@ -386,6 +390,7 @@ public struct AppDependencyContainer: Sendable {
         sprintQuestionRepository: any SprintQuestionRepository = DefaultSprintQuestionRepository(),
         mistakeVaultRepository: any MistakeVaultRepository = DefaultMistakeVaultRepository(),
         weeklyCheckInRepository: any WeeklyCheckInRepository = DefaultWeeklyCheckInRepository(),
+        examCalendarRepository: any ExamCalendarRepository = DefaultExamCalendarRepository(),
         runAdaptiveOnboardingDiagnosticUseCase: RunAdaptiveOnboardingDiagnosticUseCase = RunAdaptiveOnboardingDiagnosticUseCase(
             engine: AdaptiveDiagnosticEngine(randomness: SystemRandomnessProvider())
         )
@@ -396,6 +401,7 @@ public struct AppDependencyContainer: Sendable {
         self.sprintQuestionRepository = sprintQuestionRepository
         self.mistakeVaultRepository = mistakeVaultRepository
         self.weeklyCheckInRepository = weeklyCheckInRepository
+        self.examCalendarRepository = examCalendarRepository
 
         self.calculateEstimatedScoreUseCase = CalculateEstimatedScoreUseCase()
         self.evaluateVocab3DMasteryUseCase = EvaluateVocab3DMasteryUseCase()
@@ -407,5 +413,8 @@ public struct AppDependencyContainer: Sendable {
         self.evaluateWeeklyCheckInUseCase = EvaluateWeeklyCheckInUseCase()
         self.checkInEligibilityUseCase = CheckInEligibilityUseCase()
         self.checkInReminderPolicy = CheckInReminderPolicy()
+        self.buildYokdilMockExamUseCase = BuildYokdilMockExamUseCase()
+        self.evaluateYokdilMockExamUseCase = EvaluateYokdilMockExamUseCase()
+        self.yokdilExamCountdownUseCase = YokdilExamCountdownUseCase()
     }
 }

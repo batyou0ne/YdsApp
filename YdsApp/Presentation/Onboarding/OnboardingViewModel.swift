@@ -80,6 +80,11 @@ public final class OnboardingViewModel: ObservableObject {
         case .selectTrack(let track):
             updateState(selectedTrack: track)
 
+        case .selectGoal(let goal):
+            // Hedef puan amaç ön ayarına çekilir; mevcut puan beyanından en az 5 puan yukarıda tutulur
+            let target = min(100.0, max(goal.suggestedTargetScore, state.declaredBaselineScore + 5.0))
+            updateState(targetScore: target, selectedGoal: .some(goal))
+
         case .updateDeclaredBaselineScore(let baseline):
             let rounded = (baseline * 4.0).rounded() / 4.0
             let adjustedTarget = max(state.targetScore, min(100.0, rounded + 10.0))
@@ -608,7 +613,8 @@ public final class OnboardingViewModel: ObservableObject {
         diagnosticResult: EvaluateDiagnosticTestUseCase.DiagnosticEvaluationResult?? = nil,
         previewPrescription: DailyPrescription?? = nil,
         selectedSubscriptionTier: SubscriptionTier? = nil,
-        isCompleted: Bool? = nil
+        isCompleted: Bool? = nil,
+        selectedGoal: YokdilGoal?? = nil
     ) {
         state = OnboardingViewState(
             currentStep: currentStep ?? state.currentStep,
@@ -635,7 +641,8 @@ public final class OnboardingViewModel: ObservableObject {
             diagnosticResult: diagnosticResult ?? state.diagnosticResult,
             previewPrescription: previewPrescription ?? state.previewPrescription,
             selectedSubscriptionTier: selectedSubscriptionTier ?? state.selectedSubscriptionTier,
-            isCompleted: isCompleted ?? state.isCompleted
+            isCompleted: isCompleted ?? state.isCompleted,
+            selectedGoal: selectedGoal ?? state.selectedGoal
         )
     }
 }

@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// 3 Boyutlu Kelime, Zorunlu Edat ve YDS İkizleri Kart Görünümü
-/// KURAL: `card.isFullyLearned` yalnızca Domain modeli üzerinden okunur; 3 boyut (Anlam, Zorunlu Edat, YDS İkizi) ayrı ayrı rozetlerle gösterilir.
+/// 3 Boyutlu Kelime, Zorunlu Edat ve YÖKDİL İkizleri Kart Görünümü
+/// KURAL: `card.isFullyLearned` yalnızca Domain modeli üzerinden okunur; 3 boyut (Anlam, Zorunlu Edat, YÖKDİL İkizi) ayrı ayrı rozetlerle gösterilir.
 public struct Vocab3DCardView: View {
     public let card: Vocab3DCard
     public let onSelectDimensionQuiz: (VocabQuizDimension) -> Void
@@ -91,7 +91,7 @@ public struct Vocab3DCardView: View {
                 )
 
                 dimensionStatusBadge(
-                    title: "3. YDS İkizi",
+                    title: "3. YÖKDİL İkizi",
                     isMastered: card.masteryProgress.isSynonymMastered,
                     accentColor: AppTheme.amberMainVerb,
                     dimension: .synonym
@@ -240,7 +240,7 @@ public struct Vocab3DCardView: View {
     private var dimensionThreeTwinsCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("3. BOYUT • YDS İKİZLERİ (EŞ ANLAM & PARAGRAF EŞLEŞTİRME)")
+                Text("3. BOYUT • YÖKDİL İKİZLERİ (EŞ ANLAM & PARAGRAF EŞLEŞTİRME)")
                     .font(.system(size: 10, weight: .heavy))
                     .foregroundStyle(AppTheme.amberMainVerb)
                 Spacer()

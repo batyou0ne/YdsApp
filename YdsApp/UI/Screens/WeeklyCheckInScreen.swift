@@ -137,7 +137,7 @@ public struct WeeklyCheckInScreen: View {
                     ruleRow(
                         icon: "list.number",
                         title: "15 Stratejik Soru",
-                        subtitle: "YDS/YÖKDİL soru dağılımına tam oranlı: Kelime, Edat, Bağlaç, Tense, Çeviri, Cümle Tamamlama, Cloze ve Paragraf."
+                        subtitle: "YÖKDİL soru dağılımına tam oranlı: Kelime, Edat, Bağlaç, Tense, Çeviri, Cümle Tamamlama, Cloze ve Paragraf."
                     )
                     ruleRow(
                         icon: "timer",

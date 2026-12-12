@@ -114,3 +114,17 @@ final class YokdilFormatTests: XCTestCase {
         XCTAssertGreaterThan(YokdilGoal.academicStaff.suggestedTargetScore, YokdilGoal.masters.suggestedTargetScore)
     }
 }
+
+final class YokdilGoalTargetTests: XCTestCase {
+    func testMeasuredScoreAboveGoalDoesNotOverrideUserTarget() {
+        let useCase = RunAdaptiveOnboardingDiagnosticUseCase()
+        let session = useCase.startSession(declaredBaseline: 80)
+        let evaluation = useCase.finalize(
+            session: session, declaredBaseline: 80, targetExam: .yokdil,
+            academicTrack: .healthSciences, targetScore: 55, daysRemaining: 90
+        )
+        XCTAssertEqual(evaluation.result.calibratedProfile.targetScore, 55)
+        XCTAssertGreaterThan(evaluation.result.calibratedProfile.currentEstimatedScore, 55)
+        XCTAssertTrue(evaluation.result.diagnosticDetailNoteTr.contains("güvenlik payı"))
+    }
+}

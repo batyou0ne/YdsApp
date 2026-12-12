@@ -55,17 +55,30 @@ public enum GlowNavTab: Int, CaseIterable, Identifiable, Sendable {
     }
 }
 
-/// Ekranın altından 12–16px yukarıda yüzen, tam pill, beyaz, yumuşak gölgeli, seçilince genişleyen pill navigasyon barı
-public struct FloatingBottomNav: View {
-    @Binding public var selectedTab: GlowNavTab
+/// Yüzen navigasyon barında gösterilebilecek sekme tipi
+public protocol FloatingNavTab: CaseIterable, Hashable, Identifiable where AllCases: RandomAccessCollection {
+    var navTitleTr: String { get }
+    var navFilledIcon: String { get }
+    var navOutlineIcon: String { get }
+}
 
-    public init(selectedTab: Binding<GlowNavTab>) {
+extension GlowNavTab: FloatingNavTab {
+    public var navTitleTr: String { titleTr }
+    public var navFilledIcon: String { iconSystemName }
+    public var navOutlineIcon: String { outlineIconName }
+}
+
+/// Ekranın altından 12–16px yukarıda yüzen, tam pill, beyaz, yumuşak gölgeli, seçilince genişleyen pill navigasyon barı
+public struct FloatingBottomNav<Tab: FloatingNavTab>: View {
+    @Binding public var selectedTab: Tab
+
+    public init(selectedTab: Binding<Tab>) {
         self._selectedTab = selectedTab
     }
 
     public var body: some View {
         HStack(spacing: 4) {
-            ForEach(GlowNavTab.allCases) { tab in
+            ForEach(Array(Tab.allCases)) { tab in
                 let isSelected = selectedTab == tab
                 Button {
                     withAnimation(AppTheme.pillTransitionAnimation) {
@@ -73,12 +86,12 @@ public struct FloatingBottomNav: View {
                     }
                 } label: {
                     HStack(spacing: 8) {
-                        Image(systemName: isSelected ? tab.iconSystemName : tab.outlineIconName)
+                        Image(systemName: isSelected ? tab.navFilledIcon : tab.navOutlineIcon)
                             .font(.system(size: 20, weight: isSelected ? .bold : .medium))
                             .foregroundStyle(isSelected ? AppTheme.Colors.primary700 : AppTheme.Colors.neutral700)
 
                         if isSelected {
-                            Text(tab.titleTr)
+                            Text(tab.navTitleTr)
                                 .font(AppTheme.Typography.label)
                                 .fontWeight(.semibold)
                                 .foregroundStyle(AppTheme.Colors.primary700)

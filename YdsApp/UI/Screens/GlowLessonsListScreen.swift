@@ -53,7 +53,7 @@ public struct GlowLessonsListScreen: View {
                         .fontWeight(.bold)
                         .foregroundStyle(AppTheme.Colors.neutral900)
 
-                    Text("ÖSYM YDS & YÖKDİL soru tiplerine göre yapılandırılmış 8 modül")
+                    Text("ÖSYM YÖKDİL soru tiplerine göre yapılandırılmış 8 modül")
                         .font(AppTheme.Typography.caption)
                         .foregroundStyle(AppTheme.Colors.neutral500)
                 }
