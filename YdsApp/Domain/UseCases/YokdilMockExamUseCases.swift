@@ -32,7 +32,7 @@ public extension SprintQuestion {
 ///
 /// Seçim kuralları (deterministik):
 /// 1. Her bölüm için `format.sectionQuestionCounts` kadar soru seçilir; bölüm içi kategoriler round-robin dağıtılır.
-/// 2. Önce kullanıcının alanı (track), sonra Genel Akademik, sonra diğer alanlar tercih edilir.
+/// 2. Önce daha önce sorulmamış sorular; bunlar arasında kullanıcının alanı (track), sonra Genel Akademik, sonra diğer alanlar.
 /// 3. Daha önce çözülmemiş sorular önceliklidir.
 /// 4. Okuma bölümünde aynı metnin soruları ardışık tutulur (gerçek sınavdaki gibi).
 /// 5. Çeviri bölümleri yöne göre ayrılır; o yönde soru yoksa diğer yönden tamamlanır.
@@ -100,8 +100,9 @@ public struct BuildYokdilMockExamUseCase: Sendable {
             return 2
         }
         return questions.enumerated().sorted { lhs, rhs in
-            let l = (trackRank(lhs.element), solved.contains(lhs.element.id) ? 1 : 0, lhs.offset)
-            let r = (trackRank(rhs.element), solved.contains(rhs.element.id) ? 1 : 0, rhs.offset)
+            // Önce görülmemiş sorular (tekrar eden soru puanı şişirir), sonra kullanıcının alanı.
+            let l = (solved.contains(lhs.element.id) ? 1 : 0, trackRank(lhs.element), lhs.offset)
+            let r = (solved.contains(rhs.element.id) ? 1 : 0, trackRank(rhs.element), rhs.offset)
             return l < r
         }.map(\.element)
     }

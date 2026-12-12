@@ -18,9 +18,17 @@ private actor InMemoryUserStudyRepository: UserStudyRepository {
 
 private actor CountingMistakeVault: MistakeVaultRepository {
     var recorded = 0
+    var skipped = 0
+    func recordSkippedQuestion(question: SprintQuestion, date: Date) async { skipped += 1 }
     func getMistakeItems() async -> [MistakeVaultItem] { [] }
     func recordMistake(question: SprintQuestion, selectedOption: QuestionOption, date: Date) async { recorded += 1 }
     func markMistakeReviewed(mistakeId: String, answeredCorrectly: Bool) async {}
+}
+
+/// Testlerde zamanı elle ilerletmek için saat
+final class TestClock: @unchecked Sendable {
+    var current = Date(timeIntervalSince1970: 1_800_000_000)
+    func advance(_ seconds: TimeInterval) { current = current.addingTimeInterval(seconds) }
 }
 
 actor InMemoryMockExamHistory: YokdilMockExamHistoryRepository {
@@ -35,7 +43,8 @@ final class YokdilMockExamViewModelTests: XCTestCase {
     private func makeViewModel(
         tier: SubscriptionTier,
         track: AcademicTrack = .naturalSciences,
-        history: InMemoryMockExamHistory = InMemoryMockExamHistory()
+        history: InMemoryMockExamHistory = InMemoryMockExamHistory(),
+        clock: TestClock = TestClock()
     ) -> (YokdilMockExamViewModel, CountingMistakeVault) {
         let vault = CountingMistakeVault()
         let container = AppDependencyContainer(
@@ -45,7 +54,7 @@ final class YokdilMockExamViewModelTests: XCTestCase {
             mistakeVaultRepository: vault,
             mockExamHistoryRepository: history
         )
-        return (YokdilMockExamViewModel(container: container, timerEnabled: false), vault)
+        return (YokdilMockExamViewModel(container: container, timerEnabled: false, now: { clock.current }), vault)
     }
 
     func testSetupLoadsProfileAndLocksProFormatsForFreeUser() async {
@@ -69,7 +78,8 @@ final class YokdilMockExamViewModelTests: XCTestCase {
     }
 
     func testFullFlowAnswerNavigateSubmit() async {
-        let (vm, vault) = makeViewModel(tier: .free)
+        let clock = TestClock()
+        let (vm, vault) = makeViewModel(tier: .free, clock: clock)
         await vm.loadSetup()
         vm.onEvent(.selectFormat(.quarter))
         await vm.startExam()
@@ -91,6 +101,7 @@ final class YokdilMockExamViewModelTests: XCTestCase {
         XCTAssertEqual(vm.state.selectedOptionForCurrent, first.correctOptionId)
         vm.onEvent(.jumpTo(index: 19))
         XCTAssertFalse(vm.state.canGoNext)
+        clock.advance(1)
         vm.onEvent(.tick)
         XCTAssertEqual(vm.state.remainingSeconds, 45 * 60 - 1)
 
@@ -99,8 +110,11 @@ final class YokdilMockExamViewModelTests: XCTestCase {
         let result = try! XCTUnwrap(vm.state.result)
         XCTAssertEqual(result.correctCount, 1)
         XCTAssertEqual(result.blankCount, 19)
+        // Boş sorular uydurma bir şıkla değil, "boş bırakıldı" olarak kaydedilir
         let recorded = await vault.recorded
-        XCTAssertEqual(recorded, 19)
+        let skipped = await vault.skipped
+        XCTAssertEqual(recorded, 0)
+        XCTAssertEqual(skipped, 19)
 
         vm.onEvent(.restart)
         XCTAssertEqual(vm.state.phase, .setup)
@@ -174,5 +188,51 @@ final class YokdilMockExamViewModelTests: XCTestCase {
         _ = await (first, second)
         let count = await history.records.count
         XCTAssertEqual(count, 1)
+    }
+
+    // MARK: - Süre (bitiş anına göre)
+
+    func testTimeKeepsRunningWhileAppIsInBackground() async {
+        let clock = TestClock()
+        let (vm, _) = makeViewModel(tier: .free, clock: clock)
+        await vm.loadSetup()
+        await vm.startExam()
+        // Uygulama 10 dakika arka planda kaldı: tek bir tick tüm süreyi düşmeli
+        clock.advance(600)
+        vm.onEvent(.tick)
+        XCTAssertEqual(vm.state.remainingSeconds, 45 * 60 - 600)
+    }
+
+    func testExpiredDeadlineAutoSubmitsOnNextTick() async {
+        let clock = TestClock()
+        let history = InMemoryMockExamHistory()
+        let (vm, _) = makeViewModel(tier: .free, history: history, clock: clock)
+        await vm.loadSetup()
+        await vm.startExam()
+        clock.advance(45 * 60 + 30)
+        vm.onEvent(.tick)
+        XCTAssertEqual(vm.state.remainingSeconds, 0)
+        for _ in 0..<20 where vm.state.phase != .result { await Task.yield() }
+        try? await Task.sleep(nanoseconds: 50_000_000)
+        XCTAssertEqual(vm.state.phase, .result)
+        XCTAssertEqual(vm.state.result?.elapsedSeconds, 45 * 60)
+    }
+
+    func testSecondExamPrefersQuestionsNotSeenInFirst() async {
+        let history = InMemoryMockExamHistory()
+        let (vm, _) = makeViewModel(tier: .free, history: history)
+        await vm.loadSetup()
+        await vm.startExam()
+        let firstIds = Set(vm.state.items.map(\.question.id))
+        await vm.submit()
+        vm.onEvent(.restart)
+
+        await vm.startExam()
+        let secondIds = Set(vm.state.items.map(\.question.id))
+        XCTAssertEqual(secondIds.count, 20)
+        let saved = await history.records
+        XCTAssertEqual(Set(saved.first?.questionIds ?? []), firstIds)
+        // İçerik havuzu yettiği ölçüde ikinci deneme farklı sorulardan oluşmalı
+        XCTAssertLessThan(firstIds.intersection(secondIds).count, 10)
     }
 }

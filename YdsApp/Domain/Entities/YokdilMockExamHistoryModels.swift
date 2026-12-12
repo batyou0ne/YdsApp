@@ -15,6 +15,9 @@ public struct YokdilMockExamRecord: Identifiable, Codable, Equatable, Sendable {
     public let weakestSectionId: String?
     /// Bölüm kimliği → 80 soruluk ölçekte kazanılan puan.
     public let sectionPoints: [String: Double]
+    /// Denemede sorulan soruların kimlikleri: sonraki denemede önce çözülmemiş sorular gelsin diye.
+    /// Eski kayıtlarda yoktur (nil).
+    public let questionIds: [String]?
 
     public init(
         id: String = UUID().uuidString,
@@ -28,7 +31,8 @@ public struct YokdilMockExamRecord: Identifiable, Codable, Equatable, Sendable {
         blankCount: Int,
         elapsedSeconds: Int,
         weakestSectionId: String?,
-        sectionPoints: [String: Double]
+        sectionPoints: [String: Double],
+        questionIds: [String]? = nil
     ) {
         self.id = id
         self.completedAt = completedAt
@@ -42,9 +46,16 @@ public struct YokdilMockExamRecord: Identifiable, Codable, Equatable, Sendable {
         self.elapsedSeconds = elapsedSeconds
         self.weakestSectionId = weakestSectionId
         self.sectionPoints = sectionPoints
+        self.questionIds = questionIds
     }
 
-    public init(result: YokdilMockExamResult, track: AcademicTrack, completedAt: Date, id: String = UUID().uuidString) {
+    public init(
+        result: YokdilMockExamResult,
+        track: AcademicTrack,
+        completedAt: Date,
+        questionIds: [String] = [],
+        id: String = UUID().uuidString
+    ) {
         self.init(
             id: id,
             completedAt: completedAt,
@@ -57,7 +68,8 @@ public struct YokdilMockExamRecord: Identifiable, Codable, Equatable, Sendable {
             blankCount: result.blankCount,
             elapsedSeconds: result.elapsedSeconds,
             weakestSectionId: result.weakestSectionId,
-            sectionPoints: Dictionary(uniqueKeysWithValues: result.sectionResults.map { ($0.sectionId, $0.projectedPoints) })
+            sectionPoints: Dictionary(uniqueKeysWithValues: result.sectionResults.map { ($0.sectionId, $0.projectedPoints) }),
+            questionIds: questionIds
         )
     }
 }

@@ -16,12 +16,16 @@ public final class WeeklyCheckInViewModel: ObservableObject {
     private let checkEntitlementUseCase: CheckEntitlementUseCase
 
     private var timerCancellable: AnyCancellable?
+    private var deadline: Date?
+    private let now: @Sendable () -> Date
 
     public init(
         container: AppDependencyContainer,
         initialState: WeeklyCheckInViewState = WeeklyCheckInViewState(),
-        preloadedQuestions: [SprintQuestion]? = nil
+        preloadedQuestions: [SprintQuestion]? = nil,
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
+        self.now = now
         self.state = initialState
         self.userStudyRepository = container.userStudyRepository
         self.sprintQuestionRepository = container.sprintQuestionRepository
@@ -124,11 +128,14 @@ public final class WeeklyCheckInViewModel: ObservableObject {
         let allQuestions = await sprintQuestionRepository.getAllQuestions()
         let mistakes = await mistakeVaultRepository.getMistakeItems()
         let profile = await userStudyRepository.getUserProfile()
+        // Önceki check-in'lerde sorulanlar geri planda kalsın: her hafta yeni sorular
+        let solved = Set(await weeklyCheckInRepository.getCheckInReports().flatMap { $0.questionIds ?? [] })
 
         let selected = buildWeeklyCheckInUseCase.execute(
             availableQuestions: allQuestions,
             mistakes: mistakes,
-            profile: profile
+            profile: profile,
+            solvedQuestionIds: solved
         )
 
         let isBlurred = checkEntitlementUseCase.shouldBlurDistractorCoachDetails(tier: profile.subscriptionTier)
@@ -148,6 +155,7 @@ public final class WeeklyCheckInViewModel: ObservableObject {
 
     private func startTimer() {
         stopTimer()
+        deadline = ExamDeadline.deadline(startingAt: now(), durationSeconds: state.remainingTimeSeconds)
         timerCancellable = Timer.publish(every: 1.0, on: .main, in: .common)
             .autoconnect()
             .sink { [weak self] _ in
@@ -158,11 +166,14 @@ public final class WeeklyCheckInViewModel: ObservableObject {
     private func stopTimer() {
         timerCancellable?.cancel()
         timerCancellable = nil
+        deadline = nil
     }
 
     private func handleTimerTick() {
         guard state.phase == .inProgress else { return }
-        let nextRemaining = state.remainingTimeSeconds - 1
+        // Bitiş anı varsa ona göre hesapla (arka planda geçen süre de düşülür); yoksa saniye say.
+        let nextRemaining = deadline.map { ExamDeadline.remainingSeconds(until: $0, now: now()) }
+            ?? (state.remainingTimeSeconds - 1)
 
         if nextRemaining <= 0 {
             updateState(remainingTimeSeconds: 0)
@@ -201,14 +212,12 @@ public final class WeeklyCheckInViewModel: ObservableObject {
             let isCorrect = answer != nil && answer == q.correctOptionId
 
             if !isCorrect {
-                let wrongOption: QuestionOption
                 if let ans = answer, let opt = q.options.first(where: { $0.id == ans }) {
-                    wrongOption = opt
+                    await mistakeVaultRepository.recordMistake(question: q, selectedOption: opt, date: now())
                 } else {
-                    // Boş bırakılmışsa ilk çeldiriciyi temel al
-                    wrongOption = q.options.first(where: { $0.id != q.correctOptionId }) ?? q.options[0]
+                    // Boş bırakıldı: kullanıcıya ait olmayan bir şık yazma
+                    await mistakeVaultRepository.recordSkippedQuestion(question: q, date: now())
                 }
-                await mistakeVaultRepository.recordMistake(question: q, selectedOption: wrongOption, date: Date())
             }
         }
 

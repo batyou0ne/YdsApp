@@ -362,6 +362,9 @@ public struct DailyPrescription: Codable, Equatable, Sendable {
 
 /// Hata Kumbarası (Mistake Vault) kaydı
 public struct MistakeVaultItem: Identifiable, Codable, Equatable, Sendable {
+    /// Boş bırakılan sorularda seçili şık yoktur (`selectedWrongOptionId` boş).
+    public var isSkipped: Bool { selectedWrongOptionId.isEmpty }
+
     public let id: String
     public let questionId: String
     public let stemPreview: String
