@@ -1,6 +1,10 @@
 import Foundation
 
-/// YDS / e-YDS / YÖKDİL 9 temel soru kategorisi ve gerçek sınav puan ağırlıkları (80 soru = 100.00 puan)
+/// YÖKDİL soru kategorileri ve gerçek sınav puan ağırlıkları (80 soru = 100.00 puan)
+///
+/// YÖKDİL dağılımı (1–20 cümlede boşluk, 21–30 cloze, 31–41 cümle tamamlama, 42–53 çeviri,
+/// 54–59 paragraf tamamlama, 60–65 anlam bütünlüğünü bozan cümle, 66–80 okuma).
+/// `dialogueAndRestatement` yalnızca YDS'de bulunur; YÖKDİL ağırlığı 0'dır (geriye dönük uyumluluk).
 public enum QuestionCategory: String, Codable, CaseIterable, Equatable, Sendable {
     case conjunction = "CONJUNCTION"
     case preposition = "PREPOSITION"
@@ -11,6 +15,20 @@ public enum QuestionCategory: String, Codable, CaseIterable, Equatable, Sendable
     case irrelevantSentence = "IRRELEVANT_SENTENCE"
     case clozeTest = "CLOZE_TEST"
     case dialogueAndRestatement = "DIALOGUE_AND_RESTATEMENT"
+    case paragraphCompletion = "PARAGRAPH_COMPLETION"
+    case readingComprehension = "READING_COMPREHENSION"
+
+    /// YÖKDİL sınavında yer alan kategoriler (sıra: sınavdaki görünüş sırası)
+    public static let yokdilCategories: [QuestionCategory] = [
+        .academicVocab, .conjunction, .preposition, .reductionAndTense,
+        .clozeTest, .sentenceCompletion, .translation,
+        .paragraphCompletion, .irrelevantSentence, .readingComprehension
+    ]
+
+    /// Kategori YÖKDİL formatında var mı?
+    public var isInYokdil: Bool {
+        examQuestionCount > 0
+    }
 
     public var titleTr: String {
         switch self {
@@ -19,7 +37,7 @@ public enum QuestionCategory: String, Codable, CaseIterable, Equatable, Sendable
         case .preposition:
             return "Akademik Edatlar (Prepositions)"
         case .translation:
-            return "Çeviri Eklemleri (EN-TR / TR-EN)"
+            return "Çeviri (EN→TR / TR→EN)"
         case .academicVocab:
             return "Akademik Kelime (Phrasal & Vocab)"
         case .reductionAndTense:
@@ -27,11 +45,15 @@ public enum QuestionCategory: String, Codable, CaseIterable, Equatable, Sendable
         case .sentenceCompletion:
             return "Cümle Tamamlama"
         case .irrelevantSentence:
-            return "Akış Bozan (Roma Rakamı)"
+            return "Anlam Bütünlüğünü Bozan Cümle"
         case .clozeTest:
             return "Cloze Test (Boşluk Tamamlama)"
         case .dialogueAndRestatement:
-            return "Paragraf, Yakın Anlam & Diyalog"
+            return "Diyalog & Yakın Anlam (Yalnızca YDS)"
+        case .paragraphCompletion:
+            return "Paragraf Tamamlama"
+        case .readingComprehension:
+            return "Okuma Parçaları (Reading)"
         }
     }
 
@@ -45,22 +67,26 @@ public enum QuestionCategory: String, Codable, CaseIterable, Equatable, Sendable
         case .sentenceCompletion: return "Cümle Tamamlama"
         case .irrelevantSentence: return "Akış Bozan"
         case .clozeTest: return "Cloze Test"
-        case .dialogueAndRestatement: return "Paragraf & Yakın Anlam"
+        case .dialogueAndRestatement: return "Diyalog (YDS)"
+        case .paragraphCompletion: return "Paragraf Tamamlama"
+        case .readingComprehension: return "Okuma"
         }
     }
 
-    /// 80 soruluk gerçek YDS/YÖKDİL soru dağılımı karşılığı (Toplam = 80 soru)
+    /// 80 soruluk gerçek YÖKDİL soru dağılımı karşılığı (Toplam = 80 soru)
     public var examQuestionCount: Int {
         switch self {
-        case .academicVocab: return 6          // Kelime & Edat toplam 12 soru (%15 = 15.0 puan)
-        case .preposition: return 6
-        case .conjunction: return 10           // Bağlaç & Kısaltma/Dilbilgisi toplam 16 soru (%20 = 20.0 puan)
-        case .reductionAndTense: return 6
-        case .sentenceCompletion: return 10    // Cümle Tamamlama 10 soru (%12.5 = 12.5 puan)
-        case .translation: return 8            // Çeviri 8 soru (%10 = 10.0 puan)
-        case .irrelevantSentence: return 6     // Paragraf & Yakın Anlam & Diyalog & Akış Bozan & Cloze toplam 34 soru (%42.5 = 42.5 puan)
-        case .clozeTest: return 10
-        case .dialogueAndRestatement: return 18
+        case .academicVocab: return 6          // 1–20 bloğunun kelime kısmı
+        case .conjunction: return 5            // 1–20 bloğunun dilbilgisi kısmı (14 soru)
+        case .preposition: return 4
+        case .reductionAndTense: return 5
+        case .clozeTest: return 10             // 21–30
+        case .sentenceCompletion: return 11    // 31–41
+        case .translation: return 12           // 42–47 EN→TR, 48–53 TR→EN
+        case .paragraphCompletion: return 6    // 54–59
+        case .irrelevantSentence: return 6     // 60–65
+        case .readingComprehension: return 15  // 66–80
+        case .dialogueAndRestatement: return 0 // YÖKDİL'de yok
         }
     }
 
@@ -79,7 +105,9 @@ public enum QuestionCategory: String, Codable, CaseIterable, Equatable, Sendable
         case .sentenceCompletion: return "puzzlepiece.extension.fill"
         case .irrelevantSentence: return "magnifyingglass.circle.fill"
         case .clozeTest: return "text.insert"
-        case .dialogueAndRestatement: return "doc.text.magnifyingglass"
+        case .dialogueAndRestatement: return "bubble.left.and.bubble.right.fill"
+        case .paragraphCompletion: return "text.append"
+        case .readingComprehension: return "doc.text.magnifyingglass"
         }
     }
 }
@@ -91,12 +119,14 @@ public enum MicroSprintMode: String, Codable, CaseIterable, Equatable, Sendable 
     case irrelevantSentenceDetective = "IRRELEVANT_SENTENCE_DETECTIVE"
     case clozeAndDialogueSprint = "CLOZE_AND_DIALOGUE_SPRINT"
     case diagnosticMiniTest = "DIAGNOSTIC_MINI_TEST"
+    case readingAndParagraphLab = "READING_AND_PARAGRAPH_LAB"
 
     public static var playableModes: [MicroSprintMode] {
         [
             .translation10SecHunt,
             .conjunctionPolarityRadar,
             .irrelevantSentenceDetective,
+            .readingAndParagraphLab,
             .clozeAndDialogueSprint
         ]
     }
@@ -110,9 +140,11 @@ public enum MicroSprintMode: String, Codable, CaseIterable, Equatable, Sendable 
         case .irrelevantSentenceDetective:
             return "Akış Bozan Dedektifi"
         case .clozeAndDialogueSprint:
-            return "Cloze & Diyalog Hız Sprinti"
+            return "Cloze & Cümle Tamamlama Sprinti"
         case .diagnosticMiniTest:
             return "5 Soruluk Stratejik Seviye Tespiti"
+        case .readingAndParagraphLab:
+            return "Okuma & Paragraf Laboratuvarı"
         }
     }
 
@@ -125,9 +157,11 @@ public enum MicroSprintMode: String, Codable, CaseIterable, Equatable, Sendable 
         case .irrelevantSentenceDetective:
             return "5 Roma rakamlı cümlede zamir takibi (this, such, they) ve özne kayması ipuçlarıyla sırıtan cümleyi bul."
         case .clozeAndDialogueSprint:
-            return "Akademik metin içi boşluk tamamlama, edat, kısaltma ve yakın anlam refleks antrenmanı."
+            return "Akademik metin içi boşluk tamamlama (21–30), edat, kısaltma ve cümle tamamlama refleks antrenmanı."
         case .diagnosticMiniTest:
-            return "En çok puan kaybettiğin soru tiplerini ve başlangıç YDS/YÖKDİL puanını belirleyen 5 stratejik soru."
+            return "En çok puan kaybettiğin soru tiplerini ve başlangıç YÖKDİL puanını belirleyen stratejik sorular."
+        case .readingAndParagraphLab:
+            return "YÖKDİL'in 27 soruluk (33.75 puan) en büyük bloğu: alanına özel okuma parçaları ve paragraf tamamlama. Önce soruyu, sonra metni oku."
         }
     }
 
@@ -138,6 +172,7 @@ public enum MicroSprintMode: String, Codable, CaseIterable, Equatable, Sendable 
         case .irrelevantSentenceDetective: return "ROMA RAKAMI"
         case .clozeAndDialogueSprint: return "3 DK SERİ"
         case .diagnosticMiniTest: return "TEŞHİS"
+        case .readingAndParagraphLab: return "33.75 PUAN"
         }
     }
 
@@ -148,6 +183,7 @@ public enum MicroSprintMode: String, Codable, CaseIterable, Equatable, Sendable 
         case .irrelevantSentenceDetective: return "eye.trianglebadge.exclamationmark.fill"
         case .clozeAndDialogueSprint: return "flame.fill"
         case .diagnosticMiniTest: return "stethoscope"
+        case .readingAndParagraphLab: return "book.pages.fill"
         }
     }
 }

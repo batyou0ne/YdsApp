@@ -90,6 +90,7 @@ public enum MistakeVaultSeedData {
         CategoryMasteryRecord(category: .sentenceCompletion, currentMasteryRatio: 0.56, targetMasteryRatio: 0.85, questionsSolvedCount: 14, correctAnswersCount: 8),
         CategoryMasteryRecord(category: .irrelevantSentence, currentMasteryRatio: 0.60, targetMasteryRatio: 0.85, questionsSolvedCount: 10, correctAnswersCount: 6),
         CategoryMasteryRecord(category: .clozeTest, currentMasteryRatio: 0.52, targetMasteryRatio: 0.80, questionsSolvedCount: 10, correctAnswersCount: 5),
-        CategoryMasteryRecord(category: .dialogueAndRestatement, currentMasteryRatio: 0.56, targetMasteryRatio: 0.80, questionsSolvedCount: 16, correctAnswersCount: 9)
+        CategoryMasteryRecord(category: .paragraphCompletion, currentMasteryRatio: 0.50, targetMasteryRatio: 0.80, questionsSolvedCount: 8, correctAnswersCount: 4),
+        CategoryMasteryRecord(category: .readingComprehension, currentMasteryRatio: 0.58, targetMasteryRatio: 0.85, questionsSolvedCount: 15, correctAnswersCount: 9)
     ]
 }

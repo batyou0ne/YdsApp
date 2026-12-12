@@ -232,7 +232,7 @@ public struct AdaptiveDiagnosticEngine: Sendable {
 
     public static let diagnosticCategories: [QuestionCategory] = [
         .academicVocab, .conjunction, .preposition,
-        .reductionAndTense, .sentenceCompletion, .dialogueAndRestatement
+        .reductionAndTense, .sentenceCompletion, .paragraphCompletion
     ]
 
     private let scoreCalculator: CalculateEstimatedScoreUseCase
@@ -391,7 +391,7 @@ public struct AdaptiveDiagnosticEngine: Sendable {
     private func buildRecords(answers: [AdaptiveDiagnosticAnswer], score: Double) -> [CategoryMasteryRecord] {
         let baseRatio = min(max(score / 100.0, 0.25), 0.85)
         let targetRatio = min(max((score + 10.0) / 100.0, baseRatio + 0.15), 0.95)
-        return QuestionCategory.allCases.map { category in
+        return QuestionCategory.yokdilCategories.map { category in
             let items = answers.filter { $0.category == category }
             let ratio: Double
             if let item = items.first {

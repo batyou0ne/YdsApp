@@ -22,7 +22,8 @@ public actor DefaultUserStudyRepository: UserStudyRepository {
         if let data = defaults.data(forKey: masteryStorageKey),
            let decoded = try? JSONDecoder().decode([CategoryMasteryRecord].self, from: data),
            !decoded.isEmpty {
-            self.cachedMasteries = decoded
+            // Eski (YDS dağılımlı) kayıtları YÖKDİL kategorilerine taşı
+            self.cachedMasteries = decoded.normalizedForYokdil()
         } else {
             self.cachedMasteries = MistakeVaultSeedData.defaultCategoryMasteries
         }

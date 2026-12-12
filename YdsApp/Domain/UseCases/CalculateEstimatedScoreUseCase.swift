@@ -26,10 +26,10 @@ public struct CalculateEstimatedScoreUseCase: Sendable {
     }
 
     // MARK: - Ağırlıklı Puan Hesaplama
-    /// Kategori ustalık kayıtlarından ağırlıklı gerçek YDS/YÖKDİL tahmini puanını (0.00 - 100.00) hesaplar.
+    /// Kategori ustalık kayıtlarından ağırlıklı gerçek YÖKDİL tahmini puanını (0.00 - 100.00) hesaplar.
     public func calculateWeightedScore(from records: [CategoryMasteryRecord]) -> Double {
         guard !records.isEmpty else { return 46.25 }
-        let rawSum = records.reduce(0.0) { partial, record in
+        let rawSum = records.normalizedForYokdil().reduce(0.0) { partial, record in
             partial + (record.currentMasteryRatio * record.category.maxScorePoints)
         }
         return roundToQuarterPoint(min(max(rawSum, 0.0), 100.0))

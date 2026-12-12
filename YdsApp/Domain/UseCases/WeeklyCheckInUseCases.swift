@@ -1,7 +1,7 @@
 import Foundation
 
 // MARK: - 1. BuildWeeklyCheckInUseCase
-/// 15 soruluk, YDS kategori ağırlıklarına orantılı Haftalık Check-In mini denemesi oluşturucu
+/// 15 soruluk, YÖKDİL kategori ağırlıklarına orantılı Haftalık Check-In mini denemesi oluşturucu
 ///
 /// Dağılım Kuralı:
 /// - Kelime & Edat: 3 soru (.academicVocab + .preposition)
@@ -9,7 +9,7 @@ import Foundation
 /// - Cümle Tamamlama: 2 soru (.sentenceCompletion)
 /// - Çeviri: 2 soru (.translation)
 /// - Cloze Test: 2 soru (.clozeTest)
-/// - Paragraf, Yakın Anlam & Akış Bozan: 3 soru (.dialogueAndRestatement + .irrelevantSentence)
+/// - Okuma, Paragraf Tamamlama & Akış Bozan: 3 soru (.readingComprehension + .paragraphCompletion + .irrelevantSentence)
 /// Toplam = 15 soru.
 ///
 /// Ağırlık Kuralı:
@@ -59,8 +59,8 @@ public struct BuildWeeklyCheckInUseCase: Sendable {
             targetBands: [.easy, .medium]
         ),
         CategorySlot(
-            name: "Paragraf & Yakın Anlam",
-            categories: [.dialogueAndRestatement, .irrelevantSentence],
+            name: "Okuma & Paragraf",
+            categories: [.readingComprehension, .paragraphCompletion, .irrelevantSentence],
             targetCount: 3,
             targetBands: [.easy, .medium, .hard]
         )
@@ -215,15 +215,11 @@ public struct EvaluateWeeklyCheckInUseCase: Sendable {
         case clozeTest
         case readingAndRestatement
 
+        /// YÖKDİL kategori ağırlıklarından türetilir (toplam = 100.00 puan)
         var examMaxPoints: Double {
-            switch self {
-            case .vocabAndPrep: return 15.00
-            case .conjAndTense: return 20.00
-            case .sentenceCompletion: return 12.50
-            case .translation: return 10.00
-            case .clozeTest: return 12.50
-            case .readingAndRestatement: return 30.00
-            }
+            QuestionCategory.allCases
+                .filter { SlotType.from(category: $0) == self }
+                .reduce(0.0) { $0 + $1.maxScorePoints }
         }
 
         static func from(category: QuestionCategory) -> SlotType {
@@ -233,18 +229,19 @@ public struct EvaluateWeeklyCheckInUseCase: Sendable {
             case .sentenceCompletion: return .sentenceCompletion
             case .translation: return .translation
             case .clozeTest: return .clozeTest
-            case .dialogueAndRestatement, .irrelevantSentence: return .readingAndRestatement
+            case .dialogueAndRestatement, .irrelevantSentence,
+                 .paragraphCompletion, .readingComprehension: return .readingAndRestatement
             }
         }
     }
 
-    /// Kategori gruplarının 80 soruluk gerçek YDS'deki maksimum puan payları (Toplam = 100.00 puan)
-    /// - Kelime & Edat (12 soru = 15.00 puan) -> 3 soru (her biri 5.00 puan)
-    /// - Bağlaç & Tense (16 soru = 20.00 puan) -> 3 soru (her biri 6.666... puan)
-    /// - Cümle Tamamlama (10 soru = 12.50 puan) -> 2 soru (her biri 6.25 puan)
-    /// - Çeviri (8 soru = 10.00 puan) -> 2 soru (her biri 5.00 puan)
-    /// - Cloze Test (10 soru = 12.50 puan) -> 2 soru (her biri 6.25 puan)
-    /// - Paragraf & Yakın Anlam (24 soru = 30.00 puan) -> 3 soru (her biri 10.00 puan)
+    /// Kategori gruplarının 80 soruluk gerçek YÖKDİL'deki maksimum puan payları (Toplam = 100.00 puan)
+    /// - Kelime & Edat (10 soru = 12.50 puan) -> 3 soru
+    /// - Bağlaç & Tense (10 soru = 12.50 puan) -> 3 soru
+    /// - Cümle Tamamlama (11 soru = 13.75 puan) -> 2 soru
+    /// - Çeviri (12 soru = 15.00 puan) -> 2 soru
+    /// - Cloze Test (10 soru = 12.50 puan) -> 2 soru
+    /// - Paragraf Tamamlama + Akış Bozan + Okuma (27 soru = 33.75 puan) -> 3 soru
     public func execute(
         questions: [SprintQuestion],
         answers: [String: String], // questionId -> selectedOptionId (boş bırakılanlar nil/empty)

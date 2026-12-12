@@ -206,7 +206,7 @@ final class AdaptiveDiagnosticEngineTests: XCTestCase {
         let (s, asked) = run(engine: e, session: .start()) { $0 >= 2 } // ilk iki soru yanlış
         let out = e.finalize(session: s, declaredBaseline: nil)
         XCTAssertEqual(Set(out.weakestTwoCategories), Set(asked.prefix(2).map(\.category)))
-        XCTAssertEqual(out.categoryRecords.count, QuestionCategory.allCases.count)
+        XCTAssertEqual(out.categoryRecords.count, QuestionCategory.yokdilCategories.count)
         XCTAssertEqual(out.weakestTwoCategories.count, 2)
     }
 }
