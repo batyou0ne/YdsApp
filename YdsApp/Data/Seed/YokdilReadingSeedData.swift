@@ -40,7 +40,7 @@ public enum YokdilReadingSeedData {
         return SprintQuestion(
             id: "\(prefix)\(id)",
             category: category,
-            sprintMode: diagnostic ? .diagnosticMiniTest : (category == .translation ? .translation10SecHunt : .readingAndParagraphLab),
+            sprintMode: diagnostic ? .diagnosticMiniTest : practiceMode(for: category),
             track: track,
             isDiagnosticOnboarding: diagnostic,
             difficultyBand: band,
@@ -69,6 +69,17 @@ public enum YokdilReadingSeedData {
             },
             correctOptionId: correct
         )
+    }
+
+    /// Kategoriye göre pratik modu: soru, ilgili Mikro-Sprint modunda da çıkar.
+    static func practiceMode(for category: QuestionCategory) -> MicroSprintMode {
+        switch category {
+        case .translation: return .translation10SecHunt
+        case .clozeTest, .sentenceCompletion: return .clozeAndDialogueSprint
+        case .irrelevantSentence: return .irrelevantSentenceDetective
+        case .conjunction: return .conjunctionPolarityRadar
+        default: return .readingAndParagraphLab
+        }
     }
 
     // MARK: - 1. Paragraf Tamamlama — Adaptif Teşhis (2 × EASY / MEDIUM / HARD)

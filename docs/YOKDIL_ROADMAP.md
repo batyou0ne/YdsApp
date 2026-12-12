@@ -44,25 +44,31 @@ formatına birebir uyan deneme ve zaman stratejisi, (5) e-YÖKDİL tarihine gör
 
 ## 3. Aşamalar
 
-### Faz 1 — YÖKDİL format çekirdeği ✅ hedef
+### Faz 1 — YÖKDİL format çekirdeği ✅ tamamlandı
 - `QuestionCategory` ağırlıkları YÖKDİL dağılımına (toplam 80) çekilir; `paragraphCompletion` ve
   `readingComprehension` eklenir; `dialogueAndRestatement` YÖKDİL dışı işaretlenir.
 - `YokdilExamBlueprint`: bölümler, soru aralıkları, önerilen süre bütçesi (180 dk).
 - `YokdilExamCalendar` + `CalculateDaysUntilExamUseCase`: alana göre e-YÖKDİL tarihine geri sayım.
 - Adaptif teşhis ve haftalık check-in, diyalog yerine paragraf tamamlama / okuma kullanır.
 
-### Faz 2 — Alan bazlı içerik
+### Faz 2 — Alan bazlı içerik 🟡 devam ediyor
 - Her alan için paragraf tamamlama ve okuma parçası soruları (tam çeldirici açıklamalı).
 - Çeviri soruları yön etiketi (EN→TR / TR→EN).
 - Alan kelime listeleri (Fen / Sağlık / Sosyal), 3D kelime kartlarına bağlı.
+- ✅ Paragraf tamamlama + okuma parçaları (alan başına 1 metin), TR→EN çeviri soruları.
+- ✅ Her alan için 5 boşluklu Cloze metni (deneme sınavında bütün ve sıralı gelir) + alan başına 2 cümle tamamlama.
+- ⏳ Sıradaki: alan başına 2. cloze metni, anlam bütünlüğünü bozan cümle ve okuma parçası çoğaltma, alan kelime listeleri.
 
-### Faz 3 — YÖKDİL Deneme Sınavı
+### Faz 3 — YÖKDİL Deneme Sınavı ✅ tamamlandı
 - Blueprint'e göre 80 soruluk tam deneme ve 20 soruluk "çeyrek deneme" (orantılı).
 - Bölüm bazlı süre takibi; sınav sonrası bölüm karnesi ve "boş bırakma kaybı" (yanlış götürmez kuralı).
 - Contract + ViewModel + Screen (MVI/UDF).
+- ✅ Deneme geçmişi (son 50 kayıt), puan trendi (önceki denemeye göre fark, en iyi, son 3 ortalaması, mini grafik); Pano kartında son puan.
+- ✅ Gerçek uygulama kabuğu (RootContainerView): onboarding → 5 sekme (Pano / Röntgen / Kelime / Sprint / Hatalar).
 
-### Faz 4 — Sınav stratejisi ve hedef
+### Faz 4 — Sınav stratejisi ve hedef 🟡 kısmen
 - Hedef ön ayarları (Lisansüstü 55, Doçentlik 55, Akademik kadro 65, Tazminat 70+…) ve puan açığına göre günlük reçete.
+- ✅ Hedef ön ayarları onboarding'de; hedef, kullanıcının seçtiği amaca göre korunur (artık otomatik yükseltilmez).
 - Okuma stratejisi kartları: soru tipine göre (main idea, inference, detail, vocabulary in context).
 
 ### Faz 5 — Sonraki adımlar (backlog)
