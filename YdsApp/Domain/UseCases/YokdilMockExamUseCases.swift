@@ -17,8 +17,11 @@ public extension SprintQuestion {
     }
 
     /// Okuma sorularında aynı metne ait soruları gruplamak için metin anahtarı (ilk satır)
+    /// Aynı metne bağlı sorular (okuma parçası veya 5 boşluklu cloze metni) için ortak anahtar:
+    /// metnin ilk satırı (başlık). Tek başına duran sorularda nil.
     var readingPassageKey: String? {
-        guard category == .readingComprehension else { return nil }
+        guard category == .readingComprehension || category == .clozeTest,
+              stemText.contains("\n") else { return nil }
         return stemText.split(separator: "\n", maxSplits: 1).first.map(String.init)
     }
 }
@@ -66,6 +69,8 @@ public struct BuildYokdilMockExamUseCase: Sendable {
             let picked: [SprintQuestion]
             if section.id == "reading" {
                 picked = pickReading(from: candidates, need: need)
+            } else if section.id == "cloze" {
+                picked = pickPassageGroups(from: candidates, need: need, orderByDifficulty: false)
             } else {
                 picked = roundRobin(candidates, categories: sectionCategories, need: need)
             }
@@ -117,6 +122,12 @@ public struct BuildYokdilMockExamUseCase: Sendable {
 
     /// Okuma: metin gruplarını sıralı al; grup bütünlüğünü korurken `need` sınırını aşma.
     private func pickReading(from ranked: [SprintQuestion], need: Int) -> [SprintQuestion] {
+        pickPassageGroups(from: ranked, need: need, orderByDifficulty: true)
+    }
+
+    /// Metin gruplarını bütün halinde seçer. Cloze'da boşluk sırası (seed sırası) korunur;
+    /// okumada sorular kolaydan zora dizilir.
+    private func pickPassageGroups(from ranked: [SprintQuestion], need: Int, orderByDifficulty: Bool) -> [SprintQuestion] {
         var groupOrder: [String] = []
         var groups: [String: [SprintQuestion]] = [:]
         for question in ranked {
@@ -124,11 +135,18 @@ public struct BuildYokdilMockExamUseCase: Sendable {
             if groups[key] == nil { groupOrder.append(key) }
             groups[key, default: []].append(question)
         }
+        if !orderByDifficulty {
+            // Cloze: gerçek sınavdaki gibi önce 5 boşluklu metinler, sonra tek boşluklu yedekler.
+            // Sıralama kararlıdır; alan önceliği (rank) korunur.
+            let passages = groupOrder.filter { (groups[$0]?.count ?? 0) > 1 }
+            let singles = groupOrder.filter { (groups[$0]?.count ?? 0) <= 1 }
+            groupOrder = passages + singles
+        }
         var result: [SprintQuestion] = []
         for key in groupOrder where result.count < need {
             let group = groups[key] ?? []
             // Metin sorularını zorluk sırasına koy (kolay → zor), sınavdaki gibi
-            let ordered = group.sorted { $0.irtDifficulty < $1.irtDifficulty }
+            let ordered = orderByDifficulty ? group.sorted { $0.irtDifficulty < $1.irtDifficulty } : group
             result.append(contentsOf: ordered.prefix(need - result.count))
         }
         return result

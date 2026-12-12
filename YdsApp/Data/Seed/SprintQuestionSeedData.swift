@@ -11,7 +11,8 @@ public enum SprintQuestionSeedData {
         SprintQuestionExtendedSeedData.clozeAndDialogueQuestions +
         SprintQuestionAdaptivePoolSeedData.allQuestions +
         YokdilReadingSeedData.allQuestions +
-        YokdilTranslationSeedData.turkishToEnglishQuestions
+        YokdilTranslationSeedData.turkishToEnglishQuestions +
+        YokdilClozeSeedData.allQuestions
 
     // MARK: - 1. 5 SORULUK STRATEJİK SEVİYE TESPİTİ (ONBOARDING DIAGNOSTIC)
     public static let diagnosticQuestions: [SprintQuestion] = [
