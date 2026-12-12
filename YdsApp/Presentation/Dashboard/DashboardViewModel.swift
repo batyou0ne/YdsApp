@@ -18,6 +18,8 @@ public final class DashboardViewModel: ObservableObject {
     private let checkInEligibilityUseCase: CheckInEligibilityUseCase
     private let examCalendarRepository: any ExamCalendarRepository
     private let countdownUseCase: YokdilExamCountdownUseCase
+    private let mockExamHistoryRepository: any YokdilMockExamHistoryRepository
+    private let mockExamTrendUseCase: YokdilMockExamTrendUseCase
     private let onRequestOnboardingReset: (@Sendable () -> Void)?
 
     public init(
@@ -38,6 +40,8 @@ public final class DashboardViewModel: ObservableObject {
         self.checkInEligibilityUseCase = container.checkInEligibilityUseCase
         self.examCalendarRepository = container.examCalendarRepository
         self.countdownUseCase = container.yokdilExamCountdownUseCase
+        self.mockExamHistoryRepository = container.mockExamHistoryRepository
+        self.mockExamTrendUseCase = container.yokdilMockExamTrendUseCase
         self.onRequestOnboardingReset = onRequestOnboardingReset
     }
 
@@ -140,6 +144,7 @@ public final class DashboardViewModel: ObservableObject {
 
         let sessions = await examCalendarRepository.getUpcomingSessions()
         let countdown = countdownUseCase.execute(sessions: sessions, track: profile.academicTrack, now: Date())
+        let mockTrend = mockExamTrendUseCase.execute(records: await mockExamHistoryRepository.getRecords())
 
         updateState(
             profile: profile,
@@ -148,7 +153,8 @@ public final class DashboardViewModel: ObservableObject {
             recentScoreEvents: events,
             checkInEligibility: eligibility,
             latestCheckInReport: .some(latestCheckIn),
-            examCountdown: .some(countdown)
+            examCountdown: .some(countdown),
+            mockExamTrend: .some(mockTrend)
         )
     }
 
@@ -284,7 +290,8 @@ public final class DashboardViewModel: ObservableObject {
         latestCheckInReport: CheckInReport?? = nil,
         isWeeklyCheckInSheetPresented: Bool? = nil,
         isMockExamPresented: Bool? = nil,
-        examCountdown: YokdilExamCountdownUseCase.Countdown?? = nil
+        examCountdown: YokdilExamCountdownUseCase.Countdown?? = nil,
+        mockExamTrend: YokdilMockExamTrend?? = nil
     ) {
         state = DashboardViewState(
             profile: profile ?? state.profile,
@@ -299,7 +306,8 @@ public final class DashboardViewModel: ObservableObject {
             latestCheckInReport: latestCheckInReport != nil ? latestCheckInReport! : state.latestCheckInReport,
             isWeeklyCheckInSheetPresented: isWeeklyCheckInSheetPresented ?? state.isWeeklyCheckInSheetPresented,
             isMockExamPresented: isMockExamPresented ?? state.isMockExamPresented,
-            examCountdown: examCountdown != nil ? examCountdown! : state.examCountdown
+            examCountdown: examCountdown != nil ? examCountdown! : state.examCountdown,
+            mockExamTrend: mockExamTrend != nil ? mockExamTrend! : state.mockExamTrend
         )
     }
 }

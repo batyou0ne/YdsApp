@@ -359,6 +359,37 @@ public actor DefaultWeeklyCheckInRepository: WeeklyCheckInRepository {
     }
 }
 
+// MARK: - 7. DefaultYokdilMockExamHistoryRepository
+public actor DefaultYokdilMockExamHistoryRepository: YokdilMockExamHistoryRepository {
+    /// Sınırsız büyümeyi önlemek için son kayıtlar tutulur.
+    public static let maxStoredRecords = 50
+    private let storageKey = "yds.app.yokdil_mock_exam_history.v1"
+    private var records: [YokdilMockExamRecord]
+
+    public init() {
+        if let data = UserDefaults.standard.data(forKey: storageKey),
+           let decoded = try? JSONDecoder().decode([YokdilMockExamRecord].self, from: data) {
+            self.records = decoded
+        } else {
+            self.records = []
+        }
+    }
+
+    public func getRecords() async -> [YokdilMockExamRecord] {
+        records
+    }
+
+    public func saveRecord(_ record: YokdilMockExamRecord) async {
+        records.append(record)
+        if records.count > Self.maxStoredRecords {
+            records.removeFirst(records.count - Self.maxStoredRecords)
+        }
+        if let data = try? JSONEncoder().encode(records) {
+            UserDefaults.standard.set(data, forKey: storageKey)
+        }
+    }
+}
+
 // MARK: - Dependency Container
 public struct AppDependencyContainer: Sendable {
     public let userStudyRepository: any UserStudyRepository
@@ -368,6 +399,7 @@ public struct AppDependencyContainer: Sendable {
     public let mistakeVaultRepository: any MistakeVaultRepository
     public let weeklyCheckInRepository: any WeeklyCheckInRepository
     public let examCalendarRepository: any ExamCalendarRepository
+    public let mockExamHistoryRepository: any YokdilMockExamHistoryRepository
 
     public let calculateEstimatedScoreUseCase: CalculateEstimatedScoreUseCase
     public let evaluateVocab3DMasteryUseCase: EvaluateVocab3DMasteryUseCase
@@ -382,6 +414,7 @@ public struct AppDependencyContainer: Sendable {
     public let buildYokdilMockExamUseCase: BuildYokdilMockExamUseCase
     public let evaluateYokdilMockExamUseCase: EvaluateYokdilMockExamUseCase
     public let yokdilExamCountdownUseCase: YokdilExamCountdownUseCase
+    public let yokdilMockExamTrendUseCase: YokdilMockExamTrendUseCase
 
     public init(
         userStudyRepository: any UserStudyRepository = DefaultUserStudyRepository(),
@@ -391,6 +424,7 @@ public struct AppDependencyContainer: Sendable {
         mistakeVaultRepository: any MistakeVaultRepository = DefaultMistakeVaultRepository(),
         weeklyCheckInRepository: any WeeklyCheckInRepository = DefaultWeeklyCheckInRepository(),
         examCalendarRepository: any ExamCalendarRepository = DefaultExamCalendarRepository(),
+        mockExamHistoryRepository: any YokdilMockExamHistoryRepository = DefaultYokdilMockExamHistoryRepository(),
         runAdaptiveOnboardingDiagnosticUseCase: RunAdaptiveOnboardingDiagnosticUseCase = RunAdaptiveOnboardingDiagnosticUseCase(
             engine: AdaptiveDiagnosticEngine(randomness: SystemRandomnessProvider())
         )
@@ -402,6 +436,7 @@ public struct AppDependencyContainer: Sendable {
         self.mistakeVaultRepository = mistakeVaultRepository
         self.weeklyCheckInRepository = weeklyCheckInRepository
         self.examCalendarRepository = examCalendarRepository
+        self.mockExamHistoryRepository = mockExamHistoryRepository
 
         self.calculateEstimatedScoreUseCase = CalculateEstimatedScoreUseCase()
         self.evaluateVocab3DMasteryUseCase = EvaluateVocab3DMasteryUseCase()
@@ -416,5 +451,6 @@ public struct AppDependencyContainer: Sendable {
         self.buildYokdilMockExamUseCase = BuildYokdilMockExamUseCase()
         self.evaluateYokdilMockExamUseCase = EvaluateYokdilMockExamUseCase()
         self.yokdilExamCountdownUseCase = YokdilExamCountdownUseCase()
+        self.yokdilMockExamTrendUseCase = YokdilMockExamTrendUseCase()
     }
 }

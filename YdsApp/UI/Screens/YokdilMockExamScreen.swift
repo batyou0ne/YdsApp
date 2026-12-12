@@ -82,6 +82,12 @@ public struct YokdilMockExamScreen: View {
                     Text("\(state.track.titleTr) kitapçığı · gerçek bölüm sırası · yanlış doğruyu götürmez")
                         .font(AppTheme.Typography.bodyMedium)
                         .foregroundStyle(AppTheme.Colors.neutral500)
+                    if let last = state.lastAttemptScore {
+                        Label(String(format: "Son denemen: %.2f puan · bu kez geçmeye çalış", last), systemImage: "clock.arrow.circlepath")
+                            .font(AppTheme.Typography.caption.weight(.semibold))
+                            .foregroundStyle(AppTheme.Colors.primary700)
+                            .padding(.top, 2)
+                    }
                 }
 
                 targetCard(state)
@@ -407,6 +413,30 @@ public struct YokdilMockExamScreen: View {
 
     // MARK: - 3. Sonuç
 
+    private func trendCard(_ trend: YokdilMockExamTrend) -> some View {
+        let isUp = (trend.deltaFromPrevious ?? 0) >= 0
+        return VStack(alignment: .leading, spacing: AppTheme.Spacing.sm) {
+            HStack {
+                Text("Deneme Trendin")
+                    .font(AppTheme.Typography.label.weight(.bold))
+                Spacer()
+                if let delta = trend.deltaTextTr {
+                    Label(delta, systemImage: isUp ? "arrow.up.right" : "arrow.down.right")
+                        .font(AppTheme.Typography.label.weight(.bold))
+                        .foregroundStyle(isUp ? AppTheme.Colors.success : AppTheme.Colors.error)
+                }
+            }
+            ScoreSparkline(scores: trend.recentScores)
+                .frame(height: 44)
+            Text(String(format: "%d deneme · en iyi %.2f · son %d ortalaması %.2f", trend.attemptCount, trend.bestScore, min(trend.attemptCount, YokdilMockExamTrendUseCase.rollingWindow), trend.rollingAverage))
+                .font(AppTheme.Typography.caption)
+                .foregroundStyle(AppTheme.Colors.neutral500)
+        }
+        .padding(AppTheme.Spacing.base)
+        .background(AppTheme.Colors.surface)
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.chip))
+    }
+
     private func resultView(_ state: YokdilMockExamViewState) -> some View {
         ScrollView {
             if let result = state.result {
@@ -427,6 +457,10 @@ public struct YokdilMockExamScreen: View {
                             statPill("Boş", result.blankCount, AppTheme.Colors.neutral500)
                         }
                         .padding(.top, 6)
+                    }
+
+                    if let trend = state.trend, trend.attemptCount >= 2 {
+                        trendCard(trend)
                     }
 
                     Text(result.recommendationTr)

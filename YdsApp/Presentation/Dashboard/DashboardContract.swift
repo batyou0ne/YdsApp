@@ -45,6 +45,8 @@ public struct DashboardViewState: Equatable, Sendable {
     public let isMockExamPresented: Bool
     /// Alanına göre en yakın e-YÖKDİL oturumu (Domain'de hesaplanır)
     public let examCountdown: YokdilExamCountdownUseCase.Countdown?
+    /// Deneme geçmişinden türetilen puan trendi (hiç deneme yoksa nil)
+    public let mockExamTrend: YokdilMockExamTrend?
 
     public init(
         profile: UserStudyProfile = UserStudyProfile(hasCompletedOnboarding: true),
@@ -67,7 +69,8 @@ public struct DashboardViewState: Equatable, Sendable {
         latestCheckInReport: CheckInReport? = nil,
         isWeeklyCheckInSheetPresented: Bool = false,
         isMockExamPresented: Bool = false,
-        examCountdown: YokdilExamCountdownUseCase.Countdown? = nil
+        examCountdown: YokdilExamCountdownUseCase.Countdown? = nil,
+        mockExamTrend: YokdilMockExamTrend? = nil
     ) {
         self.profile = profile
         self.reportCard = reportCard
@@ -82,6 +85,18 @@ public struct DashboardViewState: Equatable, Sendable {
         self.isWeeklyCheckInSheetPresented = isWeeklyCheckInSheetPresented
         self.isMockExamPresented = isMockExamPresented
         self.examCountdown = examCountdown
+        self.mockExamTrend = mockExamTrend
+    }
+
+    /// Deneme kartının alt satırı: geçmiş varsa son puan + değişim, yoksa format özeti.
+    public var mockExamSubtitleTr: String {
+        guard let trend = mockExamTrend else {
+            return "Gerçek bölüm sırası · 20 / 40 / 80 soru · bölüm karnesi"
+        }
+        var text = String(format: "Son deneme %.2f puan", trend.latestScore)
+        if let delta = trend.deltaTextTr { text += " (\(delta))" }
+        text += " · \(trend.attemptCount) deneme"
+        return text
     }
 
     /// Geri sayım: takvimden gelen gün, yoksa profildeki manuel değer
