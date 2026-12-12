@@ -392,6 +392,8 @@ public struct MicroSprintScreen: View {
             return "KUTUP RADARI İPUÇLARI (SOL VE SAĞ CÜMLE YÖNÜ)"
         case .irrelevantSentenceDetective:
             return "DEDEKTİF İPUÇLARI (ZAMİR KÖPRÜSÜ & KONU KAYMASI)"
+        case .readingAndParagraphLab:
+            return "OKUMA İPUÇLARI (SORU KÖKÜ → METİNDE TARAMA)"
         case .clozeAndDialogueSprint, .diagnosticMiniTest:
             return "SINAV STRATEJİ İPUÇLARI"
         }

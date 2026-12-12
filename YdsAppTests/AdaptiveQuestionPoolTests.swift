@@ -4,7 +4,7 @@ import XCTest
 final class AdaptiveQuestionPoolTests: XCTestCase {
     private let targetCategories: [QuestionCategory] = [
         .academicVocab, .conjunction, .preposition,
-        .reductionAndTense, .sentenceCompletion, .dialogueAndRestatement
+        .reductionAndTense, .sentenceCompletion, .paragraphCompletion
     ]
     private let minPerCell = 2
 

@@ -36,7 +36,7 @@ final class WeeklyCheckInTests: XCTestCase {
         let clozeCount = questions.filter { $0.category == .clozeTest }.count
         XCTAssertEqual(clozeCount, 2, "Cloze Test 2 soru olmalıdır")
 
-        let readingCount = questions.filter { $0.category == .dialogueAndRestatement || $0.category == .irrelevantSentence }.count
+        let readingCount = questions.filter { [.readingComprehension, .paragraphCompletion, .irrelevantSentence].contains($0.category) }.count
         XCTAssertEqual(readingCount, 3, "Paragraf, Yakın Anlam & Akış Bozan 3 soru olmalıdır")
 
         // Toplam kontrol: 3 + 3 + 2 + 2 + 2 + 3 = 15

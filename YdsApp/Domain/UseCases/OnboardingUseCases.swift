@@ -87,7 +87,7 @@ public struct EvaluateDiagnosticTestUseCase: Sendable {
         let baseRatio = min(max(calibratedScore / 100.0, 0.25), 0.85)
         let targetRatio = min(max(effectiveTarget / 100.0, baseRatio + 0.15), 0.95)
 
-        let records: [CategoryMasteryRecord] = QuestionCategory.allCases.map { category in
+        let records: [CategoryMasteryRecord] = QuestionCategory.yokdilCategories.map { category in
             let answeredItem = answers.first { $0.question.category == category }
             let categoryRatio: Double
             if let answeredItem {

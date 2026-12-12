@@ -56,3 +56,8 @@ public protocol WeeklyCheckInRepository: Sendable {
     func getLatestReport() async -> CheckInReport?
     func saveCheckInReport(_ report: CheckInReport) async
 }
+
+/// YÖKDİL / e-YÖKDİL oturum takvimi erişim protokolü (ÖSYM takvimi, uzak senkronla güncellenebilir)
+public protocol ExamCalendarRepository: Sendable {
+    func getUpcomingSessions() async -> [YokdilExamSession]
+}

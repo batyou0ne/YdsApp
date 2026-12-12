@@ -52,6 +52,37 @@ public struct CategoryMasteryRecord: Identifiable, Codable, Equatable, Sendable 
     }
 }
 
+public extension Array where Element == CategoryMasteryRecord {
+    /// Kayıtları YÖKDİL formatına normalize eder:
+    /// - YÖKDİL'de olmayan kategoriler (örn. diyalog) atılır,
+    /// - Eksik YÖKDİL kategorileri (eski kayıtlarda bulunmayan paragraf tamamlama / okuma)
+    ///   mevcut kayıtların puan ağırlıklı ortalama ustalığıyla tamamlanır (puan sıçraması/çöküşü olmaz),
+    /// - Sıra `QuestionCategory.yokdilCategories` ile aynıdır.
+    func normalizedForYokdil() -> [CategoryMasteryRecord] {
+        let yokdilRecords = filter { $0.category.isInYokdil }
+        let weightSum = yokdilRecords.reduce(0.0) { $0 + $1.category.maxScorePoints }
+        let averageRatio = weightSum > 0
+            ? yokdilRecords.reduce(0.0) { $0 + $1.currentMasteryRatio * $1.category.maxScorePoints } / weightSum
+            : 0.46
+        let averageTarget = yokdilRecords.isEmpty
+            ? 0.85
+            : yokdilRecords.reduce(0.0) { $0 + $1.targetMasteryRatio } / Double(yokdilRecords.count)
+
+        return QuestionCategory.yokdilCategories.map { category in
+            if let existing = yokdilRecords.first(where: { $0.category == category }) {
+                return existing
+            }
+            return CategoryMasteryRecord(
+                category: category,
+                currentMasteryRatio: averageRatio,
+                targetMasteryRatio: averageTarget,
+                questionsSolvedCount: 0,
+                correctAnswersCount: 0
+            )
+        }
+    }
+}
+
 /// Canlı Puan Değişiminin Kaynağı (iOS <-> Android 1:1 Enum)
 public enum ScoreSource: String, Codable, CaseIterable, Equatable, Sendable {
     case sprint = "SPRINT"

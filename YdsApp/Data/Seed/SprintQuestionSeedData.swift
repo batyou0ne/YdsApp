@@ -9,7 +9,8 @@ public enum SprintQuestionSeedData {
         polarityRadarQuestions +
         SprintQuestionExtendedSeedData.irrelevantDetectiveQuestions +
         SprintQuestionExtendedSeedData.clozeAndDialogueQuestions +
-        SprintQuestionAdaptivePoolSeedData.allQuestions
+        SprintQuestionAdaptivePoolSeedData.allQuestions +
+        YokdilReadingSeedData.allQuestions
 
     // MARK: - 1. 5 SORULUK STRATEJİK SEVİYE TESPİTİ (ONBOARDING DIAGNOSTIC)
     public static let diagnosticQuestions: [SprintQuestion] = [
