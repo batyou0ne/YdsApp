@@ -35,7 +35,7 @@ public struct StrategicPaywallSheetView: View {
                     HStack(spacing: 6) {
                         Image(systemName: "crown.fill")
                             .foregroundStyle(AppTheme.proGold)
-                        Text("YDS & YÖKDİL PRO KOÇLUK")
+                        Text("YÖKDİL PRO KOÇLUK")
                             .font(.caption.weight(.heavy))
                             .foregroundStyle(AppTheme.proGold)
                     }
@@ -44,7 +44,7 @@ public struct StrategicPaywallSheetView: View {
                     .background(AppTheme.proGold.opacity(0.16))
                     .clipShape(Capsule())
 
-                    Text("\(currentScoreText) -> \(targetScoreText) Puan Sıçramasını Kilitleme")
+                    Text("\(currentScoreText) → \(targetScoreText): Hedef Puanını Güvenceye Al")
                         .font(.title2.weight(.heavy))
                         .foregroundStyle(AppTheme.textPrimary)
                         .multilineTextAlignment(.center)
@@ -102,7 +102,7 @@ public struct StrategicPaywallSheetView: View {
                 } label: {
                     HStack {
                         Image(systemName: "bolt.shield.fill")
-                        Text("YDS Pro'yu Başlat ve Tüm Kilitleri Aç")
+                        Text("YÖKDİL Pro'yu Başlat ve Tüm Kilitleri Aç")
                             .font(.headline.weight(.bold))
                     }
                     .frame(maxWidth: .infinity)

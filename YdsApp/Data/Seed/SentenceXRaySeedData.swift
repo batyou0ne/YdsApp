@@ -728,7 +728,7 @@ public enum SentenceXRaySeedData {
                     id: "xs2-s5",
                     text: "paved the way for",
                     role: .mainVerb,
-                    examLogicTipTr: "2. ANA YÜKLEM & KALIP: 'pave the way FOR' (-e zemin hazırlamak / yolunu açmak). YDS/YÖKDİL'de her yıl mutlaka şıklarda yer alır!",
+                    examLogicTipTr: "2. ANA YÜKLEM & KALIP: 'pave the way FOR' (-e zemin hazırlamak / yolunu açmak). YÖKDİL'de her yıl mutlaka şıklarda yer alır!",
                     segmentPolarity: .positive
                 ),
                 SentenceSegment(

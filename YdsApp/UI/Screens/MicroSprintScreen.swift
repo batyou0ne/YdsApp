@@ -47,7 +47,7 @@ public struct MicroSprintScreen: View {
                                 onUnlockProCoach: {
                                     viewModel.onEvent(
                                         .openPaywall(
-                                            "Düştüğün sınav tuzağını (\(wrongOption.distractorCoachFeedback.grammarRuleTag)) ve 5 saniyelik şık eleme kuralını bulanıklık olmadan açmak için YDS Pro'ya geç."
+                                            "Düştüğün sınav tuzağını (\(wrongOption.distractorCoachFeedback.grammarRuleTag)) ve 5 saniyelik şık eleme kuralını bulanıklık olmadan açmak için YÖKDİL Pro'ya geç."
                                         )
                                     )
                                 },
@@ -170,7 +170,7 @@ public struct MicroSprintScreen: View {
     private func trackFilterBar(state: MicroSprintViewState) -> some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 10) {
-                ForEach(AcademicTrack.allCases, id: \.self) { track in
+                ForEach(AcademicTrack.yokdilTracks, id: \.self) { track in
                     let isSelected = state.selectedTrack == track
                     Button {
                         viewModel.onEvent(.selectTrack(track))

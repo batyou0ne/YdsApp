@@ -24,7 +24,7 @@ public enum Vocab3DInteractionMode: String, CaseIterable, Equatable, Sendable {
     }
 }
 
-/// 3 Boyutlu Kelime Ustalık Testi (Anlam / Zorunlu Edat / YDS İkizi) soru durumu
+/// 3 Boyutlu Kelime Ustalık Testi (Anlam / Zorunlu Edat / YÖKDİL İkizi) soru durumu
 public struct Vocab3DQuizQuestionState: Equatable, Sendable {
     public let dimension: VocabQuizDimension
     public let promptTitleTr: String
@@ -56,7 +56,7 @@ public struct Vocab3DQuizQuestionState: Equatable, Sendable {
     }
 }
 
-/// 3 Boyutlu Kelime, Zorunlu Edat ve YDS İkizleri Ekran Durumu (Immutable ViewState - SwiftUI <-> Jetpack Compose 1:1)
+/// 3 Boyutlu Kelime, Zorunlu Edat ve YÖKDİL İkizleri Ekran Durumu (Immutable ViewState - SwiftUI <-> Jetpack Compose 1:1)
 public struct Vocab3DViewState: Equatable, Sendable {
     public let profile: UserStudyProfile
     public let selectedTrack: AcademicTrack
@@ -81,7 +81,7 @@ public struct Vocab3DViewState: Equatable, Sendable {
         lastEvaluationFeedbackTr: String? = nil,
         lastEarnedScoreDeltaText: String? = nil,
         isPaywallPresented: Bool = false,
-        paywallReasonTr: String = "YÖKDİL Sağlık, Fen ve Sosyal Bilimler 3 boyutlu kelime paketleri arasında sınırsız geçiş için YDS Pro'ya yükselt."
+        paywallReasonTr: String = "YÖKDİL Sağlık, Fen ve Sosyal Bilimler 3 boyutlu kelime paketleri arasında sınırsız geçiş için YÖKDİL Pro'ya yükselt."
     ) {
         self.profile = profile
         self.selectedTrack = selectedTrack

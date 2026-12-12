@@ -95,7 +95,7 @@ public struct FlashCardView: View {
         .glowShadow(AppTheme.Shadows.card)
     }
 
-    // Arka Yüz (Türkçe Karşılık + Zorunlu Edat + YDS İkizleri + Örnek Cümle)
+    // Arka Yüz (Türkçe Karşılık + Zorunlu Edat + YÖKDİL İkizleri + Örnek Cümle)
     private var backCard: some View {
         VStack(alignment: .leading, spacing: AppTheme.Spacing.md) {
             HStack {
@@ -123,7 +123,7 @@ public struct FlashCardView: View {
                 .fontWeight(.bold)
                 .foregroundStyle(AppTheme.Colors.neutral900)
 
-            // Eş Anlamlılar (YDS İkizleri)
+            // Eş Anlamlılar (YÖKDİL İkizleri)
             VStack(alignment: .leading, spacing: 4) {
                 Text("YDS / YÖKDİL Eş Anlamlıları:")
                     .font(AppTheme.Typography.caption)

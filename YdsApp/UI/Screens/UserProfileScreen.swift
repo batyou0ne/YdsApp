@@ -6,7 +6,7 @@ import SwiftUI
 public struct UserProfileScreen: View {
     @State private var dailyGoalCount: Int = 20
     @State private var notificationsEnabled: Bool = true
-    @State private var selectedExam: String = "YDS İlkbahar"
+    @State private var selectedExam: String = "e-YÖKDİL"
     @State private var selectedTrack: String = "Sağlık Bilimleri"
 
     public init() {}
@@ -99,7 +99,7 @@ public struct UserProfileScreen: View {
             StatCardView(
                 title: "Sınav Geri Sayımı",
                 value: "47 Gün",
-                subtitle: "ÖSYM YDS İlkbahar",
+                subtitle: "ÖSYM e-YÖKDİL",
                 iconSystemName: "timer",
                 accentColor: AppTheme.Colors.warning
             )
@@ -218,7 +218,7 @@ public struct UserProfileScreen: View {
             }
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("YDS Pro Strateji Paketi")
+                Text("YÖKDİL Pro Strateji Paketi")
                     .font(AppTheme.Typography.bodyLarge)
                     .fontWeight(.bold)
                     .foregroundStyle(AppTheme.Colors.neutral900)

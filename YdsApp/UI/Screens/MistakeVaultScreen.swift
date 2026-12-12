@@ -49,7 +49,7 @@ public struct MistakeVaultScreen: View {
             )
         ) {
             StrategicPaywallSheetView(
-                reasonMessageTr: "Hata Kumbarasındaki tüm sınav tuzaklarını (trapReason) ve 5 saniyelik şık eleme kurallarını (winningRule) bulanıklık olmadan açmak için YDS Pro'ya geç.",
+                reasonMessageTr: "Hata Kumbarasındaki tüm sınav tuzaklarını (trapReason) ve 5 saniyelik şık eleme kurallarını (winningRule) bulanıklık olmadan açmak için YÖKDİL Pro'ya geç.",
                 currentScoreText: state.formattedCurrentScore,
                 targetScoreText: state.formattedTargetScore,
                 selectedTier: .proAnnual,

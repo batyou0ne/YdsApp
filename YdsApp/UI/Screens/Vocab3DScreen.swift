@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 3 Boyutlu Kelime, Zorunlu Edat ve YDS İkizleri Antrenman Ekranı
+/// 3 Boyutlu Kelime, Zorunlu Edat ve YÖKDİL İkizleri Antrenman Ekranı
 /// KURAL: Görünüm (View) içinde 3 boyutlu ustalık (`isFullyLearned`) veya puan hesabı bulunmaz; yalnızca `viewModel.state` gözlemlenir ve `viewModel.onEvent(...)` tetiklenir.
 public struct Vocab3DScreen: View {
     @ObservedObject private var viewModel: Vocab3DViewModel
@@ -95,7 +95,7 @@ public struct Vocab3DScreen: View {
                         .font(.title3.weight(.heavy))
                         .foregroundStyle(AppTheme.textPrimary)
                 }
-                Text("1. Anlam • 2. Zorunlu Edat • 3. YDS İkizleri doğrulanmadan kelime öğrenildi sayılmaz.")
+                Text("1. Anlam • 2. Zorunlu Edat • 3. YÖKDİL İkizleri doğrulanmadan kelime öğrenildi sayılmaz.")
                     .font(.caption)
                     .foregroundStyle(AppTheme.textSecondary)
             }
@@ -141,7 +141,7 @@ public struct Vocab3DScreen: View {
     private func trackFilterBar(state: Vocab3DViewState) -> some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 10) {
-                ForEach(AcademicTrack.allCases, id: \.self) { track in
+                ForEach(AcademicTrack.yokdilTracks, id: \.self) { track in
                     let isSelected = state.selectedTrack == track
                     Button {
                         viewModel.onEvent(.selectTrack(track))
@@ -244,7 +244,7 @@ public struct Vocab3DScreen: View {
                 )
                 quizDimensionTabButton(
                     dimension: .synonym,
-                    title: "3. YDS İkizi",
+                    title: "3. YÖKDİL İkizi",
                     isMastered: card.masteryProgress.isSynonymMastered,
                     isActive: state.activeDimensionTab == .synonym
                 )

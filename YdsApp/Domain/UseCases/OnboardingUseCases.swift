@@ -72,7 +72,7 @@ public struct EvaluateDiagnosticTestUseCase: Sendable {
         let diagnosticEquivalentScore = 30.0 + (diagnosticRatio * 52.5)
         let blendedRaw = (declaredBaselineScore * 0.65) + (diagnosticEquivalentScore * 0.35) + 1.25
         let calibratedScore = scoreCalculator.roundToQuarterPoint(min(max(blendedRaw, 25.0), 92.5))
-        let effectiveTarget = max(targetScore, calibratedScore + 10.0)
+        let effectiveTarget = min(100.0, max(0.0, targetScore)) // YÖKDİL amaç hedefi korunur
         let neededScore = scoreCalculator.roundToQuarterPoint(max(0.0, effectiveTarget - calibratedScore))
 
         // Yanlış yapılan sorulara göre en zayıf 2 alanı belirle

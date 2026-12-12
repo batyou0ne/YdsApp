@@ -267,7 +267,7 @@ public struct LessonDetailScreen: View {
                 .foregroundStyle(AppTheme.Colors.neutral700)
                 .lineSpacing(4)
 
-            Text("YDS & YÖKDİL Soru Çözüm İpuçları:")
+            Text("YÖKDİL Soru Çözüm İpuçları:")
                 .font(AppTheme.Typography.label)
                 .fontWeight(.bold)
                 .foregroundStyle(AppTheme.Colors.neutral900)

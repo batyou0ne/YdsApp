@@ -108,7 +108,7 @@ public final class Vocab3DViewModel: ObservableObject {
         switch dimension {
         case .meaning:
             promptTitleTr = "1. Boyut: Akademik Anlam Doğrulaması"
-            promptStem = "'\(card.formattedWithPreposition)' akademik kelimesinin YDS/YÖKDİL karşılığı nedir?"
+            promptStem = "'\(card.formattedWithPreposition)' akademik kelimesinin YÖKDİL karşılığı nedir?"
             correctOption = card.academicMeaningTr
             distractors = card.meaningDistractorsTr
 
@@ -119,7 +119,7 @@ public final class Vocab3DViewModel: ObservableObject {
             distractors = card.prepositionDistractors
 
         case .synonym:
-            promptTitleTr = "3. Boyut: YDS İkizi (Eş Anlam) Doğrulaması"
+            promptTitleTr = "3. Boyut: YÖKDİL İkizi (Eş Anlam) Doğrulaması"
             promptStem = "'\(card.formattedWithPreposition)' paketinin yakın anlam ve paragraf sorularındaki YDS ikizi hangisidir?"
             correctOption = card.ydsTwins.first ?? card.formattedWithPreposition
             distractors = card.twinDistractors
@@ -173,7 +173,7 @@ public final class Vocab3DViewModel: ObservableObject {
             !checkEntitlementUseCase.canSwitchAcademicTrackFilter(tier: state.profile.subscriptionTier) {
             updateState(
                 isPaywallPresented: true,
-                paywallReasonTr: "YÖKDİL Sağlık, Fen ve Sosyal Bilimler 3 boyutlu kelime paketleri arasında sınırsız geçiş yapmak için YDS Pro'ya yükselt."
+                paywallReasonTr: "YÖKDİL Sağlık, Fen ve Sosyal Bilimler 3 boyutlu kelime paketleri arasında sınırsız geçiş yapmak için YÖKDİL Pro'ya yükselt."
             )
             return
         }

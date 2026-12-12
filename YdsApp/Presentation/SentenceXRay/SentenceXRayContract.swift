@@ -23,7 +23,7 @@ public struct SentenceXRayViewState: Equatable, Sendable {
         selectedSegmentId: String? = nil,
         isTranslationVisible: Bool = false,
         isPaywallPresented: Bool = false,
-        paywallReasonTr: String = "Ücretsiz planda günde 1 Cümle Röntgeni açabilirsin. Sınırsız Cümle Röntgeni ve alan filtreleri için YDS Pro'ya geç.",
+        paywallReasonTr: String = "Ücretsiz planda günde 1 Cümle Röntgeni açabilirsin. Sınırsız Cümle Röntgeni ve alan filtreleri için YÖKDİL Pro'ya geç.",
         scoreToastMessageTr: String? = nil,
         masteredItemIds: Set<String> = []
     ) {

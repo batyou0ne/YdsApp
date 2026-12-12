@@ -100,9 +100,9 @@ public enum SubscriptionTier: String, Codable, CaseIterable, Equatable, Sendable
         case .free:
             return "Ücretsiz Plan"
         case .proMonthly:
-            return "YDS Pro (Aylık)"
+            return "YÖKDİL Pro (Aylık)"
         case .proAnnual:
-            return "YDS Pro (Yıllık Avantaj)"
+            return "YÖKDİL Pro (Yıllık Avantaj)"
         }
     }
 }

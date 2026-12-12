@@ -66,7 +66,7 @@ public struct MicroSprintViewState: Equatable, Sendable {
         latestScoreExplanation: ScoreChangeExplanation? = nil,
         latestScoreTransitionText: String? = nil,
         isPaywallPresented: Bool = false,
-        paywallReasonTr: String = "Düştüğün sınav tuzağını (trapReason) ve doğru şık kısa yolunu (winningRule) bulanıklık olmadan görmek için YDS Pro'ya geç."
+        paywallReasonTr: String = "Düştüğün sınav tuzağını (trapReason) ve doğru şık kısa yolunu (winningRule) bulanıklık olmadan görmek için YÖKDİL Pro'ya geç."
     ) {
         self.profile = profile
         self.selectedMode = selectedMode

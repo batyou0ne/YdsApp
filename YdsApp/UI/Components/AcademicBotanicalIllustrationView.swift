@@ -132,7 +132,7 @@ public struct AcademicBotanicalIllustrationView: View {
                     .frame(width: height * 0.26, height: height * 0.32)
                     .overlay(
                         VStack(spacing: 3) {
-                            Text("YDS")
+                            Text("YÖKDİL")
                                 .font(.system(size: height * 0.07, weight: .bold, design: .rounded))
                                 .foregroundStyle(AppTheme.Colors.neutral900)
                             Text("ACADEMIC")

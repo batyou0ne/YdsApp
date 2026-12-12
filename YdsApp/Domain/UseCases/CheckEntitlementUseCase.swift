@@ -32,4 +32,9 @@ public struct CheckEntitlementUseCase: Sendable {
     public func canSwitchAcademicTrackFilter(tier: SubscriptionTier) -> Bool {
         tier.isPro
     }
+
+    /// Ücretsiz kullanıcı yalnızca Çeyrek Deneme (20 soru) çözebilir; Yarım ve Tam YÖKDİL denemesi Pro'dur.
+    public func canStartMockExam(format: YokdilMockExamFormat, tier: SubscriptionTier) -> Bool {
+        tier.isPro || format == .quarter
+    }
 }
