@@ -8,6 +8,9 @@ private actor RecordingMistakeVault: MistakeVaultRepository {
     func recordMistake(question: SprintQuestion, selectedOption: QuestionOption, date: Date) async {
         recorded.append(question.id)
     }
+    func recordSkippedQuestion(question: SprintQuestion, date: Date) async {
+        recorded.append(question.id)
+    }
     func markMistakeReviewed(mistakeId: String, answeredCorrectly: Bool) async {}
     func recordedIds() -> [String] { recorded }
 }

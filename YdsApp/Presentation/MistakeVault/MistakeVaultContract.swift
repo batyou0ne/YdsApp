@@ -14,7 +14,7 @@ public struct MistakeVaultViewState: Equatable, Sendable {
 
     public init(
         profile: UserStudyProfile = UserStudyProfile(hasCompletedOnboarding: true),
-        allMistakes: [MistakeVaultItem] = MistakeVaultSeedData.initialMistakes,
+        allMistakes: [MistakeVaultItem] = [],
         selectedCategoryFilter: QuestionCategory? = nil,
         showOnlyUnresolved: Bool = false,
         activePracticeQuestion: SprintQuestion? = nil,

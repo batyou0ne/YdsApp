@@ -418,7 +418,8 @@ public struct EvaluateWeeklyCheckInUseCase: Sendable {
             topImprovedCategory: topImproved,
             topDroppedCategory: topDropped,
             nextWeekFocusRecommendationTr: nextWeekAdviceTr,
-            isPaywallBlurActive: isPaywallBlur
+            isPaywallBlurActive: isPaywallBlur,
+            questionIds: questions.map(\.id)
         )
 
         let finalProfile = calibrationResult.updatedProfile.copying(

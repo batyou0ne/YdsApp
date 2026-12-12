@@ -66,6 +66,9 @@ public struct CheckInReport: Identifiable, Codable, Equatable, Sendable {
     public let topDroppedCategory: QuestionCategory?
     public let nextWeekFocusRecommendationTr: String
     public let isPaywallBlurActive: Bool
+    /// Bu check-in'de sorulan soruların kimlikleri: sonraki hafta tekrar sorulmamaları için.
+    /// Eski kayıtlarda yoktur (nil).
+    public let questionIds: [String]?
 
     public init(
         id: String = UUID().uuidString,
@@ -86,7 +89,8 @@ public struct CheckInReport: Identifiable, Codable, Equatable, Sendable {
         topImprovedCategory: QuestionCategory? = nil,
         topDroppedCategory: QuestionCategory? = nil,
         nextWeekFocusRecommendationTr: String,
-        isPaywallBlurActive: Bool = false
+        isPaywallBlurActive: Bool = false,
+        questionIds: [String]? = nil
     ) {
         self.id = id
         self.date = date
@@ -107,6 +111,7 @@ public struct CheckInReport: Identifiable, Codable, Equatable, Sendable {
         self.topDroppedCategory = topDroppedCategory
         self.nextWeekFocusRecommendationTr = nextWeekFocusRecommendationTr
         self.isPaywallBlurActive = isPaywallBlurActive
+        self.questionIds = questionIds
     }
 
     /// "53.75 ➔ 56.25 (+2.50 puan)" formatı

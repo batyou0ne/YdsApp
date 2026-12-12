@@ -100,12 +100,30 @@ public actor DefaultVocabularyRepository: VocabularyRepository {
     private var cards: [Vocab3DCard]
 
     public init() {
+        let stored: [Vocab3DCard]
         if let data = UserDefaults.standard.data(forKey: vocabStorageKey),
-           let decoded = try? JSONDecoder().decode([Vocab3DCard].self, from: data),
-           !decoded.isEmpty {
-            self.cards = decoded
+           let decoded = try? JSONDecoder().decode([Vocab3DCard].self, from: data) {
+            stored = decoded
         } else {
-            self.cards = Vocab3DSeedData.allCards
+            stored = []
+        }
+        self.cards = Self.merge(seed: Vocab3DSeedData.allCards, stored: stored)
+    }
+
+    /// Güncel seed içeriği + kayıtlı ilerleme. Yeni eklenen kartlar mevcut kullanıcılara da gelir,
+    /// içerik düzeltmeleri yansır; kullanıcının ustalık ilerlemesi korunur.
+    static func merge(seed: [Vocab3DCard], stored: [Vocab3DCard]) -> [Vocab3DCard] {
+        let progressById = Dictionary(stored.map { ($0.id, $0.masteryProgress) }, uniquingKeysWith: { first, _ in first })
+        return seed.map { card in
+            guard let progress = progressById[card.id] else { return card }
+            return Vocab3DCard(
+                id: card.id, headword: card.headword, partOfSpeech: card.partOfSpeech, track: card.track,
+                academicMeaningTr: card.academicMeaningTr, mandatoryPreposition: card.mandatoryPreposition,
+                ydsTwins: card.ydsTwins, meaningDistractorsTr: card.meaningDistractorsTr,
+                prepositionDistractors: card.prepositionDistractors, twinDistractors: card.twinDistractors,
+                examExampleSentenceEn: card.examExampleSentenceEn, examExampleSentenceTr: card.examExampleSentenceTr,
+                examTipTr: card.examTipTr, masteryProgress: progress
+            )
         }
     }
 
@@ -204,12 +222,14 @@ public actor DefaultMistakeVaultRepository: MistakeVaultRepository {
     private var mistakes: [MistakeVaultItem]
 
     public init() {
+        // Yeni kullanıcı boş kumbarayla başlar: örnek (seed) hatalar gerçek kullanıcıya gösterilmez.
+        // Kayıtlı ama boş bir kumbara da boş kalır. Eski sürümlerden kalan örnek kayıtlar temizlenir.
         if let data = UserDefaults.standard.data(forKey: mistakeStorageKey),
-           let decoded = try? JSONDecoder().decode([MistakeVaultItem].self, from: data),
-           !decoded.isEmpty {
-            self.mistakes = decoded
+           let decoded = try? JSONDecoder().decode([MistakeVaultItem].self, from: data) {
+            let seedIds = Set(MistakeVaultSeedData.initialMistakes.map(\.id))
+            self.mistakes = decoded.filter { !seedIds.contains($0.id) }
         } else {
-            self.mistakes = MistakeVaultSeedData.initialMistakes
+            self.mistakes = []
         }
     }
 
@@ -222,53 +242,59 @@ public actor DefaultMistakeVaultRepository: MistakeVaultRepository {
         selectedOption: QuestionOption,
         date: Date = Date()
     ) async {
-        let feedback = selectedOption.distractorCoachFeedback
-        let correctOptionText = question.correctOption?.text ?? question.correctOptionId
+        upsert(
+            question: question,
+            selectedId: selectedOption.id,
+            selectedText: selectedOption.text,
+            feedback: selectedOption.distractorCoachFeedback,
+            date: date
+        )
+    }
 
+    public func recordSkippedQuestion(question: SprintQuestion, date: Date = Date()) async {
+        let correctFeedback = question.correctOption?.distractorCoachFeedback
+        let feedback = DistractorExplanation(
+            praiseTextTr: "Emin olmadığını fark ettin; şimdi kuralı öğrenme zamanı.",
+            trapReasonTr: "Bu soruyu boş bıraktın. YÖKDİL'de yanlış doğruyu götürmez: boş bırakılan her soru ortalama 0.25 puan kaybettirir. Emin değilsen eleme yap ve mutlaka işaretle.",
+            winningRuleTr: correctFeedback?.winningRuleTr ?? "",
+            grammarRuleTag: correctFeedback?.grammarRuleTag ?? "SKIPPED_QUESTION"
+        )
+        upsert(question: question, selectedId: "", selectedText: "Hiçbir şık işaretlenmedi", feedback: feedback, date: date)
+    }
+
+    private func upsert(
+        question: SprintQuestion,
+        selectedId: String,
+        selectedText: String,
+        feedback: DistractorExplanation,
+        date: Date
+    ) {
+        let correctOptionText = question.correctOption?.text ?? question.correctOptionId
+        let existing = mistakes.firstIndex(where: { $0.questionId == question.id }).map { mistakes[$0] }
+        let item = MistakeVaultItem(
+            id: existing?.id ?? "mv-\(question.id)-\(Int(date.timeIntervalSince1970))",
+            questionId: question.id,
+            stemPreview: String(question.stemText.prefix(135)),
+            selectedWrongOptionId: selectedId,
+            selectedWrongOptionText: selectedText,
+            correctOptionId: question.correctOptionId,
+            correctOptionText: correctOptionText,
+            category: question.category,
+            track: question.track,
+            grammarRuleTag: feedback.grammarRuleTag,
+            grammarRuleTitleTr: Self.ruleTitle(for: feedback.grammarRuleTag, category: question.category),
+            praiseTextTr: feedback.praiseTextTr,
+            trapReasonTr: feedback.trapReasonTr,
+            winningRuleTr: feedback.winningRuleTr,
+            failedCount: (existing?.failedCount ?? 0) + 1,
+            masteredInReviewCount: 0,
+            isResolved: false,
+            lastMistakeDate: date
+        )
         if let index = mistakes.firstIndex(where: { $0.questionId == question.id }) {
-            let existing = mistakes[index]
-            mistakes[index] = MistakeVaultItem(
-                id: existing.id,
-                questionId: question.id,
-                stemPreview: String(question.stemText.prefix(135)),
-                selectedWrongOptionId: selectedOption.id,
-                selectedWrongOptionText: selectedOption.text,
-                correctOptionId: question.correctOptionId,
-                correctOptionText: correctOptionText,
-                category: question.category,
-                track: question.track,
-                grammarRuleTag: feedback.grammarRuleTag,
-                grammarRuleTitleTr: Self.ruleTitle(for: feedback.grammarRuleTag, category: question.category),
-                praiseTextTr: feedback.praiseTextTr,
-                trapReasonTr: feedback.trapReasonTr,
-                winningRuleTr: feedback.winningRuleTr,
-                failedCount: existing.failedCount + 1,
-                masteredInReviewCount: 0,
-                isResolved: false,
-                lastMistakeDate: date
-            )
+            mistakes[index] = item
         } else {
-            let newItem = MistakeVaultItem(
-                id: "mv-\(question.id)-\(Int(date.timeIntervalSince1970))",
-                questionId: question.id,
-                stemPreview: String(question.stemText.prefix(135)),
-                selectedWrongOptionId: selectedOption.id,
-                selectedWrongOptionText: selectedOption.text,
-                correctOptionId: question.correctOptionId,
-                correctOptionText: correctOptionText,
-                category: question.category,
-                track: question.track,
-                grammarRuleTag: feedback.grammarRuleTag,
-                grammarRuleTitleTr: Self.ruleTitle(for: feedback.grammarRuleTag, category: question.category),
-                praiseTextTr: feedback.praiseTextTr,
-                trapReasonTr: feedback.trapReasonTr,
-                winningRuleTr: feedback.winningRuleTr,
-                failedCount: 1,
-                masteredInReviewCount: 0,
-                isResolved: false,
-                lastMistakeDate: date
-            )
-            mistakes.insert(newItem, at: 0)
+            mistakes.insert(item, at: 0)
         }
         persist()
     }

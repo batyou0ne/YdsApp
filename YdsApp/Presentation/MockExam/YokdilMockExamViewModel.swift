@@ -20,6 +20,8 @@ public final class YokdilMockExamViewModel: ObservableObject {
     private var timerCancellable: AnyCancellable?
     /// Süre bitimi ile kullanıcı dokunuşu aynı anda gelirse sonucun iki kez kaydedilmesini önler.
     private var isSubmitting = false
+    /// Sınav bitiş anı: arka planda geçen süre de düşülür.
+    private var deadline: Date?
 
     public init(
         container: AppDependencyContainer,
@@ -51,6 +53,7 @@ public final class YokdilMockExamViewModel: ObservableObject {
         case .submit:
             Task { await submit() }
         case .tick:
+            syncRemainingTime()
             if state.phase == .inProgress && state.remainingSeconds == 0 {
                 Task { await submit() }
             }
@@ -58,6 +61,7 @@ public final class YokdilMockExamViewModel: ObservableObject {
             Task { await upgrade(tier) }
         case .restart, .dismiss:
             stopTimer()
+            deadline = nil
         default:
             break
         }
@@ -87,8 +91,16 @@ public final class YokdilMockExamViewModel: ObservableObject {
         }
         apply(.loading(true))
         let pool = await sprintQuestionRepository.getAllQuestions()
-        let paper = buildUseCase.execute(pool: pool, format: state.selectedFormat, track: state.track)
+        // Önceki denemelerde sorulanlar geri planda kalsın: tekrar denemede yeni sorular gelir
+        let solved = Set(await historyRepository.getRecords().flatMap { $0.questionIds ?? [] })
+        let paper = buildUseCase.execute(
+            pool: pool,
+            format: state.selectedFormat,
+            track: state.track,
+            solvedQuestionIds: solved
+        )
         apply(.paperBuilt(paper))
+        deadline = ExamDeadline.deadline(startingAt: now(), durationSeconds: paper.durationSeconds)
         startTimer()
     }
 
@@ -97,6 +109,8 @@ public final class YokdilMockExamViewModel: ObservableObject {
         isSubmitting = true
         defer { isSubmitting = false }
         stopTimer()
+        syncRemainingTime()
+        deadline = nil
         let elapsed = max(0, paper.durationSeconds - state.remainingSeconds)
         let result = evaluateUseCase.execute(
             paper: paper,
@@ -105,17 +119,23 @@ public final class YokdilMockExamViewModel: ObservableObject {
             targetScore: state.targetScore
         )
 
-        // Yanlış ve boş soruları Hata Kumbarasına gönder (tekrar planı için)
+        // Yanlış ve boş soruları Hata Kumbarasına gönder (tekrar planı için).
+        // Boş sorularda kullanıcıya ait olmayan bir şık YAZILMAZ.
         for item in paper.items where state.answers[item.question.id] != item.question.correctOptionId {
             let question = item.question
-            let selected = state.answers[question.id].flatMap { id in question.options.first { $0.id == id } }
-                ?? question.options.first { $0.id != question.correctOptionId }
-            if let selected {
+            if let selected = state.answers[question.id].flatMap({ id in question.options.first { $0.id == id } }) {
                 await mistakeVaultRepository.recordMistake(question: question, selectedOption: selected, date: now())
+            } else {
+                await mistakeVaultRepository.recordSkippedQuestion(question: question, date: now())
             }
         }
 
-        await historyRepository.saveRecord(YokdilMockExamRecord(result: result, track: paper.track, completedAt: now()))
+        await historyRepository.saveRecord(YokdilMockExamRecord(
+            result: result,
+            track: paper.track,
+            completedAt: now(),
+            questionIds: paper.items.map(\.question.id)
+        ))
         let trend = trendUseCase.execute(records: await historyRepository.getRecords())
         apply(.evaluated(result, trend: trend))
     }
@@ -135,6 +155,11 @@ public final class YokdilMockExamViewModel: ObservableObject {
     }
 
     // MARK: - Zamanlayıcı
+
+    private func syncRemainingTime() {
+        guard let deadline else { return }
+        apply(.timeSynced(remainingSeconds: ExamDeadline.remainingSeconds(until: deadline, now: now())))
+    }
 
     private func startTimer() {
         stopTimer()

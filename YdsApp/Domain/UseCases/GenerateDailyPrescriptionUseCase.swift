@@ -141,7 +141,9 @@ public struct GenerateDailyPrescriptionUseCase: Sendable {
                     stepType: .mistakeVaultReview,
                     referenceItemId: mistake.id,
                     titleTr: "Hata Kumbarası: \(mistake.grammarRuleTitleTr)",
-                    subtitleTr: "Tuzak Tekrarı: \(mistake.selectedWrongOptionText) yerine \(mistake.correctOptionText)",
+                    subtitleTr: mistake.isSkipped
+                        ? "Boş Bıraktığın Soru: doğru cevap \(mistake.correctOptionText)"
+                        : "Tuzak Tekrarı: \(mistake.selectedWrongOptionText) yerine \(mistake.correctOptionText)",
                     estimatedScoreImpact: 0.07,
                     isCompleted: isCompleted,
                     isLockedForFreeTier: isLocked

@@ -75,8 +75,11 @@ public struct MistakeVaultScreen: View {
                     Text("Hata Kumbarası & Tuzak Arşivi")
                         .font(.title3.weight(.heavy))
                         .foregroundStyle(AppTheme.textPrimary)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.85)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                Text("Yanlış yaptığın her soru dilbilgisi tuzağı etiketiyle kaydedilir; tekrar çözüp +0.25 puanını geri al.")
+                Text("Yanlış yaptığın ya da boş bıraktığın her soru tuzak etiketiyle kaydedilir; tekrar çözüp +0.25 puanını geri al.")
                     .font(.caption)
                     .foregroundStyle(AppTheme.textSecondary)
             }
@@ -357,7 +360,7 @@ public struct MistakeVaultScreen: View {
             // Yanlış Seçilen Şık vs Doğru Şık
             HStack(spacing: 10) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("YANLIŞ ŞIK (\(item.selectedWrongOptionId))")
+                    Text(item.isSkipped ? "BOŞ BIRAKILDI" : "YANLIŞ ŞIK (\(item.selectedWrongOptionId))")
                         .font(.system(size: 9, weight: .heavy))
                         .foregroundStyle(AppTheme.coralConjunction)
                     Text(item.selectedWrongOptionText)

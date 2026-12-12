@@ -47,6 +47,8 @@ public protocol SprintQuestionRepository: Sendable {
 public protocol MistakeVaultRepository: Sendable {
     func getMistakeItems() async -> [MistakeVaultItem]
     func recordMistake(question: SprintQuestion, selectedOption: QuestionOption, date: Date) async
+    /// Boş bırakılan soruyu, kullanıcı hiçbir şık seçmemiş gibi kaydeder (uydurma şık yazılmaz).
+    func recordSkippedQuestion(question: SprintQuestion, date: Date) async
     func markMistakeReviewed(mistakeId: String, answeredCorrectly: Bool) async
 }
 

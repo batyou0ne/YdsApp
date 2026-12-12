@@ -133,6 +133,8 @@ public enum YokdilMockExamInternalAction: Sendable, Equatable {
     case paperBuilt(YokdilMockExamPaper)
     case evaluated(YokdilMockExamResult, trend: YokdilMockExamTrend?)
     case historyLoaded(lastAttemptScore: Double?)
+    /// Kalan süre bitiş anına göre yeniden hesaplandı
+    case timeSynced(remainingSeconds: Int)
     case subscriptionUpgraded(lockedFormats: Set<YokdilMockExamFormat>)
     case loading(Bool)
 }
@@ -184,8 +186,9 @@ public enum YokdilMockExamReducer {
             s.isQuestionNavigatorPresented = false
 
         case .tick:
-            guard s.phase == .inProgress else { break }
-            s.remainingSeconds = max(0, s.remainingSeconds - 1)
+            // Kalan süre ViewModel'de bitiş anından hesaplanır (`timeSynced`);
+            // saniye saymak arka planda süreyi dondururdu.
+            break
 
         case .openReview(let id):
             s.reviewQuestionId = id
@@ -234,6 +237,10 @@ public enum YokdilMockExamReducer {
             s.remainingSeconds = paper.durationSeconds
             s.result = nil
             s.isLoading = false
+
+        case .timeSynced(let remaining):
+            guard s.phase == .inProgress else { break }
+            s.remainingSeconds = max(0, remaining)
 
         case .historyLoaded(let lastScore):
             s.lastAttemptScore = lastScore
