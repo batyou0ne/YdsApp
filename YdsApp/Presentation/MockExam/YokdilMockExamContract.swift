@@ -22,6 +22,10 @@ public struct YokdilMockExamViewState: Equatable, Sendable {
     public fileprivate(set) var flaggedQuestionIds: Set<String> = []
     public fileprivate(set) var remainingSeconds: Int = 0
     public fileprivate(set) var result: YokdilMockExamResult?
+    /// Bu denemeyle birlikte hesaplanan geçmiş trendi (ilk denemede `attemptCount == 1`).
+    public fileprivate(set) var trend: YokdilMockExamTrend?
+    /// Setup ekranında gösterilen son deneme puanı.
+    public fileprivate(set) var lastAttemptScore: Double?
     public fileprivate(set) var isQuestionNavigatorPresented: Bool = false
     public fileprivate(set) var reviewQuestionId: String?
     public fileprivate(set) var isPaywallBlurActive: Bool = true
@@ -127,7 +131,8 @@ public enum YokdilMockExamUiEvent: Sendable, Equatable {
 public enum YokdilMockExamInternalAction: Sendable, Equatable {
     case setupLoaded(track: AcademicTrack, targetScore: Double, lockedFormats: Set<YokdilMockExamFormat>, isBlurActive: Bool)
     case paperBuilt(YokdilMockExamPaper)
-    case evaluated(YokdilMockExamResult)
+    case evaluated(YokdilMockExamResult, trend: YokdilMockExamTrend?)
+    case historyLoaded(lastAttemptScore: Double?)
     case subscriptionUpgraded(lockedFormats: Set<YokdilMockExamFormat>)
     case loading(Bool)
 }
@@ -230,8 +235,13 @@ public enum YokdilMockExamReducer {
             s.result = nil
             s.isLoading = false
 
-        case .evaluated(let result):
+        case .historyLoaded(let lastScore):
+            s.lastAttemptScore = lastScore
+
+        case .evaluated(let result, let trend):
             s.result = result
+            s.trend = trend
+            if trend != nil { s.lastAttemptScore = result.projectedScore }
             s.phase = .result
             s.isQuestionNavigatorPresented = false
             s.isLoading = false

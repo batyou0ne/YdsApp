@@ -334,7 +334,7 @@ public struct DashboardScreen: View {
                         Text("YÖKDİL Deneme Sınavı")
                             .font(AppTheme.Typography.bodyLarge.weight(.bold))
                             .foregroundStyle(AppTheme.Colors.neutral900)
-                        Text("Gerçek bölüm sırası · 20 / 40 / 80 soru · bölüm karnesi")
+                        Text(state.mockExamSubtitleTr)
                             .font(AppTheme.Typography.caption)
                             .foregroundStyle(AppTheme.Colors.neutral500)
                     }

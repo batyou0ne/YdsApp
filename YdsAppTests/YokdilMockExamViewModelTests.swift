@@ -23,16 +23,27 @@ private actor CountingMistakeVault: MistakeVaultRepository {
     func markMistakeReviewed(mistakeId: String, answeredCorrectly: Bool) async {}
 }
 
+actor InMemoryMockExamHistory: YokdilMockExamHistoryRepository {
+    var records: [YokdilMockExamRecord]
+    init(records: [YokdilMockExamRecord] = []) { self.records = records }
+    func getRecords() async -> [YokdilMockExamRecord] { records }
+    func saveRecord(_ record: YokdilMockExamRecord) async { records.append(record) }
+}
+
 @MainActor
 final class YokdilMockExamViewModelTests: XCTestCase {
-    private func makeViewModel(tier: SubscriptionTier, track: AcademicTrack = .naturalSciences)
-        -> (YokdilMockExamViewModel, CountingMistakeVault) {
+    private func makeViewModel(
+        tier: SubscriptionTier,
+        track: AcademicTrack = .naturalSciences,
+        history: InMemoryMockExamHistory = InMemoryMockExamHistory()
+    ) -> (YokdilMockExamViewModel, CountingMistakeVault) {
         let vault = CountingMistakeVault()
         let container = AppDependencyContainer(
             userStudyRepository: InMemoryUserStudyRepository(
                 profile: UserStudyProfile(academicTrack: track, targetScore: 60, subscriptionTier: tier)
             ),
-            mistakeVaultRepository: vault
+            mistakeVaultRepository: vault,
+            mockExamHistoryRepository: history
         )
         return (YokdilMockExamViewModel(container: container, timerEnabled: false), vault)
     }
@@ -122,5 +133,46 @@ final class YokdilMockExamViewModelTests: XCTestCase {
         let state = YokdilMockExamViewState()
         let next = YokdilMockExamReducer.reduce(state, .selectOption(optionId: "A"))
         XCTAssertEqual(next, state)
+    }
+
+    // MARK: - Deneme Geçmişi
+
+    func testSubmitSavesHistoryRecordAndBuildsTrend() async {
+        let earlier = YokdilMockExamRecord(
+            completedAt: Date(timeIntervalSince1970: 1_000), format: .quarter, track: .naturalSciences,
+            projectedScore: 40, targetScore: 60, correctCount: 8, wrongCount: 12, blankCount: 0,
+            elapsedSeconds: 2_000, weakestSectionId: "reading", sectionPoints: [:]
+        )
+        let history = InMemoryMockExamHistory(records: [earlier])
+        let (vm, _) = makeViewModel(tier: .free, history: history)
+        await vm.loadSetup()
+        XCTAssertEqual(vm.state.lastAttemptScore, 40)
+
+        await vm.startExam()
+        for _ in 0..<vm.state.items.count {
+            if let q = vm.state.currentItem?.question { vm.onEvent(.selectOption(optionId: q.correctOptionId)) }
+            vm.onEvent(.next)
+        }
+        await vm.submit()
+
+        let saved = await history.records
+        XCTAssertEqual(saved.count, 2)
+        XCTAssertEqual(saved.last?.projectedScore, 100)
+        XCTAssertEqual(saved.last?.track, .naturalSciences)
+        XCTAssertEqual(vm.state.trend?.attemptCount, 2)
+        XCTAssertEqual(vm.state.trend?.deltaFromPrevious, 60)
+        XCTAssertEqual(vm.state.lastAttemptScore, 100)
+    }
+
+    func testDoubleSubmitSavesOnlyOneRecord() async {
+        let history = InMemoryMockExamHistory()
+        let (vm, _) = makeViewModel(tier: .free, history: history)
+        await vm.loadSetup()
+        await vm.startExam()
+        async let first: Void = vm.submit()
+        async let second: Void = vm.submit()
+        _ = await (first, second)
+        let count = await history.records.count
+        XCTAssertEqual(count, 1)
     }
 }

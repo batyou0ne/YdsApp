@@ -61,3 +61,9 @@ public protocol WeeklyCheckInRepository: Sendable {
 public protocol ExamCalendarRepository: Sendable {
     func getUpcomingSessions() async -> [YokdilExamSession]
 }
+
+// MARK: - YÖKDİL Deneme Geçmişi
+public protocol YokdilMockExamHistoryRepository: Sendable {
+    func getRecords() async -> [YokdilMockExamRecord]
+    func saveRecord(_ record: YokdilMockExamRecord) async
+}

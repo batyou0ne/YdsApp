@@ -9,18 +9,27 @@ public final class YokdilMockExamViewModel: ObservableObject {
     private let userStudyRepository: any UserStudyRepository
     private let sprintQuestionRepository: any SprintQuestionRepository
     private let mistakeVaultRepository: any MistakeVaultRepository
+    private let historyRepository: any YokdilMockExamHistoryRepository
+    private let trendUseCase: YokdilMockExamTrendUseCase
+    private let now: @Sendable () -> Date
     private let buildUseCase: BuildYokdilMockExamUseCase
     private let evaluateUseCase: EvaluateYokdilMockExamUseCase
     private let entitlementUseCase: CheckEntitlementUseCase
     private let timerEnabled: Bool
 
     private var timerCancellable: AnyCancellable?
+    /// Süre bitimi ile kullanıcı dokunuşu aynı anda gelirse sonucun iki kez kaydedilmesini önler.
+    private var isSubmitting = false
 
     public init(
         container: AppDependencyContainer,
         initialState: YokdilMockExamViewState = YokdilMockExamViewState(),
-        timerEnabled: Bool = true
+        timerEnabled: Bool = true,
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
+        self.historyRepository = container.mockExamHistoryRepository
+        self.trendUseCase = container.yokdilMockExamTrendUseCase
+        self.now = now
         self.state = initialState
         self.userStudyRepository = container.userStudyRepository
         self.sprintQuestionRepository = container.sprintQuestionRepository
@@ -64,6 +73,8 @@ public final class YokdilMockExamViewModel: ObservableObject {
             lockedFormats: lockedFormats(for: profile.subscriptionTier),
             isBlurActive: entitlementUseCase.shouldBlurDistractorCoachDetails(tier: profile.subscriptionTier)
         ))
+        let history = await historyRepository.getRecords()
+        apply(.historyLoaded(lastAttemptScore: history.max { $0.completedAt < $1.completedAt }?.projectedScore))
     }
 
     public func startExam() async {
@@ -82,7 +93,9 @@ public final class YokdilMockExamViewModel: ObservableObject {
     }
 
     public func submit() async {
-        guard state.phase == .inProgress, let paper = state.paper else { return }
+        guard !isSubmitting, state.phase == .inProgress, let paper = state.paper else { return }
+        isSubmitting = true
+        defer { isSubmitting = false }
         stopTimer()
         let elapsed = max(0, paper.durationSeconds - state.remainingSeconds)
         let result = evaluateUseCase.execute(
@@ -98,10 +111,13 @@ public final class YokdilMockExamViewModel: ObservableObject {
             let selected = state.answers[question.id].flatMap { id in question.options.first { $0.id == id } }
                 ?? question.options.first { $0.id != question.correctOptionId }
             if let selected {
-                await mistakeVaultRepository.recordMistake(question: question, selectedOption: selected, date: Date())
+                await mistakeVaultRepository.recordMistake(question: question, selectedOption: selected, date: now())
             }
         }
-        apply(.evaluated(result))
+
+        await historyRepository.saveRecord(YokdilMockExamRecord(result: result, track: paper.track, completedAt: now()))
+        let trend = trendUseCase.execute(records: await historyRepository.getRecords())
+        apply(.evaluated(result, trend: trend))
     }
 
     private func upgrade(_ tier: SubscriptionTier) async {
