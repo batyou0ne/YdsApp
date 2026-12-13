@@ -67,7 +67,7 @@ public enum YokdilExamBlueprint {
     public static let sections: [YokdilExamSection] = [
         YokdilExamSection(
             id: "gap-fill",
-            titleTr: "Cümlede Boşluk (Kelime & Dilbilgisi)",
+            titleTr: "Cümlede boşluk (kelime ve dilbilgisi)",
             firstQuestionNumber: 1,
             categoryCounts: [.init(.academicVocab, 6), .init(.conjunction, 5), .init(.preposition, 4), .init(.reductionAndTense, 5)],
             recommendedMinutes: 20,
@@ -75,7 +75,7 @@ public enum YokdilExamBlueprint {
         ),
         YokdilExamSection(
             id: "cloze",
-            titleTr: "Cloze Test",
+            titleTr: "Cloze test",
             firstQuestionNumber: 21,
             categoryCounts: [.init(.clozeTest, 10)],
             recommendedMinutes: 15,
@@ -83,7 +83,7 @@ public enum YokdilExamBlueprint {
         ),
         YokdilExamSection(
             id: "sentence-completion",
-            titleTr: "Cümle Tamamlama",
+            titleTr: "Cümle tamamlama",
             firstQuestionNumber: 31,
             categoryCounts: [.init(.sentenceCompletion, 11)],
             recommendedMinutes: 20,
@@ -91,7 +91,7 @@ public enum YokdilExamBlueprint {
         ),
         YokdilExamSection(
             id: "translation-en-tr",
-            titleTr: "İngilizce → Türkçe Çeviri",
+            titleTr: "İngilizce → Türkçe çeviri",
             firstQuestionNumber: 42,
             categoryCounts: [.init(.translation, 6)],
             recommendedMinutes: 12,
@@ -99,7 +99,7 @@ public enum YokdilExamBlueprint {
         ),
         YokdilExamSection(
             id: "translation-tr-en",
-            titleTr: "Türkçe → İngilizce Çeviri",
+            titleTr: "Türkçe → İngilizce çeviri",
             firstQuestionNumber: 48,
             categoryCounts: [.init(.translation, 6)],
             recommendedMinutes: 13,
@@ -107,7 +107,7 @@ public enum YokdilExamBlueprint {
         ),
         YokdilExamSection(
             id: "paragraph-completion",
-            titleTr: "Paragraf Tamamlama",
+            titleTr: "Paragraf tamamlama",
             firstQuestionNumber: 54,
             categoryCounts: [.init(.paragraphCompletion, 6)],
             recommendedMinutes: 15,
@@ -115,7 +115,7 @@ public enum YokdilExamBlueprint {
         ),
         YokdilExamSection(
             id: "irrelevant-sentence",
-            titleTr: "Anlam Bütünlüğünü Bozan Cümle",
+            titleTr: "Anlam bütünlüğünü bozan cümle",
             firstQuestionNumber: 60,
             categoryCounts: [.init(.irrelevantSentence, 6)],
             recommendedMinutes: 15,
@@ -123,7 +123,7 @@ public enum YokdilExamBlueprint {
         ),
         YokdilExamSection(
             id: "reading",
-            titleTr: "Okuma Parçaları",
+            titleTr: "Okuma parçaları",
             firstQuestionNumber: 66,
             categoryCounts: [.init(.readingComprehension, 15)],
             recommendedMinutes: 60,
@@ -158,11 +158,11 @@ public enum YokdilGoal: String, Codable, CaseIterable, Equatable, Sendable {
 
     public var titleTr: String {
         switch self {
-        case .masters: return "Yüksek Lisans Başvurusu"
-        case .doctorate: return "Doktora Başvurusu"
-        case .associateProfessor: return "Doçentlik Başvurusu"
-        case .academicStaff: return "Akademik Kadro (Arş. Gör. / Öğr. Gör.)"
-        case .languageAllowance: return "Yabancı Dil Tazminatı"
+        case .masters: return "Yüksek lisans başvurusu"
+        case .doctorate: return "Doktora başvurusu"
+        case .associateProfessor: return "Doçentlik başvurusu"
+        case .academicStaff: return "Akademik kadro (Arş. Gör., Öğr. Gör.)"
+        case .languageAllowance: return "Yabancı dil tazminatı"
         }
     }
 
@@ -209,11 +209,11 @@ public extension AcademicTrack {
     var yokdilTopicsTr: [String] {
         switch self {
         case .naturalSciences:
-            return ["Fizik & Astronomi", "Kimya & Malzeme", "Biyoloji & Ekoloji", "Matematik & Veri", "Mühendislik", "Teknoloji & Yapay Zekâ", "Çevre & Enerji"]
+            return ["Fizik & Astronomi", "Kimya & Malzeme", "Biyoloji & Ekoloji", "Matematik & Veri", "Mühendislik", "Teknoloji ve yapay zekâ", "Çevre & Enerji"]
         case .healthSciences:
-            return ["Anatomi & Fizyoloji", "Hastalık & Tedavi", "Farmakoloji", "Beslenme", "Halk Sağlığı", "Psikoloji", "Tıbbi Araştırma"]
+            return ["Anatomi & Fizyoloji", "Hastalık & Tedavi", "Farmakoloji", "Beslenme", "Halk sağlığı", "Psikoloji", "Tıbbi araştırma"]
         case .socialSciences:
-            return ["Tarih", "Sosyoloji", "Psikoloji", "Eğitim", "Ekonomi", "Siyaset Bilimi", "Sanat & Kültür"]
+            return ["Tarih", "Sosyoloji", "Psikoloji", "Eğitim", "Ekonomi", "Siyaset bilimi", "Sanat & Kültür"]
         case .generalAcademic:
             return ["Disiplinlerarası akademik metinler"]
         }

@@ -7,7 +7,8 @@ public enum OptionTileState {
     case wrong
 }
 
-/// Soru A–E seçenek kartı: Tam pill / radius 16, seçili = primary.100 zemin + primary.500 sol çerçeve, doğru = success, yanlış = error
+/// Soru A–E seçeneği. Harf, optik formdaki cevap balonu gibi çizilir:
+/// boşken ince halka, işaretlenince mürekkeple doldurulmuş daire; değerlendirmede doğru yeşil, yanlış kırmızı.
 public struct QuestionOptionTile: View {
     public let optionLetter: String
     public let optionText: String
@@ -28,104 +29,82 @@ public struct QuestionOptionTile: View {
 
     public var body: some View {
         Button(action: action) {
-            HStack(spacing: AppTheme.Spacing.md) {
-                // Harf Yuvarlağı (A, B, C, D, E)
-                ZStack {
-                    Circle()
-                        .fill(letterCircleBackgroundColor)
-                        .frame(width: 34, height: 34)
+            HStack(alignment: .top, spacing: 12) {
+                bubble
 
-                    Text(optionLetter)
-                        .font(AppTheme.Typography.label)
-                        .fontWeight(.bold)
-                        .foregroundStyle(letterTextColor)
-                }
-
-                // Seçenek Metni
                 Text(optionText)
                     .font(AppTheme.Typography.bodyMedium)
-                    .foregroundStyle(AppTheme.Colors.neutral900)
+                    .foregroundStyle(AppTheme.textPrimary)
                     .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
-
-                // Durum İkonu (Doğru / Yanlış)
-                if tileState == .correct {
-                    Image(systemName: "checkmark.circle.fill")
-                        .font(.system(size: 20))
-                        .foregroundStyle(AppTheme.Colors.success)
-                } else if tileState == .wrong {
-                    Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 20))
-                        .foregroundStyle(AppTheme.Colors.error)
-                }
+                    .padding(.top, 4)
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 12)
-            .background(tileBackgroundColor)
-            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .padding(12)
+            .background(tileBackground)
             .overlay(
-                RoundedRectangle(cornerRadius: 16)
-                    .stroke(tileBorderColor, lineWidth: tileBorderWidth)
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(tileBorder, lineWidth: 1)
             )
-            .glowShadow(AppTheme.Shadows.card)
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .contentShape(RoundedRectangle(cornerRadius: 12))
         }
         .bouncyPressEffect()
+        .accessibilityLabel("\(optionLetter) şıkkı: \(optionText)")
+        .accessibilityValue(accessibilityStateText)
+        .accessibilityAddTraits(tileState == .selected ? .isSelected : [])
     }
 
-    private var tileBackgroundColor: Color {
+    private var bubble: some View {
+        ZStack {
+            Circle().fill(bubbleFill)
+            Circle().stroke(bubbleStroke, lineWidth: 1)
+            Text(optionLetter)
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(tileState == .normal ? AppTheme.textSecondary : Color.white)
+        }
+        .frame(width: 28, height: 28)
+    }
+
+    private var bubbleFill: Color {
         switch tileState {
-        case .normal:
-            return AppTheme.Colors.surface
-        case .selected:
-            return AppTheme.Colors.primary100
-        case .correct:
-            return AppTheme.Colors.primary100.opacity(0.8)
-        case .wrong:
-            return AppTheme.Colors.error.opacity(0.12)
+        case .normal: return .clear
+        case .selected: return AppTheme.Colors.neutral900
+        case .correct: return AppTheme.Colors.success
+        case .wrong: return AppTheme.Colors.error
         }
     }
 
-    private var tileBorderColor: Color {
+    private var bubbleStroke: Color {
         switch tileState {
-        case .normal:
-            return Color.clear
-        case .selected:
-            return AppTheme.Colors.primary500
-        case .correct:
-            return AppTheme.Colors.success
-        case .wrong:
-            return AppTheme.Colors.error
+        case .normal: return AppTheme.Colors.neutral500.opacity(0.6)
+        default: return bubbleFill
         }
     }
 
-    private var tileBorderWidth: CGFloat {
+    private var tileBackground: Color {
         switch tileState {
-        case .normal:
-            return 0
-        case .selected, .correct, .wrong:
-            return 1.5
+        case .normal, .selected: return AppTheme.Colors.surface
+        case .correct: return AppTheme.Colors.success.opacity(0.06)
+        case .wrong: return AppTheme.Colors.error.opacity(0.06)
         }
     }
 
-    private var letterCircleBackgroundColor: Color {
+    private var tileBorder: Color {
         switch tileState {
-        case .normal:
-            return AppTheme.Colors.muted
-        case .selected:
-            return AppTheme.Colors.primary500
-        case .correct:
-            return AppTheme.Colors.success
-        case .wrong:
-            return AppTheme.Colors.error
+        case .normal: return AppTheme.borderSubtle
+        case .selected: return AppTheme.Colors.neutral900.opacity(0.35)
+        case .correct: return AppTheme.Colors.success.opacity(0.5)
+        case .wrong: return AppTheme.Colors.error.opacity(0.5)
         }
     }
 
-    private var letterTextColor: Color {
+    private var accessibilityStateText: String {
         switch tileState {
-        case .normal:
-            return AppTheme.Colors.neutral900
-        case .selected, .correct, .wrong:
-            return Color.white
+        case .normal: return ""
+        case .selected: return "işaretli"
+        case .correct: return "doğru cevap"
+        case .wrong: return "yanlış"
         }
     }
 }

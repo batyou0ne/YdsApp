@@ -65,7 +65,7 @@ public struct UserProfileScreen: View {
                         .foregroundStyle(AppTheme.Colors.neutral900)
                 }
 
-                Text("Akademik Kadro Adayı • Doçentlik Hazırlık")
+                Text("Akademik Kadro Adayı · Doçentlik Hazırlık")
                     .font(AppTheme.Typography.caption)
                     .foregroundStyle(AppTheme.Colors.neutral500)
 

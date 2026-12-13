@@ -12,7 +12,7 @@ public struct SentenceXRayScreen: View {
     public var body: some View {
         let state = viewModel.state
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: 20) {
                 headerSection(state: state)
 
                 if let toast = state.scoreToastMessageTr {
@@ -34,16 +34,16 @@ public struct SentenceXRayScreen: View {
                             }
                         )
                     }
-                    .padding(18)
+                    .padding(20)
                     .background(AppTheme.surfaceCard)
                     .overlay(
-                        RoundedRectangle(cornerRadius: 20)
+                        RoundedRectangle(cornerRadius: 16)
                             .stroke(
                                 state.isXRayActive ? AppTheme.cyanMainSubject.opacity(0.55) : AppTheme.borderSubtle,
                                 lineWidth: state.isXRayActive ? 1.5 : 1.0
                             )
                     )
-                    .clipShape(RoundedRectangle(cornerRadius: 20))
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
 
                     if state.isXRayActive {
                         skeletonSummaryCard(item: item)
@@ -60,8 +60,8 @@ public struct SentenceXRayScreen: View {
                     navigationAndMasteryFooter(state: state)
                 }
             }
-            .padding(18)
-            .animation(.spring(response: 0.45, dampingFraction: 0.8), value: state.isXRayActive)
+            .padding(20)
+            .animation(AppTheme.standardAnimation, value: state.isXRayActive)
         }
         .background(AppTheme.backgroundDark.ignoresSafeArea())
         .onAppear {
@@ -92,126 +92,57 @@ public struct SentenceXRayScreen: View {
     // MARK: - Subviews
 
     private func headerSection(state: SentenceXRayViewState) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 6) {
-                        Image(systemName: "waveform.path.ecg.rectangle.fill")
-                            .foregroundStyle(AppTheme.cyanMainSubject)
-                        Text("İnteraktif Cümle Röntgeni")
-                            .font(.title3.weight(.heavy))
-                            .foregroundStyle(AppTheme.textPrimary)
-                    }
-                    Text("5 satırlık akademik cümlelerde yan cümlecikleri [ ... ] gizle, Özne ve Ana Yüklemi yakala.")
-                        .font(.caption)
-                        .foregroundStyle(AppTheme.textSecondary)
-                }
+        VStack(alignment: .leading, spacing: 12) {
+            ScreenHeader(
+                title: "Cümle röntgeni",
+                subtitle: "Uzun akademik cümlede yan cümlecikleri ayıkla, özne ve ana yüklemi bul",
+                scoreText: state.formattedCurrentScore
+            )
 
-                Spacer()
-
-                VStack(alignment: .trailing, spacing: 4) {
-                    Text("TAHMİNİ PUAN")
-                        .font(.system(size: 9, weight: .heavy))
-                        .foregroundStyle(AppTheme.textSecondary)
-                    Text(state.formattedCurrentScore)
-                        .font(.headline.weight(.heavy))
-                        .foregroundStyle(AppTheme.emeraldSuccess)
-                }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 6)
-                .background(AppTheme.surfaceCard)
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-            }
-
-            HStack {
-                HStack(spacing: 6) {
-                    Image(systemName: state.profile.subscriptionTier.isPro ? "crown.fill" : "bolt.shield.fill")
-                        .font(.caption2)
-                        .foregroundStyle(state.profile.subscriptionTier.isPro ? AppTheme.proGold : AppTheme.amberMainVerb)
-                    Text(state.freeXRayQuotaBadgeText)
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(state.profile.subscriptionTier.isPro ? AppTheme.proGold : AppTheme.amberMainVerb)
-                }
-                .padding(.horizontal, 10)
-                .padding(.vertical, 5)
-                .background(
-                    (state.profile.subscriptionTier.isPro ? AppTheme.proGold : AppTheme.amberMainVerb)
-                        .opacity(0.15)
-                )
-                .clipShape(Capsule())
-
-                Spacer()
-
+            HStack(spacing: 8) {
+                Image(systemName: state.profile.subscriptionTier.isPro ? "infinity" : "clock")
+                    .font(.system(size: 13))
+                Text(state.freeXRayQuotaBadgeText)
+                Spacer(minLength: 8)
                 Text(state.progressPositionText)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(AppTheme.textSecondary)
             }
+            .font(AppTheme.Typography.caption)
+            .foregroundStyle(AppTheme.textSecondary)
         }
     }
 
     private func scoreToastBanner(message: String) -> some View {
         HStack(spacing: 10) {
-            Image(systemName: "checkmark.seal.fill")
+            Image(systemName: "checkmark.seal")
                 .foregroundStyle(AppTheme.emeraldSuccess)
             Text(message)
-                .font(.caption.weight(.bold))
+                .font(.caption.weight(.medium))
                 .foregroundStyle(AppTheme.textPrimary)
             Spacer()
         }
         .padding(12)
         .background(AppTheme.emeraldSuccess.opacity(0.18))
         .overlay(
-            RoundedRectangle(cornerRadius: 14)
+            RoundedRectangle(cornerRadius: 12)
                 .stroke(AppTheme.emeraldSuccess.opacity(0.45), lineWidth: 1)
         )
-        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
     private func trackFilterBar(state: SentenceXRayViewState) -> some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 10) {
-                ForEach(AcademicTrack.yokdilTracks, id: \.self) { track in
-                    let isSelected = state.selectedTrack == track
-                    Button {
-                        viewModel.onEvent(.selectTrack(track))
-                    } label: {
-                        HStack(spacing: 6) {
-                            Image(systemName: track.iconSystemName)
-                            Text(track.shortTitleTr)
-                                .font(.caption.weight(.bold))
-                            if !isSelected && !state.profile.subscriptionTier.isPro {
-                                Image(systemName: "lock.fill")
-                                    .font(.caption2)
-                            }
-                        }
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .background(isSelected ? AppTheme.cyanMainSubject.opacity(0.22) : AppTheme.surfaceCard)
-                        .foregroundStyle(isSelected ? AppTheme.cyanMainSubject : AppTheme.textSecondary)
-                        .overlay(
-                            Capsule()
-                                .stroke(isSelected ? AppTheme.cyanMainSubject : AppTheme.borderSubtle, lineWidth: 1)
-                        )
-                        .clipShape(Capsule())
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
+        TrackSegmentedControl(
+            selected: state.selectedTrack,
+            isPro: state.profile.subscriptionTier.isPro
+        ) { track in
+            viewModel.onEvent(.selectTrack(track))
         }
     }
 
     private func sentenceProgressAndToggleBar(state: SentenceXRayViewState, item: SentenceXRayItem) -> some View {
         HStack {
-            HStack(spacing: 4) {
-                Text("Zorluk:")
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(AppTheme.textSecondary)
-                ForEach(1...5, id: \.self) { star in
-                    Image(systemName: star <= item.difficultyLevel ? "star.fill" : "star")
-                        .font(.system(size: 10))
-                        .foregroundStyle(star <= item.difficultyLevel ? AppTheme.amberMainVerb : AppTheme.textMuted)
-                }
-            }
+            Text("Zorluk \(item.difficultyLevel)/5")
+                .font(AppTheme.Typography.meta)
+                .foregroundStyle(AppTheme.textMuted)
 
             Spacer()
 
@@ -219,20 +150,17 @@ public struct SentenceXRayScreen: View {
                 viewModel.onEvent(.toggleXRayMode)
             } label: {
                 HStack(spacing: 8) {
-                    Image(systemName: state.isXRayActive ? "eye.slash.fill" : "waveform.path.ecg")
-                        .font(.subheadline.weight(.bold))
-                    Text(state.isXRayActive ? "Röntgeni Kapat" : "Röntgeni Aç (X-Ray)")
-                        .font(.subheadline.weight(.heavy))
+                    Image(systemName: state.isXRayActive ? "eye.slash" : "waveform.path.ecg")
+                        .font(.system(size: 14))
+                    Text(state.isXRayActive ? "Röntgeni kapat" : "Röntgeni aç")
+                        .font(AppTheme.Typography.label)
                 }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
-                .background(
-                    state.isXRayActive
-                        ? AnyShapeStyle(AppTheme.surfaceElevated)
-                        : AnyShapeStyle(AppTheme.primaryActionGradient)
-                )
-                .foregroundStyle(Color.white)
-                .clipShape(Capsule())
+                .padding(.horizontal, 12)
+                .frame(height: 36)
+                .foregroundStyle(AppTheme.textPrimary)
+                .background(state.isXRayActive ? AppTheme.Colors.muted : AppTheme.Colors.surface)
+                .overlay(RoundedRectangle(cornerRadius: 8).stroke(AppTheme.borderSubtle, lineWidth: 1))
+                .clipShape(RoundedRectangle(cornerRadius: 8))
             }
             .buttonStyle(.plain)
         }
@@ -242,10 +170,10 @@ public struct SentenceXRayScreen: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 HStack(spacing: 6) {
-                    Image(systemName: "sparkles.rectangle.stack.fill")
+                    Image(systemName: "text.alignleft")
                         .foregroundStyle(AppTheme.amberMainVerb)
-                    Text("ANA İSKELET ÇEVİRİSİ (YAN CÜMLECİKSİZ)")
-                        .font(.caption.weight(.heavy))
+                    Text("Ana iskelet çevirisi (yan cümleciksiz)")
+                        .font(.caption.weight(.medium))
                         .foregroundStyle(AppTheme.amberMainVerb)
                 }
 
@@ -261,7 +189,7 @@ public struct SentenceXRayScreen: View {
             }
 
             Text(item.skeletonSummaryTr)
-                .font(.subheadline.weight(.bold))
+                .font(.subheadline.weight(.medium))
                 .foregroundStyle(AppTheme.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -286,9 +214,9 @@ public struct SentenceXRayScreen: View {
         }
 
         return Text("\(label): \(polarity.symbol)")
-            .font(.system(size: 10, weight: .heavy))
+            .font(.system(size: 10, weight: .medium))
             .padding(.horizontal, 8)
-            .padding(.vertical, 3)
+            .padding(.vertical, 4)
             .background(color.opacity(0.20))
             .foregroundStyle(color)
             .clipShape(Capsule())
@@ -297,31 +225,31 @@ public struct SentenceXRayScreen: View {
     private func examLogicCoachingCard(segment: SentenceSegment) -> some View {
         let roleColor = AppTheme.roleColor(for: segment.role)
         let tipText = segment.examLogicTipTr
-            ?? "Bu parça cümlenin tamamlayıcı öğesidir. Çeviri sorularında önce Turkuaz (Özne) ve Kehribar (Ana Yüklem) parçalarını eşleştir."
+            ?? "Bu parça cümlenin tamamlayıcı öğesidir. Çeviri sorularında önce özneyi ve ana yüklemi parçalarını eşleştir."
 
         return VStack(alignment: .leading, spacing: 10) {
             HStack {
                 HStack(spacing: 6) {
-                    Image(systemName: "lightbulb.max.fill")
+                    Image(systemName: "lightbulb")
                         .foregroundStyle(roleColor)
-                    Text("SINAV MANTIĞI & ŞIK ELEME KISAYOLU")
-                        .font(.caption.weight(.heavy))
+                    Text("Sınav mantığı ve şık eleme kısayolu")
+                        .font(.caption.weight(.medium))
                         .foregroundStyle(roleColor)
                 }
 
                 Spacer()
 
                 Text(segment.role.titleTr)
-                    .font(.caption2.weight(.bold))
+                    .font(.caption2.weight(.medium))
                     .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
+                    .padding(.vertical, 4)
                     .background(roleColor.opacity(0.18))
                     .foregroundStyle(roleColor)
                     .clipShape(Capsule())
             }
 
             Text("\"\(segment.text)\"")
-                .font(.caption.italic().weight(.semibold))
+                .font(.caption.weight(.medium))
                 .foregroundStyle(AppTheme.textSecondary)
 
             Text(tipText)
@@ -345,19 +273,19 @@ public struct SentenceXRayScreen: View {
                 viewModel.onEvent(.toggleFullTranslation)
             } label: {
                 HStack {
-                    Image(systemName: "character.book.closed.fill")
+                    Image(systemName: "character.book.closed")
                         .foregroundStyle(AppTheme.purplePreposition)
-                    Text(state.isTranslationVisible ? "Tam Akademik Türkçe Çeviriyi Gizle" : "Tam Akademik Türkçe Çeviriyi Göster")
-                        .font(.caption.weight(.bold))
+                    Text(state.isTranslationVisible ? "Türkçe çeviriyi gizle" : "Türkçe çeviriyi göster")
+                        .font(.caption.weight(.medium))
                         .foregroundStyle(AppTheme.textPrimary)
                     Spacer()
                     Image(systemName: state.isTranslationVisible ? "chevron.up" : "chevron.down")
                         .font(.caption)
                         .foregroundStyle(AppTheme.textSecondary)
                 }
-                .padding(14)
+                .padding(16)
                 .background(AppTheme.surfaceCard)
-                .clipShape(RoundedRectangle(cornerRadius: 14))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
             }
             .buttonStyle(.plain)
 
@@ -366,10 +294,10 @@ public struct SentenceXRayScreen: View {
                     .font(.footnote)
                     .foregroundStyle(AppTheme.textSecondary)
                     .lineSpacing(4)
-                    .padding(14)
+                    .padding(16)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(AppTheme.surfaceCard.opacity(0.75))
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
             }
         }
     }
@@ -383,20 +311,20 @@ public struct SentenceXRayScreen: View {
                     Image(systemName: state.isCurrentSentenceMastered ? "checkmark.circle.fill" : "bolt.Badge.checkmark")
                     Text(
                         state.isCurrentSentenceMastered
-                            ? "Bu Cümlenin İskeleti Karnene İşlendi (+0.08 Puan)"
-                            : "Cümle İskeletini Çözdüm (+0.08 Puan Ekle)"
+                            ? "İskelet karnene işlendi · +0.08 puan"
+                            : "İskeleti çözdüm · +0.08 puan"
                     )
-                    .font(.subheadline.weight(.bold))
+                    .font(.subheadline.weight(.medium))
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
+                .padding(.vertical, 16)
                 .background(
                     state.isCurrentSentenceMastered
                         ? AppTheme.emeraldSuccess.opacity(0.22)
                         : AppTheme.emeraldSuccess
                 )
                 .foregroundStyle(state.isCurrentSentenceMastered ? AppTheme.emeraldSuccess : Color.white)
-                .clipShape(RoundedRectangle(cornerRadius: 14))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
             }
             .buttonStyle(.plain)
 
@@ -406,9 +334,9 @@ public struct SentenceXRayScreen: View {
                 } label: {
                     HStack(spacing: 6) {
                         Image(systemName: "chevron.left")
-                        Text("Önceki Cümle")
+                        Text("Önceki cümle")
                     }
-                    .font(.caption.weight(.bold))
+                    .font(.caption.weight(.medium))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
                     .background(AppTheme.surfaceCard)
@@ -422,10 +350,10 @@ public struct SentenceXRayScreen: View {
                     viewModel.onEvent(.nextSentence)
                 } label: {
                     HStack(spacing: 6) {
-                        Text("Sonraki Cümle")
+                        Text("Sonraki cümle")
                         Image(systemName: "chevron.right")
                     }
-                    .font(.caption.weight(.bold))
+                    .font(.caption.weight(.medium))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
                     .background(AppTheme.surfaceCard)

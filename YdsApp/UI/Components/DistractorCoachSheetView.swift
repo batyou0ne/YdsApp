@@ -34,37 +34,25 @@ public struct DistractorCoachSheetView: View {
             // 1. Başlık ve Hata Kumbarası Kayıt Rozeti
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 6) {
-                        Image(systemName: "brain.head.profile")
-                            .foregroundStyle(AppTheme.amberMainVerb)
-                        Text("NEDEN YANLIŞ YAPTIM? • ÇELDİRİCİ KOÇU")
-                            .font(.caption.weight(.heavy))
-                            .foregroundStyle(AppTheme.amberMainVerb)
-                    }
-                    Text("\(category.titleTr) Tuzak Analizi")
-                        .font(.headline.weight(.bold))
+                    Text("Çeldirici koçu")
+                        .font(AppTheme.Typography.caption)
+                        .foregroundStyle(AppTheme.textSecondary)
+                    Text(category.titleTr)
+                        .font(.headline.weight(.medium))
                         .foregroundStyle(AppTheme.textPrimary)
                 }
 
                 Spacer()
-
-                Text(feedback.grammarRuleTag)
-                    .font(.system(size: 9, weight: .heavy, design: .monospaced))
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(AppTheme.purplePreposition.opacity(0.20))
-                    .foregroundStyle(AppTheme.purplePreposition)
-                    .clipShape(Capsule())
             }
 
             // 2. Seçilen Yanlış Şık <-> Doğru Şık Karşılaştırma Çubuğu
             HStack(spacing: 10) {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("SEÇTİĞİN ÇELDİRİCİ (\(selectedWrongOption.id))")
-                        .font(.system(size: 9, weight: .heavy))
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Senin cevabın \(selectedWrongOption.id)")
+                        .font(.system(size: 9, weight: .medium))
                         .foregroundStyle(AppTheme.coralConjunction)
                     Text(selectedWrongOption.text)
-                        .font(.caption.weight(.semibold))
+                        .font(.caption.weight(.medium))
                         .foregroundStyle(AppTheme.textPrimary)
                         .lineLimit(2)
                 }
@@ -74,12 +62,12 @@ public struct DistractorCoachSheetView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 12))
 
                 if let correct = correctOption {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("DOĞRU ŞIK (\(correct.id))")
-                            .font(.system(size: 9, weight: .heavy))
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Doğru cevap \(correct.id)")
+                            .font(.system(size: 9, weight: .medium))
                             .foregroundStyle(AppTheme.emeraldSuccess)
                         Text(correct.text)
-                            .font(.caption.weight(.semibold))
+                            .font(.caption.weight(.medium))
                             .foregroundStyle(AppTheme.textPrimary)
                             .lineLimit(2)
                     }
@@ -90,20 +78,13 @@ public struct DistractorCoachSheetView: View {
                 }
             }
 
-            // 3. 🟢 Neyi Doğru Yakaladın? (praiseTextTr - Herkese Açık)
+            // 3. Neyi doğru yakaladın (praiseTextTr - Herkese Açık)
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
-                    Text("🟢 Neyi Doğru Yakaladın?")
-                        .font(.caption.weight(.heavy))
+                    Label("Neyi doğru yakaladın", systemImage: "checkmark.circle")
+                        .font(.caption.weight(.medium))
                         .foregroundStyle(AppTheme.emeraldSuccess)
                     Spacer()
-                    Text("AÇIK")
-                        .font(.system(size: 9, weight: .heavy))
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(AppTheme.emeraldSuccess.opacity(0.18))
-                        .foregroundStyle(AppTheme.emeraldSuccess)
-                        .clipShape(Capsule())
                 }
 
                 Text(feedback.praiseTextTr)
@@ -112,22 +93,22 @@ public struct DistractorCoachSheetView: View {
                     .lineSpacing(3)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(14)
+            .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(AppTheme.emeraldSuccess.opacity(0.10))
             .overlay(
-                RoundedRectangle(cornerRadius: 14)
+                RoundedRectangle(cornerRadius: 12)
                     .stroke(AppTheme.emeraldSuccess.opacity(0.35), lineWidth: 1)
             )
-            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .clipShape(RoundedRectangle(cornerRadius: 12))
 
-            // 4. ⚠️ Düştüğün Sınav Tuzağı (trapReasonTr) & 🎯 Sınav Kısa Yolu (winningRuleTr)
+            // 4. Düştüğün tuzak (trapReasonTr) ve kural (winningRuleTr)
             // Free kullanıcıda .blur(radius: 6) ve üzerinde Pro Kilit Butonu yer alır!
             ZStack {
                 VStack(alignment: .leading, spacing: 12) {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("⚠️ Düştüğün Sınav Tuzağı")
-                            .font(.caption.weight(.heavy))
+                        Label("Düştüğün tuzak", systemImage: "exclamationmark.triangle")
+                            .font(.caption.weight(.medium))
                             .foregroundStyle(AppTheme.coralConjunction)
 
                         Text(feedback.trapReasonTr)
@@ -136,45 +117,45 @@ public struct DistractorCoachSheetView: View {
                             .lineSpacing(3)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    .padding(14)
+                    .padding(16)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(AppTheme.coralConjunction.opacity(0.10))
                     .overlay(
-                        RoundedRectangle(cornerRadius: 14)
+                        RoundedRectangle(cornerRadius: 12)
                             .stroke(AppTheme.coralConjunction.opacity(0.35), lineWidth: 1)
                     )
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
 
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("🎯 Sınav Kısa Yolu")
-                            .font(.caption.weight(.heavy))
+                        Label("Doğru şıkkı bulduran kural", systemImage: "scope")
+                            .font(.caption.weight(.medium))
                             .foregroundStyle(AppTheme.amberMainVerb)
 
                         Text(feedback.winningRuleTr)
-                            .font(.subheadline.weight(.bold))
+                            .font(.subheadline.weight(.medium))
                             .foregroundStyle(AppTheme.textPrimary)
                             .lineSpacing(3)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    .padding(14)
+                    .padding(16)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(AppTheme.amberMainVerb.opacity(0.12))
                     .overlay(
-                        RoundedRectangle(cornerRadius: 14)
+                        RoundedRectangle(cornerRadius: 12)
                             .stroke(AppTheme.amberMainVerb.opacity(0.40), lineWidth: 1)
                     )
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
                 .blur(radius: isDetailsBlurred ? 6 : 0)
 
                 if isDetailsBlurred {
                     VStack(spacing: 10) {
                         HStack(spacing: 6) {
-                            Image(systemName: "lock.shield.fill")
-                                .foregroundStyle(AppTheme.proGold)
-                            Text("PRO ÇELDİRİCİ KOÇU KİLİDİ")
-                                .font(.caption2.weight(.heavy))
-                                .foregroundStyle(AppTheme.proGold)
+                            Image(systemName: "lock")
+                                .foregroundStyle(AppTheme.textSecondary)
+                            Text("Tuzak açıklaması Pro'da")
+                                .font(.caption2.weight(.medium))
+                                .foregroundStyle(AppTheme.textSecondary)
                         }
 
                         Text("Neden bu çeldiriciye düştüğünü ve 5 saniyelik şık eleme kuralını net gör.")
@@ -185,66 +166,58 @@ public struct DistractorCoachSheetView: View {
                         Button {
                             onUnlockProCoach()
                         } label: {
-                            HStack(spacing: 6) {
-                                Image(systemName: "crown.fill")
-                                Text("Tuzağı ve Sınav Kısa Yolunu Aç (Pro)")
-                                    .font(.caption.weight(.heavy))
-                            }
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 10)
-                            .background(AppTheme.proCrownGradient)
-                            .foregroundStyle(Color.white)
-                            .clipShape(Capsule())
+                            Text("Pro'ya geç")
+                                .font(AppTheme.Typography.label)
+                                .padding(.horizontal, 16)
+                                .frame(height: 36)
+                                .background(AppTheme.Colors.primary500)
+                                .foregroundStyle(AppTheme.Colors.textOnPrimary)
+                                .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(.plain)
                     }
                     .padding(16)
-                    .background(AppTheme.backgroundDark.opacity(0.88))
+                    .background(AppTheme.Colors.surface.opacity(0.94))
                     .overlay(
-                        RoundedRectangle(cornerRadius: 16)
-                            .stroke(AppTheme.proGold.opacity(0.55), lineWidth: 1.5)
+                        RoundedRectangle(cornerRadius: 12)
+                            .stroke(AppTheme.borderSubtle, lineWidth: 1)
                     )
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .glowShadow(AppTheme.Shadows.float)
                 }
             }
 
-            // 5. 📥 Hata Kumbarası Kayıt Bildirimi
-            HStack(spacing: 10) {
-                Text("📥")
-                    .font(.subheadline)
-                Text("Bu kural (\(feedback.grammarRuleTag)) Hata Kumbarana eklendi, hafta sonu tekrar sınanacaksın.")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(AppTheme.cyanMainSubject)
-                Spacer()
+            // 5. Hata Kumbarası Kayıt Bildirimi
+            HStack(spacing: 8) {
+                Image(systemName: "tray.and.arrow.down")
+                    .font(.system(size: 14))
+                Text("Bu soru hata kumbarana eklendi; tekrar sorulacak")
+                    .font(AppTheme.Typography.caption)
+                Spacer(minLength: 0)
             }
-            .padding(12)
-            .background(AppTheme.cyanMainSubject.opacity(0.12))
-            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .foregroundStyle(AppTheme.textSecondary)
 
             // 6. Sıradaki Soruya Geç Aksiyonu
             Button {
                 onContinueNextQuestion()
             } label: {
-                HStack(spacing: 8) {
-                    Text("Anladım, Sıradaki Sprint Sorusuna Geç")
-                        .font(.subheadline.weight(.bold))
-                    Image(systemName: "arrow.right.circle.fill")
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
-                .background(AppTheme.primaryActionGradient)
-                .foregroundStyle(Color.white)
-                .clipShape(RoundedRectangle(cornerRadius: 14))
+                Text("Sıradaki soru")
+                    .font(AppTheme.Typography.bodyLarge)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 48)
+                    .background(AppTheme.Colors.primary500)
+                    .foregroundStyle(AppTheme.Colors.textOnPrimary)
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
             }
             .buttonStyle(.plain)
         }
-        .padding(18)
+        .padding(20)
         .background(AppTheme.surfaceCard)
         .overlay(
-            RoundedRectangle(cornerRadius: 20)
-                .stroke(AppTheme.coralConjunction.opacity(0.50), lineWidth: 1.5)
+            RoundedRectangle(cornerRadius: AppTheme.Radius.card)
+                .stroke(AppTheme.borderSubtle, lineWidth: 1)
         )
-        .clipShape(RoundedRectangle(cornerRadius: 20))
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.card))
     }
 }
 

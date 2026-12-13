@@ -125,16 +125,16 @@ public final class MistakeVaultViewModel: ObservableObject {
             await userStudyRepository.saveCategoryMasteries(outcome.updatedRecords)
             await userStudyRepository.appendScoreEvent(outcome.scoreEvent)
 
-            feedbackBanner = "ÇÖZÜLDÜ ✓ • Bu kuralı başarıyla doğruladın: \(outcome.scoreEvent.transitionDisplayTr)"
+            feedbackBanner = "Çözüldü · \(outcome.scoreEvent.transitionDisplayTr)"
         } else if isCorrect {
-            feedbackBanner = "Tebrikler! Bu kuralı zaten çözmüştün."
+            feedbackBanner = "Bu kuralı zaten çözmüştün."
         }
 
         let updatedMistakes = await mistakeVaultRepository.getMistakeItems()
 
         if !isCorrect {
             if let wrongOpt = question.options.first(where: { $0.id == optionId }) {
-                feedbackBanner = "Dikkat! Yine tuzağa düştün: \(wrongOpt.distractorCoachFeedback.winningRuleTr)"
+                feedbackBanner = "Yine aynı tuzak: \(wrongOpt.distractorCoachFeedback.winningRuleTr)"
             } else {
                 feedbackBanner = "Doğru şık: \(question.correctOptionId). Sınav kısa yolunu tekrar incele."
             }

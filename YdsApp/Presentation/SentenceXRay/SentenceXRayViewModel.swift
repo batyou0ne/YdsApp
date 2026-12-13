@@ -153,7 +153,7 @@ public final class SentenceXRayViewModel: ObservableObject {
             updateState(
                 isXRayActive: false,
                 isPaywallPresented: true,
-                paywallReasonTr: "Günlük ücretsiz 1/1 Cümle Röntgeni hakkını kullandın. 4-5 satırlık tüm akademik cümlelerin Özne-Yüklem-Bağlaç iskeletini sınırsız açmak için YÖKDİL Pro'ya geç!"
+                paywallReasonTr: "Günlük ücretsiz 1/1 Cümle Röntgeni hakkını kullandın. 4-5 satırlık tüm akademik cümlelerin Özne-Yüklem-Bağlaç iskeletini sınırsız açmak Pro'da."
             )
             return
         }
@@ -211,7 +211,7 @@ public final class SentenceXRayViewModel: ObservableObject {
         var updatedMasteredIds = state.masteredItemIds
         updatedMasteredIds.insert(item.id)
 
-        let toast = "Cümle İskeleti Çözüldü! \(outcome.scoreEvent.transitionDisplayTr)"
+        let toast = "Cümle iskeleti çözüldü · \(outcome.scoreEvent.transitionDisplayTr)"
 
         updateState(
             profile: outcome.updatedProfile,
@@ -247,7 +247,7 @@ public final class SentenceXRayViewModel: ObservableObject {
             isXRayActive: true,
             selectedSegmentId: .some(firstMeaningfulSegmentId),
             isPaywallPresented: false,
-            scoreToastMessageTr: .some("Tebrikler! \(tier.displayNameTr) aktif edildi. Sınırsız Cümle Röntgeni açıldı!")
+            scoreToastMessageTr: .some("\(tier.displayNameTr) etkin. Cümle Röntgeni artık sınırsız.")
         )
     }
 

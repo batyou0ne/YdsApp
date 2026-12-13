@@ -95,7 +95,7 @@ public enum ScoreSource: String, Codable, CaseIterable, Equatable, Sendable {
         case .sprint: return "Mikro-Sprint"
         case .xray: return "Cümle Röntgeni"
         case .vocab: return "3B Kelime"
-        case .checkIn: return "Haftalık Check-In"
+        case .checkIn: return "Haftalık check-in"
         }
     }
 }
@@ -156,10 +156,10 @@ public struct ScoreEvent: Identifiable, Codable, Equatable, Sendable {
         self.explanation = explanation
     }
 
-    /// "48.75 ➔ 49.15 (+0.40 puan)" gösterim formatı
+    /// "48.75 → 49.15 (+0.40 puan)" gösterim formatı
     public var transitionDisplayTr: String {
         let sign = delta >= 0 ? "+" : ""
-        return String(format: "%.2f ➔ %.2f (%@%.2f puan)", scoreBefore, scoreAfter, sign, delta)
+        return String(format: "%.2f → %.2f (%@%.2f puan)", scoreBefore, scoreAfter, sign, delta)
     }
 }
 
@@ -433,5 +433,27 @@ public extension ScoreReportCard {
     /// Karne satırları, kazanılabilecek puana göre büyükten küçüğe
     var recordsRankedByPotentialGain: [CategoryMasteryRecord] {
         categoryRecords.sorted { $0.potentialScoreGain > $1.potentialScoreGain }
+    }
+}
+
+public extension MistakeVaultItem {
+    /// Soru kökünden kısa önizleme: sınırı aşarsa son tam kelimede keser ve "…" ekler
+    static func makeStemPreview(from stem: String, limit: Int = 135) -> String {
+        let flat = stem.replacingOccurrences(of: "\n", with: " ")
+            .split(separator: " ", omittingEmptySubsequences: true)
+            .joined(separator: " ")
+        guard flat.count > limit else { return flat }
+        let cut = flat.prefix(limit)
+        let base = cut.lastIndex(of: " ").map { String(cut[..<$0]) } ?? String(cut)
+        return base.trimmingCharacters(in: CharacterSet(charactersIn: " ,;:")) + "…"
+    }
+
+    /// Ekranda gösterilecek önizleme. Eski kayıtlar 135 karakterde kelime ortasından kesilmiş olabilir.
+    var stemPreviewDisplay: String {
+        let trimmed = stemPreview.trimmingCharacters(in: .whitespaces)
+        let endsCleanly = trimmed.hasSuffix(".") || trimmed.hasSuffix("?") || trimmed.hasSuffix("…") || trimmed.hasSuffix("...")
+        if endsCleanly || trimmed.count < 135 { return trimmed }
+        let base = trimmed.lastIndex(of: " ").map { String(trimmed[..<$0]) } ?? trimmed
+        return base.trimmingCharacters(in: CharacterSet(charactersIn: " ,;:")) + "…"
     }
 }

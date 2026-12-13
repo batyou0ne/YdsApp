@@ -61,7 +61,7 @@ public struct DashboardViewState: Equatable, Sendable {
         ),
         dailyPrescription: DailyPrescription = DailyPrescription(dateString: "Bugün", track: .healthSciences, steps: []),
         isPaywallPresented: Bool = false,
-        paywallTriggerReasonTr: String = "Günlük reçetenin tamamını (%100 - 14 adım) ve sınırsız Cümle Röntgenini açmak için Pro'ya geç.",
+        paywallTriggerReasonTr: String = "Günlük planın 14 adımının tamamı ve sınırsız Cümle Röntgeni Pro'da.",
         workoutCompletionBannerTr: String? = nil,
         requestedNavigationTab: AppMainTab? = nil,
         recentScoreEvents: [ScoreEvent] = [],

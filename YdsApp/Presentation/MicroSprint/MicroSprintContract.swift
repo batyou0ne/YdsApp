@@ -66,7 +66,7 @@ public struct MicroSprintViewState: Equatable, Sendable {
         latestScoreExplanation: ScoreChangeExplanation? = nil,
         latestScoreTransitionText: String? = nil,
         isPaywallPresented: Bool = false,
-        paywallReasonTr: String = "Düştüğün sınav tuzağını (trapReason) ve doğru şık kısa yolunu (winningRule) bulanıklık olmadan görmek için YÖKDİL Pro'ya geç."
+        paywallReasonTr: String = "Düştüğün tuzağın açıklaması ve doğru şıkkı bulduran kural Pro'da."
     ) {
         self.profile = profile
         self.selectedMode = selectedMode
@@ -104,7 +104,7 @@ public struct MicroSprintViewState: Equatable, Sendable {
     }
 
     public var formattedSessionDeltaText: String {
-        String(format: "Bu Sprint: +%.2f puan", sessionEarnedScoreDelta)
+        String(format: "bu sprint +%.2f", sessionEarnedScoreDelta)
     }
 
     public var formattedCurrentScore: String {
@@ -136,16 +136,16 @@ public struct MicroSprintViewState: Equatable, Sendable {
 
     public var polarityRadarStatusTextTr: String {
         guard let left = selectedLeftPolarity, let right = selectedRightPolarity else {
-            return "1. Adım: Boşluk öncesi (Sol) ve boşluk sonrası (Sağ) cümlenin anlam kutbunu (+ / - / =) seç."
+            return "1. adım: boşluktan önceki ve sonraki cümlenin anlam yönünü seç (+, − ya da =)"
         }
         if isPolarityRadarVerified {
             if left != right {
-                return "⇄ KUTUPLAR DOĞRULANDI (\(left.symbol) <-> \(right.symbol)): ZITLIK AİLESİ (Although / While / Despite / Notwithstanding / Nonetheless) ara!"
+                return "⇄ Yön doğru (\(left.symbol) ↔ \(right.symbol)): zıtlık bağlacı ara (although, while, despite, notwithstanding, nonetheless)"
             } else {
-                return "⇉ KUTUPLAR DOĞRULANDI (\(left.symbol) <-> \(right.symbol)): PARALEL / NEDEN-SONUÇ AİLESİ (Because / Since / Moreover / Due to) ara!"
+                return "⇉ Yön doğru (\(left.symbol) ↔ \(right.symbol)): paralel ya da neden-sonuç bağlacı ara (because, since, moreover, due to)"
             }
         } else {
-            return "Seçtiğin kutuplar (\(left.symbol) <-> \(right.symbol)) cümledeki ipucu kelimelerle eşleşmedi. Aşağıdaki ipucu rozetlerine göre tekrar dene!"
+            return "Seçtiğin yön (\(left.symbol) ↔ \(right.symbol)) cümledeki ipuçlarıyla uyuşmuyor. Aşağıdaki ipuçlarına bakıp tekrar dene."
         }
     }
 

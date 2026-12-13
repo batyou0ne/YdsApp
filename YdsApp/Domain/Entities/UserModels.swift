@@ -15,7 +15,7 @@ public enum ExamType: String, Codable, CaseIterable, Equatable, Sendable {
         case .yds:
             return "Yabancı Dil Bilgisi Seviye Tespit Sınavı (80 Soru)"
         case .eYds:
-            return "Elektronik YDS - Bilgisayar Tabanlı Hız & Strateji"
+            return "Elektronik YDS · bilgisayarda hız ve strateji"
         case .yokdil:
             return "Yükseköğretim Kurumları Yabancı Dil Sınavı (Alan Odaklı)"
         }
@@ -41,7 +41,7 @@ public enum AcademicTrack: String, Codable, CaseIterable, Equatable, Sendable {
         case .socialSciences:
             return "Sosyal Bilimler"
         case .generalAcademic:
-            return "Genel Akademik (YDS Karma)"
+            return "Genel akademik (YDS karma)"
         }
     }
 
@@ -74,13 +74,13 @@ public enum AcademicTrack: String, Codable, CaseIterable, Equatable, Sendable {
     public var iconSystemName: String {
         switch self {
         case .healthSciences:
-            return "cross.case.fill"
+            return "cross.case"
         case .naturalSciences:
             return "atom"
         case .socialSciences:
-            return "building.columns.fill"
+            return "building.columns"
         case .generalAcademic:
-            return "graduationcap.fill"
+            return "graduationcap"
         }
     }
 }
@@ -98,7 +98,7 @@ public enum SubscriptionTier: String, Codable, CaseIterable, Equatable, Sendable
     public var displayNameTr: String {
         switch self {
         case .free:
-            return "Ücretsiz Plan"
+            return "Ücretsiz plan"
         case .proMonthly:
             return "YÖKDİL Pro (Aylık)"
         case .proAnnual:

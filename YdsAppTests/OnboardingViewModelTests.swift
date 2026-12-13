@@ -59,7 +59,7 @@ final class OnboardingViewModelTests: XCTestCase {
         XCTAssertEqual(vm.state.selectedStartPath, .quickDiagnostic)
         XCTAssertTrue(OnboardingStartPath.quickDiagnostic.isRecommended)
         XCTAssertNil(vm.state.adaptiveSession)
-        XCTAssertEqual(OnboardingStep.step3DiagnosticTest.stepTitleTr, "Adım 3/5 • Seviyeni Belirle")
+        XCTAssertEqual(OnboardingStep.step3DiagnosticTest.stepTitleTr, "Adım 3/5 · seviye")
     }
 
     func testSelectStartPathUpdatesSelection() async {

@@ -20,9 +20,9 @@ public enum YokdilMockExamFormat: String, Codable, CaseIterable, Equatable, Send
 
     public var titleTr: String {
         switch self {
-        case .quarter: return "Çeyrek Deneme"
-        case .half: return "Yarım Deneme"
-        case .full: return "Tam YÖKDİL Denemesi"
+        case .quarter: return "Çeyrek deneme"
+        case .half: return "Yarım deneme"
+        case .full: return "Tam deneme"
         }
     }
 

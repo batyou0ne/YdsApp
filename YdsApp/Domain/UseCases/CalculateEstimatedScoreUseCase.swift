@@ -18,11 +18,11 @@ public struct CalculateEstimatedScoreUseCase: Sendable {
     public init() {}
 
     // MARK: - Format Gösterimi
-    /// Puan değişimini sınav odaklı standart biçimde formatlar: "48.75 ➔ 49.15 (+0.40 puan)"
+    /// Puan değişimini sınav odaklı standart biçimde formatlar: "48.75 → 49.15 (+0.40 puan)"
     public static func formatScoreTransition(before: Double, after: Double) -> String {
         let delta = after - before
         let sign = delta >= 0 ? "+" : ""
-        return String(format: "%.2f ➔ %.2f (%@%.2f puan)", before, after, sign, delta)
+        return String(format: "%.2f → %.2f (%@%.2f puan)", before, after, sign, delta)
     }
 
     // MARK: - Ağırlıklı Puan Hesaplama
@@ -206,7 +206,7 @@ public struct CalculateEstimatedScoreUseCase: Sendable {
             if finalEarnedDelta == 0.0 && currentProfile.todayEarnedScoreDelta >= Self.dailyGainCeiling {
                 explanation = ScoreChangeExplanation(
                     deltaPoints: 0.0,
-                    headlineTr: "Günlük Kazanç Tavanına Ulaşıldı",
+                    headlineTr: "Günlük kazanç sınırına ulaşıldı",
                     reasonTr: String(
                         format: "Bugün maksimum +%.2f puan kazanım sınırına ulaştın. Pratiklerin kategori refleksini güçlendirmeye devam ediyor.",
                         Self.dailyGainCeiling
@@ -296,7 +296,7 @@ public struct CalculateEstimatedScoreUseCase: Sendable {
 
         let explanation = ScoreChangeExplanation(
             deltaPoints: delta,
-            headlineTr: "Haftalık Check-In Kalibrasyonu Tamamlandı",
+            headlineTr: "Haftalık check-in tamamlandı",
             reasonTr: String(
                 format: "Ölçülen check-in puanı (%.2f) ile mevcut puanın kalibre edildi.",
                 clampedMeasured
@@ -356,7 +356,7 @@ public struct CalculateEstimatedScoreUseCase: Sendable {
 
         let explanation = ScoreChangeExplanation(
             deltaPoints: actualDelta,
-            headlineTr: isCorrect ? "3B Kelime Hafızaya Alındı" : "3B Kelime Tekrar Kuyruğunda",
+            headlineTr: isCorrect ? "Kelime hafızaya alındı" : "Kelime tekrar kuyruğunda",
             reasonTr: isCorrect
                 ? "\(card.headword) kelimesinin boyutu başarıyla çözüldü."
                 : "\(card.headword) kelimesinde tekrar gerekiyor.",
@@ -476,7 +476,7 @@ public struct CalculateEstimatedScoreUseCase: Sendable {
 
         let explanation = ScoreChangeExplanation(
             deltaPoints: actualDelta,
-            headlineTr: isCorrect ? "Hata Kumbarası Kuralı Kurtarıldı" : "Tuzak Kuralı Tekrar İncelenmeli",
+            headlineTr: isCorrect ? "Hata Kumbarası Kuralı Kurtarıldı" : "Tuzak kuralına tekrar bak",
             reasonTr: isCorrect
                 ? "\(category.shortTitleTr) alanındaki geçmiş tuzak başarıyla aşıldı."
                 : "\(category.shortTitleTr) tuzak kuralı üzerinde tekrar çalışılmalı.",

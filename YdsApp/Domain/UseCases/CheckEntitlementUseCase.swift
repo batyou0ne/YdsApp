@@ -22,7 +22,7 @@ public struct CheckEntitlementUseCase: Sendable {
         return profile.dailyFreeXRayUsedCount < Self.freeDailySentenceXRayLimit
     }
 
-    /// Ücretsiz kullanıcıda "Neden Yanlış Yaptım?" Çeldirici Koçu kartının `praiseTextTr` kısmı açık,
+    /// Ücretsiz kullanıcıda "Neden yanlış yaptım" Çeldirici Koçu kartının `praiseTextTr` kısmı açık,
     /// `trapReasonTr` ve `winningRuleTr` detayları bulanık (blur) ve kilitlidir.
     public func shouldBlurDistractorCoachDetails(tier: SubscriptionTier) -> Bool {
         !tier.isPro

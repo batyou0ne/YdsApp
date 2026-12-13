@@ -12,7 +12,7 @@ public struct Vocab3DScreen: View {
     public var body: some View {
         let state = viewModel.state
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: 20) {
                 headerSection(state: state)
 
                 masterySummaryBanner(state: state)
@@ -36,13 +36,13 @@ public struct Vocab3DScreen: View {
                             viewModel.onEvent(.switchInteractionMode(.dimensionQuiz))
                         } label: {
                             HStack(spacing: 8) {
-                                Image(systemName: "checkmark.shield.fill")
-                                Text("3 Boyutlu Ustalık Testine Geç (+0.15 Puan Kazan)")
-                                    .font(.subheadline.weight(.bold))
+                                Image(systemName: "checkmark.shield")
+                                Text("Üç boyut testine geç · +0.15 puan")
+                                    .font(.subheadline.weight(.medium))
                             }
                             .frame(maxWidth: .infinity)
-                            .padding(.vertical, 15)
-                            .background(AppTheme.primaryActionGradient)
+                            .padding(.vertical, 16)
+                            .background(AppTheme.Colors.primary500)
                             .foregroundStyle(Color.white)
                             .clipShape(RoundedRectangle(cornerRadius: 16))
                         }
@@ -55,7 +55,7 @@ public struct Vocab3DScreen: View {
                     cardNavigationFooter(state: state)
                 }
             }
-            .padding(18)
+            .padding(20)
         }
         .background(AppTheme.backgroundDark.ignoresSafeArea())
         .onAppear {
@@ -86,115 +86,50 @@ public struct Vocab3DScreen: View {
     // MARK: - Subviews
 
     private func headerSection(state: Vocab3DViewState) -> some View {
-        HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) {
-                    Image(systemName: "cube.transparent.fill")
-                        .foregroundStyle(AppTheme.purplePreposition)
-                    Text("3 Boyutlu Kelime & Edat")
-                        .font(.title3.weight(.heavy))
-                        .foregroundStyle(AppTheme.textPrimary)
-                }
-                Text("1. Anlam • 2. Zorunlu Edat • 3. YÖKDİL İkizleri doğrulanmadan kelime öğrenildi sayılmaz.")
-                    .font(.caption)
-                    .foregroundStyle(AppTheme.textSecondary)
-            }
-
-            Spacer()
-
-            VStack(alignment: .trailing, spacing: 4) {
-                Text("TAHMİNİ PUAN")
-                    .font(.system(size: 9, weight: .heavy))
-                    .foregroundStyle(AppTheme.textSecondary)
-                Text(state.formattedCurrentScore)
-                    .font(.headline.weight(.heavy))
-                    .foregroundStyle(AppTheme.emeraldSuccess)
-            }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 6)
-            .background(AppTheme.surfaceCard)
-            .clipShape(RoundedRectangle(cornerRadius: 12))
-        }
+        ScreenHeader(
+            title: "Kelime",
+            subtitle: "Anlam, edat ve eş anlamın üçü de doğrulanmadan kelime öğrenilmiş sayılmaz",
+            scoreText: state.formattedCurrentScore
+        )
     }
 
     private func masterySummaryBanner(state: Vocab3DViewState) -> some View {
         HStack(spacing: 10) {
-            Image(systemName: "sparkles")
-                .foregroundStyle(AppTheme.emeraldSuccess)
+            Image(systemName: "checkmark.circle")
+                .foregroundStyle(AppTheme.textMuted)
             Text(state.masterySummaryBannerTr)
-                .font(.caption.weight(.bold))
+                .font(.caption.weight(.medium))
                 .foregroundStyle(AppTheme.textPrimary)
             Spacer()
             Text(state.progressPositionText)
-                .font(.caption2.weight(.semibold))
+                .font(.caption2.weight(.medium))
                 .foregroundStyle(AppTheme.textSecondary)
         }
         .padding(12)
         .background(AppTheme.surfaceCard)
         .overlay(
-            RoundedRectangle(cornerRadius: 14)
+            RoundedRectangle(cornerRadius: 12)
                 .stroke(AppTheme.borderSubtle, lineWidth: 1)
         )
-        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
     private func trackFilterBar(state: Vocab3DViewState) -> some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 10) {
-                ForEach(AcademicTrack.yokdilTracks, id: \.self) { track in
-                    let isSelected = state.selectedTrack == track
-                    Button {
-                        viewModel.onEvent(.selectTrack(track))
-                    } label: {
-                        HStack(spacing: 6) {
-                            Image(systemName: track.iconSystemName)
-                            Text(track.shortTitleTr)
-                                .font(.caption.weight(.bold))
-                            if !isSelected && !state.profile.subscriptionTier.isPro {
-                                Image(systemName: "lock.fill")
-                                    .font(.caption2)
-                            }
-                        }
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .background(isSelected ? AppTheme.purplePreposition.opacity(0.24) : AppTheme.surfaceCard)
-                        .foregroundStyle(isSelected ? AppTheme.purplePreposition : AppTheme.textSecondary)
-                        .overlay(
-                            Capsule()
-                                .stroke(isSelected ? AppTheme.purplePreposition : AppTheme.borderSubtle, lineWidth: 1)
-                        )
-                        .clipShape(Capsule())
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
+        TrackSegmentedControl(
+            selected: state.selectedTrack,
+            isPro: state.profile.subscriptionTier.isPro
+        ) { track in
+            viewModel.onEvent(.selectTrack(track))
         }
     }
 
     private func interactionModeSelector(state: Vocab3DViewState) -> some View {
-        HStack(spacing: 10) {
-            ForEach(Vocab3DInteractionMode.allCases, id: \.self) { mode in
-                let isSelected = state.interactionMode == mode
-                Button {
-                    viewModel.onEvent(.switchInteractionMode(mode))
-                } label: {
-                    HStack(spacing: 6) {
-                        Image(systemName: mode.iconSystemName)
-                        Text(mode.titleTr)
-                            .font(.caption.weight(.bold))
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 10)
-                    .background(isSelected ? AppTheme.cyanMainSubject.opacity(0.22) : AppTheme.surfaceCard)
-                    .foregroundStyle(isSelected ? AppTheme.cyanMainSubject : AppTheme.textSecondary)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12)
-                            .stroke(isSelected ? AppTheme.cyanMainSubject : AppTheme.borderSubtle, lineWidth: 1)
-                    )
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                }
-                .buttonStyle(.plain)
-            }
+        QuietSegmentedControl(
+            items: Vocab3DInteractionMode.allCases,
+            selected: state.interactionMode,
+            title: { $0.titleTr }
+        ) { mode in
+            viewModel.onEvent(.switchInteractionMode(mode))
         }
     }
 
@@ -205,10 +140,10 @@ public struct Vocab3DScreen: View {
             HStack {
                 HStack(spacing: 8) {
                     Text(card.headword)
-                        .font(.title3.weight(.heavy))
+                        .font(.title3.weight(.medium))
                         .foregroundStyle(AppTheme.textPrimary)
-                    Text(state.activeDimensionTab == .preposition ? "___" : card.mandatoryPreposition.uppercased())
-                        .font(.caption.weight(.heavy))
+                    Text(state.activeDimensionTab == .preposition ? "___" : card.mandatoryPreposition.lowercased())
+                        .font(.caption.weight(.medium))
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
                         .background(AppTheme.purplePreposition.opacity(0.22))
@@ -219,8 +154,8 @@ public struct Vocab3DScreen: View {
                 Spacer()
 
                 if card.isFullyLearned {
-                    Text("TAM ÖĞRENİLDİ (3/3)")
-                        .font(.system(size: 10, weight: .heavy))
+                    Text("Tam öğrenildi · 3/3")
+                        .font(.system(size: 10, weight: .medium))
                         .padding(.horizontal, 10)
                         .padding(.vertical, 4)
                         .background(AppTheme.emeraldSuccess.opacity(0.22))
@@ -244,20 +179,20 @@ public struct Vocab3DScreen: View {
                 )
                 quizDimensionTabButton(
                     dimension: .synonym,
-                    title: "3. YÖKDİL İkizi",
+                    title: "3. Eş anlam",
                     isMastered: card.masteryProgress.isSynonymMastered,
                     isActive: state.activeDimensionTab == .synonym
                 )
             }
 
             if let quiz = state.currentQuizState {
-                VStack(alignment: .leading, spacing: 14) {
-                    Text(quiz.promptTitleTr.uppercased())
-                        .font(.system(size: 10, weight: .heavy))
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(quiz.promptTitleTr)
+                        .font(.system(size: 10, weight: .medium))
                         .foregroundStyle(AppTheme.cyanMainSubject)
 
                     Text(quiz.promptStem)
-                        .font(.subheadline.weight(.bold))
+                        .font(.subheadline.weight(.medium))
                         .foregroundStyle(AppTheme.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
 
@@ -276,8 +211,8 @@ public struct Vocab3DScreen: View {
                 HStack(alignment: .top, spacing: 10) {
                     Image(
                         systemName: state.currentQuizState?.isCorrect == true
-                            ? "checkmark.seal.fill"
-                            : "exclamationmark.triangle.fill"
+                            ? "checkmark.seal"
+                            : "exclamationmark.triangle"
                     )
                     .foregroundStyle(
                         state.currentQuizState?.isCorrect == true
@@ -287,24 +222,24 @@ public struct Vocab3DScreen: View {
 
                     VStack(alignment: .leading, spacing: 4) {
                         if let delta = state.lastEarnedScoreDeltaText {
-                            Text("PUAN ARTIŞI: \(delta)")
-                                .font(.system(size: 10, weight: .heavy))
+                            Text("Puan artışı \(delta)")
+                                .font(.system(size: 10, weight: .medium))
                                 .foregroundStyle(AppTheme.emeraldSuccess)
                         }
                         Text(feedback)
-                            .font(.caption.weight(.semibold))
+                            .font(.caption.weight(.medium))
                             .foregroundStyle(AppTheme.textPrimary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
 
                     Spacer()
                 }
-                .padding(14)
+                .padding(16)
                 .background(
                     (state.currentQuizState?.isCorrect == true ? AppTheme.emeraldSuccess : AppTheme.coralConjunction)
                         .opacity(0.16)
                 )
-                .clipShape(RoundedRectangle(cornerRadius: 14))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
             }
 
             if state.currentQuizState?.isAnswered == true {
@@ -314,28 +249,28 @@ public struct Vocab3DScreen: View {
                     HStack(spacing: 8) {
                         Text(
                             card.isFullyLearned
-                                ? "Tam Öğrenildi! Sıradaki Kelimeye Geç"
-                                : "Sıradaki Boyut Testine Geç"
+                                ? "Tam öğrenildi · sıradaki kelime"
+                                : "Sıradaki boyut"
                         )
-                        .font(.subheadline.weight(.bold))
-                        Image(systemName: "arrow.right.circle.fill")
+                        .font(.subheadline.weight(.medium))
+                        Image(systemName: "arrow.right")
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(AppTheme.primaryActionGradient)
+                    .padding(.vertical, 16)
+                    .background(AppTheme.Colors.primary500)
                     .foregroundStyle(Color.white)
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
                 .buttonStyle(.plain)
             }
         }
-        .padding(18)
+        .padding(20)
         .background(AppTheme.surfaceCard)
         .overlay(
-            RoundedRectangle(cornerRadius: 22)
+            RoundedRectangle(cornerRadius: 16)
                 .stroke(AppTheme.borderSubtle, lineWidth: 1)
         )
-        .clipShape(RoundedRectangle(cornerRadius: 22))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
     private func quizDimensionTabButton(
@@ -347,12 +282,12 @@ public struct Vocab3DScreen: View {
         Button {
             viewModel.onEvent(.selectDimensionTab(dimension))
         } label: {
-            HStack(spacing: 5) {
+            HStack(spacing: 4) {
                 Image(systemName: isMastered ? "checkmark.circle.fill" : "circle")
                     .font(.caption2)
                     .foregroundStyle(isMastered ? AppTheme.emeraldSuccess : AppTheme.textSecondary)
                 Text(title)
-                    .font(.caption.weight(.bold))
+                    .font(.caption.weight(.medium))
                     .foregroundStyle(isActive ? AppTheme.textPrimary : AppTheme.textSecondary)
             }
             .frame(maxWidth: .infinity)
@@ -360,7 +295,7 @@ public struct Vocab3DScreen: View {
             .background(isActive ? AppTheme.surfaceElevated : AppTheme.backgroundDark.opacity(0.45))
             .overlay(
                 RoundedRectangle(cornerRadius: 10)
-                    .stroke(isActive ? AppTheme.cyanMainSubject : AppTheme.borderSubtle, lineWidth: 1)
+                    .stroke(isActive ? AppTheme.Colors.primary500 : Color.clear, lineWidth: 1)
             )
             .clipShape(RoundedRectangle(cornerRadius: 10))
         }
@@ -385,7 +320,7 @@ public struct Vocab3DScreen: View {
                 backgroundColor = AppTheme.surfaceCard
             }
         } else {
-            borderColor = isSelected ? AppTheme.cyanMainSubject : AppTheme.borderSubtle
+            borderColor = isSelected ? AppTheme.Colors.primary500 : Color.clear
             backgroundColor = AppTheme.surfaceCard
         }
 
@@ -394,7 +329,7 @@ public struct Vocab3DScreen: View {
         } label: {
             HStack {
                 Text(option)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.subheadline.weight(.medium))
                     .foregroundStyle(AppTheme.textPrimary)
                     .multilineTextAlignment(.leading)
 
@@ -410,7 +345,7 @@ public struct Vocab3DScreen: View {
                     }
                 }
             }
-            .padding(14)
+            .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(backgroundColor)
             .overlay(
@@ -430,9 +365,9 @@ public struct Vocab3DScreen: View {
             } label: {
                 HStack(spacing: 6) {
                     Image(systemName: "chevron.left")
-                    Text("Önceki Kelime")
+                    Text("Önceki kelime")
                 }
-                .font(.caption.weight(.bold))
+                .font(.caption.weight(.medium))
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 12)
                 .background(AppTheme.surfaceCard)
@@ -446,10 +381,10 @@ public struct Vocab3DScreen: View {
                 viewModel.onEvent(.nextCard)
             } label: {
                 HStack(spacing: 6) {
-                    Text("Sonraki Kelime")
+                    Text("Sonraki kelime")
                     Image(systemName: "chevron.right")
                 }
-                .font(.caption.weight(.bold))
+                .font(.caption.weight(.medium))
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 12)
                 .background(AppTheme.surfaceCard)

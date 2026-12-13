@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Haftalık Check-In (15 Soru • 20 Dakika) Mini Deneme Ekranı
+/// Haftalık Check-In (15 Soru · 20 Dakika) Mini Deneme Ekranı
 /// Gerçek sınav kuralları: Süre sayacı, soru paleti ızgarası, anında geri bildirim yok, bitişte Soru Tipi Karnesi ve Çeldirici Koçu.
 public struct WeeklyCheckInScreen: View {
     @ObservedObject private var viewModel: WeeklyCheckInViewModel
@@ -46,7 +46,7 @@ public struct WeeklyCheckInScreen: View {
                     isDetailsBlurred: viewModel.state.isPaywallBlurActive,
                     onUnlockProCoach: {
                         viewModel.onEvent(.dismissMistakeCoach)
-                        viewModel.onEvent(.openPaywall(reasonTr: "Çeldirici Koçunun tuzak kuralı ve stratejik çözüm adımlarını açmak için Pro'ya geç."))
+                        viewModel.onEvent(.openPaywall(reasonTr: "Çeldirici koçunun tuzak açıklaması ve çözüm kuralı Pro'da."))
                     },
                     onContinueNextQuestion: {
                         viewModel.onEvent(.dismissMistakeCoach)
@@ -91,7 +91,7 @@ public struct WeeklyCheckInScreen: View {
                         viewModel.onEvent(.dismiss)
                     } label: {
                         Image(systemName: "xmark")
-                            .font(.system(size: 16, weight: .bold))
+                            .font(.system(size: 16, weight: .medium))
                             .foregroundStyle(AppTheme.Colors.neutral700)
                             .padding(10)
                             .background(AppTheme.Colors.surface)
@@ -100,84 +100,64 @@ public struct WeeklyCheckInScreen: View {
                     .buttonStyle(.plain)
 
                     Spacer()
-
-                    HStack(spacing: 6) {
-                        Image(systemName: "calendar.badge.clock")
-                            .foregroundStyle(AppTheme.Colors.primary700)
-                        Text("HAFTALIK MİNİ DENEME")
-                            .font(AppTheme.Typography.caption)
-                            .fontWeight(.heavy)
-                            .foregroundStyle(AppTheme.Colors.primary700)
-                    }
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(AppTheme.Colors.primary100)
-                    .clipShape(Capsule())
                 }
 
-                // Başlık & Slogan
-                VStack(spacing: 8) {
-                    Text("Haftalık Check-In")
+                // Başlık
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Haftalık check-in")
                         .font(AppTheme.Typography.display)
                         .foregroundStyle(AppTheme.Colors.neutral900)
 
-                    Text("Bu haftaki çalışmaların sınav puanını artırdı mı?")
-                        .font(AppTheme.Typography.bodyLarge)
-                        .foregroundStyle(AppTheme.Colors.primary700)
-                        .multilineTextAlignment(.center)
+                    Text("Bu haftaki çalışma puanını artırdı mı, 15 soruda ölç")
+                        .font(AppTheme.Typography.bodyMedium)
+                        .foregroundStyle(AppTheme.textSecondary)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, 8)
 
                 // Kural Özeti Kartı
-                VStack(alignment: .leading, spacing: 14) {
-                    Text("Gerçek Sınav Kuralları")
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Gerçek sınav kuralları")
                         .font(AppTheme.Typography.titleMedium)
                         .foregroundStyle(AppTheme.Colors.neutral900)
 
                     ruleRow(
                         icon: "list.number",
-                        title: "15 Stratejik Soru",
-                        subtitle: "YÖKDİL soru dağılımına tam oranlı: Kelime, Edat, Bağlaç, Tense, Çeviri, Cümle Tamamlama, Cloze ve Paragraf."
+                        title: "15 soru",
+                        subtitle: "YÖKDİL soru dağılımıyla orantılı: kelime, edat, bağlaç, zaman, çeviri, cümle tamamlama, cloze ve paragraf"
                     )
                     ruleRow(
                         icon: "timer",
-                        title: "20 Dakika Toplam Süre",
-                        subtitle: "Soru başına ~80 saniye. İstediğin soruya geri dönebilir, şıkkını değiştirebilir veya boş bırakabilirsin."
+                        title: "Toplam 20 dakika",
+                        subtitle: "Soru başına yaklaşık 80 saniye. Sorular arasında gezebilir, cevabını değiştirebilir ya da boş bırakabilirsin"
                     )
                     ruleRow(
-                        icon: "eye.slash.fill",
-                        title: "Anında Geri Bildirim Yok",
-                        subtitle: "Gerçek sınav refleksini ölçmek için doğru/yanlış cevaplar yalnızca sınav bitiminde detaylı karne ile gösterilir."
+                        icon: "eye.slash",
+                        title: "Sınav bitene kadar geri bildirim yok",
+                        subtitle: "Doğru ve yanlışlar sınav bitince karnede gösterilir"
                     )
                     ruleRow(
                         icon: "chart.line.uptrend.xyaxis",
-                        title: "Canlı Tahmini Puan Kalibrasyonu",
-                        subtitle: "Sonucun, mevcut tahmini sınav puanını doğrudan kalibre eder ve güven aralığını daraltır."
+                        title: "Tahmini puanın yeniden ölçülür",
+                        subtitle: "Sonuç tahmini puanını günceller ve güven aralığını daraltır"
                     )
                 }
-                .padding(18)
+                .padding(20)
                 .background(AppTheme.Colors.surface)
+                .overlay(RoundedRectangle(cornerRadius: AppTheme.Radius.card).stroke(AppTheme.borderSubtle, lineWidth: 1))
                 .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.card))
-                .glowShadow(AppTheme.Shadows.card)
-
-                Spacer(minLength: 24)
 
                 // Başlat Butonu
                 Button {
                     viewModel.onEvent(.start)
                 } label: {
-                    HStack(spacing: 8) {
-                        Image(systemName: "play.fill")
-                        Text("Check-In'i Başlat (20 Dk)")
-                            .font(AppTheme.Typography.bodyLarge)
-                            .fontWeight(.bold)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 16)
-                    .background(AppTheme.primaryActionGradient)
-                    .foregroundStyle(Color.white)
-                    .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.pill))
-                    .glowShadow(AppTheme.Shadows.soft)
+                    Text("Check-in'i başlat")
+                        .font(AppTheme.Typography.bodyLarge)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 48)
+                        .background(AppTheme.Colors.primary500)
+                        .foregroundStyle(AppTheme.Colors.textOnPrimary)
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
                 }
                 .buttonStyle(.plain)
             }
@@ -188,16 +168,14 @@ public struct WeeklyCheckInScreen: View {
     private func ruleRow(icon: String, title: String, subtitle: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: icon)
-                .font(.system(size: 18, weight: .bold))
-                .foregroundStyle(AppTheme.Colors.primary700)
-                .frame(width: 28, height: 28)
-                .background(AppTheme.Colors.primary100)
-                .clipShape(RoundedRectangle(cornerRadius: 8))
+                .font(.system(size: 16))
+                .foregroundStyle(AppTheme.textMuted)
+                .frame(width: 20, height: 20)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(AppTheme.Typography.bodyMedium)
-                    .fontWeight(.bold)
+                    .fontWeight(.medium)
                     .foregroundStyle(AppTheme.Colors.neutral900)
                 Text(subtitle)
                     .font(AppTheme.Typography.caption)
@@ -216,7 +194,7 @@ public struct WeeklyCheckInScreen: View {
                     viewModel.onEvent(.dismiss)
                 } label: {
                     Image(systemName: "xmark")
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.system(size: 14, weight: .medium))
                         .foregroundStyle(AppTheme.Colors.neutral700)
                         .padding(8)
                         .background(AppTheme.Colors.surface)
@@ -234,7 +212,7 @@ public struct WeeklyCheckInScreen: View {
                         .font(AppTheme.Typography.numeric)
                         .foregroundStyle(state.isTimeCritical ? AppTheme.Colors.error : AppTheme.Colors.neutral900)
                 }
-                .padding(.horizontal, 14)
+                .padding(.horizontal, 12)
                 .padding(.vertical, 6)
                 .background(state.isTimeCritical ? AppTheme.Colors.error.opacity(0.12) : AppTheme.Colors.surface)
                 .clipShape(Capsule())
@@ -246,7 +224,7 @@ public struct WeeklyCheckInScreen: View {
                 } label: {
                     Text("Bitir")
                         .font(AppTheme.Typography.label)
-                        .fontWeight(.bold)
+                        .fontWeight(.medium)
                         .foregroundStyle(AppTheme.Colors.error)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
@@ -269,16 +247,16 @@ public struct WeeklyCheckInScreen: View {
             // Aktif Soru İçeriği
             if let question = state.currentQuestion {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 18) {
+                    VStack(alignment: .leading, spacing: 20) {
                         // Kategori & Zorluk Etiketleri
                         HStack(spacing: 8) {
                             Text(question.category.titleTr)
                                 .font(AppTheme.Typography.caption)
-                                .fontWeight(.bold)
+                                .fontWeight(.medium)
                                 .foregroundStyle(AppTheme.Colors.primary700)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 4)
-                                .background(AppTheme.Colors.primary100)
+                                .background(AppTheme.Colors.muted)
                                 .clipShape(Capsule())
 
                             Text(question.difficultyBand.titleTr)
@@ -357,12 +335,12 @@ public struct WeeklyCheckInScreen: View {
                         ZStack(alignment: .topTrailing) {
                             Text("\(idx + 1)")
                                 .font(AppTheme.Typography.label)
-                                .fontWeight(isCurrent ? .heavy : .semibold)
+                                .fontWeight(isCurrent ? .medium : .regular)
                                 .frame(width: 36, height: 36)
                                 .background(
                                     isAnswered
                                         ? AppTheme.Colors.primary500
-                                        : (isCurrent ? AppTheme.Colors.primary100 : AppTheme.Colors.surface)
+                                        : (isCurrent ? AppTheme.Colors.muted : AppTheme.Colors.surface)
                                 )
                                 .foregroundStyle(
                                     isAnswered ? Color.white : (isCurrent ? AppTheme.Colors.primary700 : AppTheme.Colors.neutral700)
@@ -403,7 +381,7 @@ public struct WeeklyCheckInScreen: View {
                     Text("Önceki")
                 }
                 .font(AppTheme.Typography.bodyMedium)
-                .padding(.horizontal, 14)
+                .padding(.horizontal, 12)
                 .padding(.vertical, 12)
                 .background(AppTheme.Colors.surface)
                 .foregroundStyle(state.canGoPrevious ? AppTheme.Colors.neutral900 : AppTheme.Colors.neutral300)
@@ -417,7 +395,7 @@ public struct WeeklyCheckInScreen: View {
                 Button {
                     viewModel.onEvent(.leaveBlank(questionId: current.id))
                 } label: {
-                    Text("Boş Bırak")
+                    Text("Boş bırak")
                         .font(AppTheme.Typography.caption)
                         .foregroundStyle(AppTheme.Colors.neutral500)
                         .padding(.horizontal, 10)
@@ -453,8 +431,8 @@ public struct WeeklyCheckInScreen: View {
                         Image(systemName: "chevron.right")
                     }
                     .font(AppTheme.Typography.bodyMedium)
-                    .fontWeight(.bold)
-                    .padding(.horizontal, 18)
+                    .fontWeight(.medium)
+                    .padding(.horizontal, 20)
                     .padding(.vertical, 12)
                     .background(AppTheme.Colors.neutral900)
                     .foregroundStyle(Color.white)
@@ -467,11 +445,11 @@ public struct WeeklyCheckInScreen: View {
                 } label: {
                     HStack(spacing: 4) {
                         Image(systemName: "checkmark.circle.fill")
-                        Text("Sınavı Bitir")
+                        Text("Sınavı bitir")
                     }
                     .font(AppTheme.Typography.bodyMedium)
-                    .fontWeight(.bold)
-                    .padding(.horizontal, 18)
+                    .fontWeight(.medium)
+                    .padding(.horizontal, 20)
                     .padding(.vertical, 12)
                     .background(AppTheme.Colors.success)
                     .foregroundStyle(Color.white)
@@ -496,7 +474,7 @@ public struct WeeklyCheckInScreen: View {
                         viewModel.onEvent(.dismiss)
                     } label: {
                         Image(systemName: "xmark")
-                            .font(.system(size: 16, weight: .bold))
+                            .font(.system(size: 16, weight: .medium))
                             .foregroundStyle(AppTheme.Colors.neutral700)
                             .padding(10)
                             .background(AppTheme.Colors.surface)
@@ -510,37 +488,37 @@ public struct WeeklyCheckInScreen: View {
                     HStack(spacing: 6) {
                         Image(systemName: "waveform.path.ecg")
                             .foregroundStyle(AppTheme.Colors.primary700)
-                        Text("HAFTALIK PUAN KALİBRASYONU")
+                        Text("Haftalık puan ölçümü")
                             .font(AppTheme.Typography.caption)
-                            .fontWeight(.heavy)
+                            .fontWeight(.medium)
                             .foregroundStyle(AppTheme.Colors.primary700)
                     }
 
                     Text(report.scoreTransitionDisplayTr)
                         .font(AppTheme.Typography.display)
-                        .fontWeight(.bold)
+                        .fontWeight(.medium)
                         .foregroundStyle(AppTheme.Colors.neutral900)
 
                     HStack(spacing: 16) {
                         VStack(spacing: 2) {
-                            Text("Ölçülen Deneme")
+                            Text("Ölçülen deneme")
                                 .font(AppTheme.Typography.caption)
                                 .foregroundStyle(AppTheme.Colors.neutral500)
                             Text("\(report.formattedMeasuredScoreTr) puan")
                                 .font(AppTheme.Typography.bodyMedium)
-                                .fontWeight(.bold)
+                                .fontWeight(.medium)
                                 .foregroundStyle(AppTheme.Colors.neutral700)
                         }
 
                         Divider().frame(height: 24)
 
                         VStack(spacing: 2) {
-                            Text("Güven Aralığı")
+                            Text("Güven aralığı")
                                 .font(AppTheme.Typography.caption)
                                 .foregroundStyle(AppTheme.Colors.neutral500)
                             Text(report.formattedConfidenceIntervalTr)
                                 .font(AppTheme.Typography.bodyMedium)
-                                .fontWeight(.bold)
+                                .fontWeight(.medium)
                                 .foregroundStyle(AppTheme.Colors.neutral700)
                         }
                     }
@@ -562,9 +540,9 @@ public struct WeeklyCheckInScreen: View {
                 // 3. Stratejik Odak Önerisi Kartı
                 VStack(alignment: .leading, spacing: 8) {
                     HStack(spacing: 6) {
-                        Image(systemName: "lightbulb.fill")
+                        Image(systemName: "lightbulb")
                             .foregroundStyle(AppTheme.Colors.warning)
-                        Text("Gelecek Hafta Stratejisi")
+                        Text("Gelecek hafta")
                             .font(AppTheme.Typography.titleMedium)
                             .foregroundStyle(AppTheme.Colors.neutral900)
                     }
@@ -574,7 +552,7 @@ public struct WeeklyCheckInScreen: View {
                         .foregroundStyle(AppTheme.Colors.neutral700)
                         .lineSpacing(4)
                 }
-                .padding(18)
+                .padding(20)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(AppTheme.Colors.surface)
                 .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.card))
@@ -586,7 +564,7 @@ public struct WeeklyCheckInScreen: View {
                 // 5. Yanlışları İncele Butonu (Çeldirici Koçu)
                 if report.wrongCount > 0 || report.blankCount > 0 {
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Neden Yanlış Yaptım? • Çeldirici Koçu")
+                        Text("Çeldirici koçu")
                             .font(AppTheme.Typography.titleMedium)
                             .foregroundStyle(AppTheme.Colors.neutral900)
 
@@ -605,7 +583,7 @@ public struct WeeklyCheckInScreen: View {
                                     VStack(alignment: .leading, spacing: 4) {
                                         Text(q.category.titleTr)
                                             .font(AppTheme.Typography.caption)
-                                            .fontWeight(.bold)
+                                            .fontWeight(.medium)
                                             .foregroundStyle(AppTheme.Colors.error)
                                         Text(q.stemText.prefix(80) + "...")
                                             .font(AppTheme.Typography.bodyMedium)
@@ -628,7 +606,7 @@ public struct WeeklyCheckInScreen: View {
                             .buttonStyle(.plain)
                         }
                     }
-                    .padding(18)
+                    .padding(20)
                     .background(AppTheme.Colors.muted)
                     .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.card))
                 }
@@ -637,9 +615,9 @@ public struct WeeklyCheckInScreen: View {
                 Button {
                     viewModel.onEvent(.dismiss)
                 } label: {
-                    Text("Dashboard'a Dön")
+                    Text("Panoya dön")
                         .font(AppTheme.Typography.bodyLarge)
-                        .fontWeight(.bold)
+                        .fontWeight(.medium)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 16)
                         .background(AppTheme.Colors.neutral900)
@@ -656,7 +634,7 @@ public struct WeeklyCheckInScreen: View {
         VStack(spacing: 2) {
             Text(value)
                 .font(AppTheme.Typography.titleMedium)
-                .fontWeight(.bold)
+                .fontWeight(.medium)
                 .foregroundStyle(color)
             Text(title)
                 .font(AppTheme.Typography.caption)
@@ -665,14 +643,14 @@ public struct WeeklyCheckInScreen: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
         .background(AppTheme.Colors.surface)
-        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
         .glowShadow(AppTheme.Shadows.card)
     }
 
     private func categoryScorecardSection(report: CheckInReport, state: WeeklyCheckInViewState) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 16) {
             HStack {
-                Text("Soru Tipi Karnesi")
+                Text("Soru tipi karnesi")
                     .font(AppTheme.Typography.titleMedium)
                     .foregroundStyle(AppTheme.Colors.neutral900)
 
@@ -680,11 +658,11 @@ public struct WeeklyCheckInScreen: View {
 
                 if state.isPaywallBlurActive {
                     HStack(spacing: 4) {
-                        Image(systemName: "lock.fill")
-                        Text("PRO KİLİTLİ")
+                        Image(systemName: "lock")
+                        Text("Pro")
                     }
                     .font(AppTheme.Typography.caption)
-                    .fontWeight(.bold)
+                    .fontWeight(.medium)
                     .foregroundStyle(AppTheme.Colors.primary700)
                 }
             }
@@ -696,7 +674,7 @@ public struct WeeklyCheckInScreen: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(catReport.category.shortTitleTr)
                                     .font(AppTheme.Typography.bodyMedium)
-                                    .fontWeight(.bold)
+                                    .fontWeight(.medium)
                                     .foregroundStyle(AppTheme.Colors.neutral900)
                                 Text("\(catReport.correctCount) / \(catReport.totalQuestions) Doğru")
                                     .font(AppTheme.Typography.caption)
@@ -707,7 +685,7 @@ public struct WeeklyCheckInScreen: View {
 
                             Text(catReport.formattedEarnedPointsTr)
                                 .font(AppTheme.Typography.label)
-                                .fontWeight(.bold)
+                                .fontWeight(.medium)
                                 .foregroundStyle(
                                     catReport.accuracyRatio >= 0.6 ? AppTheme.Colors.success : AppTheme.Colors.error
                                 )
@@ -721,24 +699,24 @@ public struct WeeklyCheckInScreen: View {
 
                 if state.isPaywallBlurActive {
                     VStack(spacing: 10) {
-                        Image(systemName: "lock.fill")
+                        Image(systemName: "lock")
                             .font(.system(size: 26))
                             .foregroundStyle(AppTheme.Colors.primary700)
-                        Text("Soru Tipi Karnesi ve Tuzak Analizi Pro'ya Özeldir")
+                        Text("Soru tipi karnesi ve tuzak analizi Pro'da")
                             .font(AppTheme.Typography.bodyMedium)
-                            .fontWeight(.bold)
+                            .fontWeight(.medium)
                             .foregroundStyle(AppTheme.Colors.neutral900)
                             .multilineTextAlignment(.center)
 
                         Button {
-                            viewModel.onEvent(.openPaywall(reasonTr: "Soru tipi karnesi, kategori deltaları ve Çeldirici Koçu kural detaylarını açmak için Pro'ya geç."))
+                            viewModel.onEvent(.openPaywall(reasonTr: "Soru tipi karnesinin ayrıntısı ve çeldirici koçunun kuralları Pro'da."))
                         } label: {
-                            Text("Pro'ya Geç ve Analizi Aç")
+                            Text("Pro'ya geç")
                                 .font(AppTheme.Typography.label)
-                                .fontWeight(.bold)
+                                .fontWeight(.medium)
                                 .padding(.horizontal, 16)
                                 .padding(.vertical, 8)
-                                .background(AppTheme.primaryActionGradient)
+                                .background(AppTheme.Colors.primary500)
                                 .foregroundStyle(Color.white)
                                 .clipShape(Capsule())
                         }
@@ -751,7 +729,7 @@ public struct WeeklyCheckInScreen: View {
                 }
             }
         }
-        .padding(18)
+        .padding(20)
         .background(AppTheme.Colors.surface)
         .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.card))
         .glowShadow(AppTheme.Shadows.card)

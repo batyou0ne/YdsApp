@@ -33,27 +33,27 @@ public enum QuestionCategory: String, Codable, CaseIterable, Equatable, Sendable
     public var titleTr: String {
         switch self {
         case .conjunction:
-            return "Zıtlık & Neden-Sonuç Bağlaçları"
+            return "Zıtlık ve neden-sonuç bağlaçları"
         case .preposition:
-            return "Akademik Edatlar (Prepositions)"
+            return "Akademik edatlar"
         case .translation:
-            return "Çeviri (EN→TR / TR→EN)"
+            return "Çeviri"
         case .academicVocab:
-            return "Akademik Kelime (Phrasal & Vocab)"
+            return "Akademik kelime"
         case .reductionAndTense:
-            return "Kısaltma (Reduction) & Tense"
+            return "Kısaltma ve zaman"
         case .sentenceCompletion:
-            return "Cümle Tamamlama"
+            return "Cümle tamamlama"
         case .irrelevantSentence:
-            return "Anlam Bütünlüğünü Bozan Cümle"
+            return "Anlam bütünlüğünü bozan cümle"
         case .clozeTest:
-            return "Cloze Test (Boşluk Tamamlama)"
+            return "Cloze test"
         case .dialogueAndRestatement:
-            return "Diyalog & Yakın Anlam (Yalnızca YDS)"
+            return "Diyalog ve yakın anlam (YDS)"
         case .paragraphCompletion:
-            return "Paragraf Tamamlama"
+            return "Paragraf tamamlama"
         case .readingComprehension:
-            return "Okuma Parçaları (Reading)"
+            return "Okuma parçaları"
         }
     }
 
@@ -63,12 +63,12 @@ public enum QuestionCategory: String, Codable, CaseIterable, Equatable, Sendable
         case .preposition: return "Edatlar"
         case .translation: return "Çeviri"
         case .academicVocab: return "Kelime"
-        case .reductionAndTense: return "Kısaltma & Tense"
-        case .sentenceCompletion: return "Cümle Tamamlama"
-        case .irrelevantSentence: return "Akış Bozan"
-        case .clozeTest: return "Cloze Test"
+        case .reductionAndTense: return "Kısaltma ve zaman"
+        case .sentenceCompletion: return "Cümle tamamlama"
+        case .irrelevantSentence: return "Anlamı bozan"
+        case .clozeTest: return "Cloze"
         case .dialogueAndRestatement: return "Diyalog (YDS)"
-        case .paragraphCompletion: return "Paragraf Tamamlama"
+        case .paragraphCompletion: return "Paragraf tamamlama"
         case .readingComprehension: return "Okuma"
         }
     }
@@ -134,45 +134,45 @@ public enum MicroSprintMode: String, Codable, CaseIterable, Equatable, Sendable 
     public var titleTr: String {
         switch self {
         case .translation10SecHunt:
-            return "10 Saniyede Çeviri Avı"
+            return "10 saniyede çeviri"
         case .conjunctionPolarityRadar:
-            return "Artı / Eksi Bağlaç Radarı"
+            return "Bağlaç yönü"
         case .irrelevantSentenceDetective:
-            return "Akış Bozan Dedektifi"
+            return "Anlamı bozan cümle"
         case .clozeAndDialogueSprint:
-            return "Cloze & Cümle Tamamlama Sprinti"
+            return "Cloze ve cümle tamamlama"
         case .diagnosticMiniTest:
-            return "5 Soruluk Stratejik Seviye Tespiti"
+            return "5 soruluk seviye testi"
         case .readingAndParagraphLab:
-            return "Okuma & Paragraf Laboratuvarı"
+            return "Okuma ve paragraf"
         }
     }
 
     public var subtitleTr: String {
         switch self {
         case .translation10SecHunt:
-            return "Cümleyi baştan sona çevirme! Sadece parlayan Ana Yüklem ve Bağlaç eklemini yakala, 10 saniyede şıkkı vur."
+            return "Cümleyi baştan sona çevirme. Ana yüklemi ve bağlacı bul, şıkkı 10 saniyede seç"
         case .conjunctionPolarityRadar:
-            return "Önce boşluk öncesi ve sonrasının kutbunu (+ / -) seç, ardından doğru bağlaç ailesini işaretle."
+            return "Önce boşluğun iki yanının anlam yönünü seç, sonra doğru bağlaç ailesini işaretle"
         case .irrelevantSentenceDetective:
-            return "5 Roma rakamlı cümlede zamir takibi (this, such, they) ve özne kayması ipuçlarıyla sırıtan cümleyi bul."
+            return "Beş cümlelik paragrafta zamir takibi (this, such, they) ve konu kaymasıyla akışı bozan cümleyi bul"
         case .clozeAndDialogueSprint:
-            return "Akademik metin içi boşluk tamamlama (21–30), edat, kısaltma ve cümle tamamlama refleks antrenmanı."
+            return "Akademik metinde boşluk doldurma, edat ve cümle tamamlama"
         case .diagnosticMiniTest:
-            return "En çok puan kaybettiğin soru tiplerini ve başlangıç YÖKDİL puanını belirleyen stratejik sorular."
+            return "En çok puan kaybettiğin soru tiplerini ve başlangıç puanını belirleyen sorular"
         case .readingAndParagraphLab:
-            return "YÖKDİL'in 27 soruluk (33.75 puan) en büyük bloğu: alanına özel okuma parçaları ve paragraf tamamlama. Önce soruyu, sonra metni oku."
+            return "YÖKDİL'in 27 soruluk (33.75 puan) en büyük bloğu: alanına özel okuma parçaları ve paragraf tamamlama. Önce soruyu, sonra metni oku"
         }
     }
 
     public var badgeTextTr: String {
         switch self {
-        case .translation10SecHunt: return "10 SN REFLEKS"
-        case .conjunctionPolarityRadar: return "+ / - RADAR"
-        case .irrelevantSentenceDetective: return "ROMA RAKAMI"
-        case .clozeAndDialogueSprint: return "3 DK SERİ"
-        case .diagnosticMiniTest: return "TEŞHİS"
-        case .readingAndParagraphLab: return "33.75 PUAN"
+        case .translation10SecHunt: return "10 sn"
+        case .conjunctionPolarityRadar: return "+ / −"
+        case .irrelevantSentenceDetective: return "I–V"
+        case .clozeAndDialogueSprint: return "3 dk"
+        case .diagnosticMiniTest: return "Seviye"
+        case .readingAndParagraphLab: return "33.75 puan"
         }
     }
 
@@ -180,10 +180,10 @@ public enum MicroSprintMode: String, Codable, CaseIterable, Equatable, Sendable 
         switch self {
         case .translation10SecHunt: return "timer"
         case .conjunctionPolarityRadar: return "plus.forwardslash.minus"
-        case .irrelevantSentenceDetective: return "eye.trianglebadge.exclamationmark.fill"
-        case .clozeAndDialogueSprint: return "flame.fill"
+        case .irrelevantSentenceDetective: return "eye.trianglebadge.exclamationmark"
+        case .clozeAndDialogueSprint: return "text.insert"
         case .diagnosticMiniTest: return "stethoscope"
-        case .readingAndParagraphLab: return "book.pages.fill"
+        case .readingAndParagraphLab: return "book.pages"
         }
     }
 }
@@ -198,11 +198,11 @@ public enum ClueHighlightType: String, Codable, Equatable, Sendable {
 
     public var labelTr: String {
         switch self {
-        case .mainVerb: return "Ana Yüklem İpucu"
-        case .conjunction: return "Bağlaç Eklemi"
-        case .pronounReference: return "Zamir Takibi (Referans)"
-        case .topicShift: return "Konu / Özne Kayması"
-        case .prepositionTrigger: return "Edat Tetikleyicisi"
+        case .mainVerb: return "Ana yüklem"
+        case .conjunction: return "Bağlaç"
+        case .pronounReference: return "Zamir takibi"
+        case .topicShift: return "Konu kayması"
+        case .prepositionTrigger: return "Edat kalıbı"
         }
     }
 }
@@ -227,7 +227,7 @@ public struct ClueSpan: Identifiable, Codable, Equatable, Sendable {
     }
 }
 
-/// "Neden Yanlış Yaptım?" Çeldirici Koçu geri bildirimi
+/// "Neden yanlış yaptım" Çeldirici Koçu geri bildirimi
 /// PEDAGOJİK KURAL: Hiçbir zaman sadece doğru şık harfi ve ham çeviri gösterilmez!
 public struct DistractorExplanation: Codable, Equatable, Sendable {
     public let praiseTextTr: String

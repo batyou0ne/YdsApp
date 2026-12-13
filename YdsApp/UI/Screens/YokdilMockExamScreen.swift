@@ -27,7 +27,7 @@ public struct YokdilMockExamScreen: View {
                         viewModel.onEvent(.dismiss)
                     } label: {
                         Image(systemName: "xmark")
-                            .font(.subheadline.weight(.bold))
+                            .font(.subheadline.weight(.medium))
                             .foregroundStyle(AppTheme.Colors.neutral900)
                     }
                     .accessibilityLabel("Kapat")
@@ -76,16 +76,16 @@ public struct YokdilMockExamScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: AppTheme.Spacing.lg) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("YÖKDİL Deneme Sınavı")
+                    Text("YÖKDİL deneme sınavı")
                         .font(AppTheme.Typography.display)
                         .foregroundStyle(AppTheme.Colors.neutral900)
                     Text("\(state.track.titleTr) kitapçığı · gerçek bölüm sırası · yanlış doğruyu götürmez")
                         .font(AppTheme.Typography.bodyMedium)
                         .foregroundStyle(AppTheme.Colors.neutral500)
                     if let last = state.lastAttemptScore {
-                        Label(String(format: "Son denemen: %.2f puan · bu kez geçmeye çalış", last), systemImage: "clock.arrow.circlepath")
-                            .font(AppTheme.Typography.caption.weight(.semibold))
-                            .foregroundStyle(AppTheme.Colors.primary700)
+                        Text(String(format: "Son denemen %.2f puan", last))
+                            .font(AppTheme.Typography.caption)
+                            .foregroundStyle(AppTheme.textSecondary)
                             .padding(.top, 2)
                     }
                 }
@@ -108,8 +108,8 @@ public struct YokdilMockExamScreen: View {
                             ProgressView().tint(.white)
                         }
                         Text(state.isSelectedFormatLocked ? "Pro ile Başlat" : "Denemeyi Başlat")
-                            .font(AppTheme.Typography.bodyLarge.weight(.bold))
-                        Image(systemName: state.isSelectedFormatLocked ? "crown.fill" : "play.fill")
+                            .font(AppTheme.Typography.bodyLarge.weight(.medium))
+                        Image(systemName: state.isSelectedFormatLocked ? "lock" : "play.fill")
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
@@ -127,25 +127,26 @@ public struct YokdilMockExamScreen: View {
     private func targetCard(_ state: YokdilMockExamViewState) -> some View {
         HStack(spacing: AppTheme.Spacing.base) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("HEDEF")
-                    .font(.system(size: 10, weight: .heavy))
-                    .foregroundStyle(AppTheme.Colors.primary700)
-                Text(String(format: "%.2f puan", state.targetScore))
-                    .font(AppTheme.Typography.titleLarge)
+                Text("Hedef")
+                    .font(AppTheme.Typography.caption)
+                    .foregroundStyle(AppTheme.textSecondary)
+                Text(String(format: "%.2f", state.targetScore))
+                    .font(.system(size: 24, weight: .regular, design: .serif).monospacedDigit())
                     .foregroundStyle(AppTheme.Colors.neutral900)
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 4) {
-                Text("GEREKEN")
-                    .font(.system(size: 10, weight: .heavy))
-                    .foregroundStyle(AppTheme.Colors.primary700)
-                Text("\(state.requiredCorrectForTarget)/80 doğru")
-                    .font(AppTheme.Typography.titleLarge)
+                Text("Gereken doğru")
+                    .font(AppTheme.Typography.caption)
+                    .foregroundStyle(AppTheme.textSecondary)
+                Text("\(state.requiredCorrectForTarget)/80")
+                    .font(.system(size: 24, weight: .regular, design: .serif).monospacedDigit())
                     .foregroundStyle(AppTheme.Colors.neutral900)
             }
         }
-        .padding(AppTheme.Spacing.base)
-        .background(AppTheme.Colors.primary100)
+        .padding(20)
+        .background(AppTheme.Colors.surface)
+        .overlay(RoundedRectangle(cornerRadius: AppTheme.Radius.card).stroke(AppTheme.borderSubtle, lineWidth: 1))
         .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.card))
     }
 
@@ -161,7 +162,7 @@ public struct YokdilMockExamScreen: View {
                     .foregroundStyle(isSelected ? AppTheme.Colors.primary500 : AppTheme.Colors.neutral300)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(format.titleTr)
-                        .font(AppTheme.Typography.bodyLarge.weight(.semibold))
+                        .font(AppTheme.Typography.bodyLarge.weight(.medium))
                         .foregroundStyle(AppTheme.Colors.neutral900)
                     Text(format.subtitleTr)
                         .font(AppTheme.Typography.caption)
@@ -169,17 +170,13 @@ public struct YokdilMockExamScreen: View {
                 }
                 Spacer()
                 if isLocked {
-                    Label("PRO", systemImage: "lock.fill")
-                        .font(.system(size: 10, weight: .heavy))
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(AppTheme.Colors.warning.opacity(0.18))
-                        .foregroundStyle(AppTheme.Colors.warning)
-                        .clipShape(Capsule())
+                    Label("Pro", systemImage: "lock")
+                        .font(AppTheme.Typography.caption)
+                        .foregroundStyle(AppTheme.textMuted)
                 } else {
-                    Text("ÜCRETSİZ")
-                        .font(.system(size: 10, weight: .heavy))
-                        .foregroundStyle(AppTheme.Colors.success)
+                    Text("Ücretsiz")
+                        .font(AppTheme.Typography.caption)
+                        .foregroundStyle(AppTheme.textMuted)
                         .opacity(state.lockedFormats.isEmpty ? 0 : 1)
                 }
             }
@@ -187,7 +184,7 @@ public struct YokdilMockExamScreen: View {
             .background(AppTheme.Colors.surface)
             .overlay(
                 RoundedRectangle(cornerRadius: AppTheme.Radius.chip)
-                    .stroke(isSelected ? AppTheme.Colors.primary500 : AppTheme.borderSubtle, lineWidth: isSelected ? 2 : 1)
+                    .stroke(isSelected ? AppTheme.Colors.primary500 : AppTheme.borderSubtle, lineWidth: 1)
             )
             .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.chip))
         }
@@ -196,25 +193,25 @@ public struct YokdilMockExamScreen: View {
 
     private func blueprintCard() -> some View {
         VStack(alignment: .leading, spacing: AppTheme.Spacing.sm) {
-            Text("Gerçek YÖKDİL Planı · 80 soru · 180 dk")
-                .font(AppTheme.Typography.label.weight(.bold))
+            Text("Gerçek YÖKDİL düzeni · 80 soru · 180 dk")
+                .font(AppTheme.Typography.label.weight(.medium))
                 .foregroundStyle(AppTheme.Colors.neutral900)
             ForEach(YokdilExamBlueprint.sections) { section in
                 HStack {
                     Text(section.questionRangeTr)
-                        .font(.system(size: 12, weight: .semibold, design: .monospaced))
-                        .foregroundStyle(AppTheme.Colors.neutral500)
+                        .font(AppTheme.Typography.meta)
+                        .foregroundStyle(AppTheme.textMuted)
                         .frame(width: 54, alignment: .leading)
                     Text(section.titleTr)
                         .font(AppTheme.Typography.caption)
                         .foregroundStyle(AppTheme.Colors.neutral700)
                     Spacer()
                     Text("\(section.recommendedMinutes) dk")
-                        .font(AppTheme.Typography.caption.weight(.semibold))
-                        .foregroundStyle(AppTheme.Colors.primary700)
+                        .font(AppTheme.Typography.meta)
+                        .foregroundStyle(AppTheme.textSecondary)
                 }
             }
-            Text("+\(YokdilExamBlueprint.reviewBufferMinutes) dk son kontrol: boş kalan her soruyu işaretle.")
+            Text("+\(YokdilExamBlueprint.reviewBufferMinutes) dk son kontrol: boş kalan her soruyu işaretle")
                 .font(AppTheme.Typography.caption)
                 .foregroundStyle(AppTheme.Colors.neutral500)
         }
@@ -235,7 +232,7 @@ public struct YokdilMockExamScreen: View {
                             sectionStrategyCard(section)
                         }
                         Text("Soru \(item.number)")
-                            .font(AppTheme.Typography.label.weight(.bold))
+                            .font(AppTheme.Typography.label.weight(.medium))
                             .foregroundStyle(AppTheme.Colors.neutral500)
                         Text(item.question.stemText)
                             .font(.system(.body, design: .serif))
@@ -274,7 +271,7 @@ public struct YokdilMockExamScreen: View {
                     viewModel.onEvent(.toggleNavigator)
                 } label: {
                     Label("\(state.answeredCount)/\(state.items.count)", systemImage: "square.grid.3x3.fill")
-                        .font(AppTheme.Typography.label.weight(.bold))
+                        .font(AppTheme.Typography.label.weight(.medium))
                         .foregroundStyle(AppTheme.Colors.primary700)
                 }
                 .buttonStyle(.plain)
@@ -295,11 +292,12 @@ public struct YokdilMockExamScreen: View {
 
     private func sectionStrategyCard(_ section: YokdilExamSection) -> some View {
         HStack(alignment: .top, spacing: AppTheme.Spacing.md) {
-            Image(systemName: "lightbulb.fill")
-                .foregroundStyle(AppTheme.Colors.warning)
+            Image(systemName: "lightbulb")
+                .font(.system(size: 15))
+                .foregroundStyle(AppTheme.textMuted)
             VStack(alignment: .leading, spacing: 4) {
                 Text("\(section.titleTr) · gerçek sınavda ~\(section.recommendedMinutes) dk")
-                    .font(AppTheme.Typography.label.weight(.bold))
+                    .font(AppTheme.Typography.label.weight(.medium))
                     .foregroundStyle(AppTheme.Colors.neutral900)
                 Text(section.strategyTipTr)
                     .font(AppTheme.Typography.caption)
@@ -308,7 +306,7 @@ public struct YokdilMockExamScreen: View {
             }
         }
         .padding(AppTheme.Spacing.md)
-        .background(AppTheme.Colors.warning.opacity(0.12))
+        .background(AppTheme.Colors.muted)
         .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.chip))
     }
 
@@ -340,7 +338,7 @@ public struct YokdilMockExamScreen: View {
                         Text("Sonraki")
                         Image(systemName: "chevron.right")
                     }
-                    .font(AppTheme.Typography.bodyLarge.weight(.bold))
+                    .font(AppTheme.Typography.bodyLarge.weight(.medium))
                     .padding(.horizontal, 24)
                     .frame(height: 44)
                     .background(AppTheme.Colors.neutral900)
@@ -349,8 +347,8 @@ public struct YokdilMockExamScreen: View {
                 }
             } else {
                 Button { viewModel.onEvent(.submit) } label: {
-                    Text("Denemeyi Bitir")
-                        .font(AppTheme.Typography.bodyLarge.weight(.bold))
+                    Text("Denemeyi bitir")
+                        .font(AppTheme.Typography.bodyLarge.weight(.medium))
                         .padding(.horizontal, 24)
                         .frame(height: 44)
                         .background(AppTheme.Colors.primary500)
@@ -368,7 +366,7 @@ public struct YokdilMockExamScreen: View {
     private func navigatorSheet(_ state: YokdilMockExamViewState) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: AppTheme.Spacing.base) {
-                Text("Soru Haritası")
+                Text("Soru haritası")
                     .font(AppTheme.Typography.titleMedium)
                 if state.blankCount > 0 {
                     Text("\(state.blankCount) boş soru var. YÖKDİL'de yanlış doğruyu götürmez; bitirmeden önce hepsini işaretle.")
@@ -382,25 +380,33 @@ public struct YokdilMockExamScreen: View {
                         Button {
                             viewModel.onEvent(.jumpTo(index: index))
                         } label: {
-                            Text("\(item.number)")
-                                .font(AppTheme.Typography.label.weight(.bold))
-                                .frame(maxWidth: .infinity, minHeight: 40)
-                                .background(isAnswered ? AppTheme.Colors.primary100 : AppTheme.Colors.muted)
-                                .foregroundStyle(AppTheme.Colors.neutral900)
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 10)
-                                        .stroke(isFlagged ? AppTheme.Colors.warning : (index == state.currentIndex ? AppTheme.Colors.neutral900 : .clear), lineWidth: 2)
-                                )
-                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                            // Optik form balonu: işaretlenen soru mürekkeple dolu, boş soru ince halka
+                            ZStack {
+                                Circle()
+                                    .fill(isAnswered ? AppTheme.Colors.neutral900 : Color.clear)
+                                Circle()
+                                    .stroke(
+                                        isFlagged ? AppTheme.Colors.warning
+                                            : (index == state.currentIndex ? AppTheme.Colors.primary500
+                                               : (isAnswered ? AppTheme.Colors.neutral900 : AppTheme.Colors.neutral500.opacity(0.6))),
+                                        lineWidth: isFlagged || index == state.currentIndex ? 2 : 1
+                                    )
+                                Text("\(item.number)")
+                                    .font(.system(size: 13, weight: .medium).monospacedDigit())
+                                    .foregroundStyle(isAnswered ? Color.white : AppTheme.textSecondary)
+                            }
+                            .frame(width: 40, height: 40)
+                            .frame(maxWidth: .infinity)
+                            .accessibilityLabel("Soru \(item.number)\(isAnswered ? ", işaretli" : ", boş")\(isFlagged ? ", işaretlendi" : "")")
                         }
                         .buttonStyle(.plain)
                     }
                 }
                 Button { viewModel.onEvent(.submit) } label: {
-                    Text("Denemeyi Bitir")
-                        .font(AppTheme.Typography.bodyLarge.weight(.bold))
+                    Text("Denemeyi bitir")
+                        .font(AppTheme.Typography.bodyLarge.weight(.medium))
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
+                        .padding(.vertical, 16)
                         .background(AppTheme.Colors.neutral900)
                         .foregroundStyle(AppTheme.Colors.textOnDark)
                         .clipShape(Capsule())
@@ -417,12 +423,12 @@ public struct YokdilMockExamScreen: View {
         let isUp = (trend.deltaFromPrevious ?? 0) >= 0
         return VStack(alignment: .leading, spacing: AppTheme.Spacing.sm) {
             HStack {
-                Text("Deneme Trendin")
-                    .font(AppTheme.Typography.label.weight(.bold))
+                Text("Deneme trendin")
+                    .font(AppTheme.Typography.label.weight(.medium))
                 Spacer()
                 if let delta = trend.deltaTextTr {
                     Label(delta, systemImage: isUp ? "arrow.up.right" : "arrow.down.right")
-                        .font(AppTheme.Typography.label.weight(.bold))
+                        .font(AppTheme.Typography.label.weight(.medium))
                         .foregroundStyle(isUp ? AppTheme.Colors.success : AppTheme.Colors.error)
                 }
             }
@@ -442,11 +448,11 @@ public struct YokdilMockExamScreen: View {
             if let result = state.result {
                 VStack(alignment: .leading, spacing: AppTheme.Spacing.lg) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("TAHMİNİ YÖKDİL PUANI")
-                            .font(.system(size: 11, weight: .heavy))
+                        Text("Tahmini YÖKDİL puanı")
+                            .font(.system(size: 11, weight: .medium))
                             .foregroundStyle(AppTheme.Colors.primary700)
                         Text(String(format: "%.2f", result.projectedScore))
-                            .font(.system(size: 56, weight: .bold, design: .rounded))
+                            .font(.system(size: 56, weight: .regular, design: .serif).monospacedDigit())
                             .foregroundStyle(AppTheme.Colors.neutral900)
                         Text(String(format: "Hedef %.2f · gerçek sınavda ~%d/80 doğru", result.targetScore, result.projectedCorrectOutOf80))
                             .font(AppTheme.Typography.bodyMedium)
@@ -467,11 +473,11 @@ public struct YokdilMockExamScreen: View {
                         .font(AppTheme.Typography.bodyMedium)
                         .foregroundStyle(AppTheme.Colors.neutral700)
                         .padding(AppTheme.Spacing.base)
-                        .background(result.isTargetReached ? AppTheme.Colors.primary100 : AppTheme.Colors.warning.opacity(0.14))
+                        .background(result.isTargetReached ? AppTheme.Colors.muted : AppTheme.Colors.warning.opacity(0.14))
                         .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.chip))
 
                     VStack(alignment: .leading, spacing: AppTheme.Spacing.md) {
-                        Text("Bölüm Karnesi (80 soruluk ölçekte)")
+                        Text("Bölüm karnesi · 80 soruluk ölçekte")
                             .font(AppTheme.Typography.titleMedium)
                         ForEach(result.sectionResults) { section in
                             sectionRow(section, isWeakest: section.sectionId == result.weakestSectionId)
@@ -479,7 +485,7 @@ public struct YokdilMockExamScreen: View {
                     }
 
                     VStack(alignment: .leading, spacing: AppTheme.Spacing.sm) {
-                        Text("Soruları İncele")
+                        Text("Soruları incele")
                             .font(AppTheme.Typography.titleMedium)
                         Text("Yanlış ve boş soruların Hata Kumbarası'na eklendi.")
                             .font(AppTheme.Typography.caption)
@@ -490,8 +496,8 @@ public struct YokdilMockExamScreen: View {
                     }
 
                     Button { viewModel.onEvent(.restart) } label: {
-                        Text("Yeni Deneme")
-                            .font(AppTheme.Typography.bodyLarge.weight(.bold))
+                        Text("Yeni deneme")
+                            .font(AppTheme.Typography.bodyLarge.weight(.medium))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 16)
                             .background(AppTheme.Colors.neutral900)
@@ -507,7 +513,7 @@ public struct YokdilMockExamScreen: View {
 
     private func statPill(_ title: String, _ value: Int, _ color: Color) -> some View {
         HStack(spacing: 4) {
-            Text("\(value)").font(AppTheme.Typography.label.weight(.bold))
+            Text("\(value)").font(AppTheme.Typography.label.weight(.medium))
             Text(title).font(AppTheme.Typography.caption)
         }
         .padding(.horizontal, 10)
@@ -521,11 +527,11 @@ public struct YokdilMockExamScreen: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text(section.titleTr)
-                    .font(AppTheme.Typography.label.weight(.semibold))
+                    .font(AppTheme.Typography.label.weight(.medium))
                     .foregroundStyle(AppTheme.Colors.neutral900)
                 if isWeakest {
-                    Text("ÖNCELİK")
-                        .font(.system(size: 9, weight: .heavy))
+                    Text("Öncelik")
+                        .font(.system(size: 9, weight: .medium))
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)
                         .background(AppTheme.Colors.error.opacity(0.16))
@@ -563,7 +569,7 @@ public struct YokdilMockExamScreen: View {
                     .foregroundStyle(AppTheme.Colors.neutral900)
                 Spacer()
                 Text(answer ?? "–")
-                    .font(AppTheme.Typography.label.weight(.bold))
+                    .font(AppTheme.Typography.label.weight(.medium))
                     .foregroundStyle(color)
                 Image(systemName: "chevron.right")
                     .font(.caption)
@@ -582,7 +588,7 @@ public struct YokdilMockExamScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: AppTheme.Spacing.base) {
                 Text("Soru \(item.number) · \(question.category.shortTitleTr)")
-                    .font(AppTheme.Typography.label.weight(.bold))
+                    .font(AppTheme.Typography.label.weight(.medium))
                     .foregroundStyle(AppTheme.Colors.neutral500)
                 Text(question.stemText)
                     .font(.system(.body, design: .serif))
@@ -604,20 +610,20 @@ public struct YokdilMockExamScreen: View {
                         isDetailsBlurred: state.isPaywallBlurActive,
                         onUnlockProCoach: {
                             viewModel.onEvent(.closeReview)
-                            viewModel.onEvent(.openPaywall(reasonTr: "Denemedeki her çeldiricinin tuzak nedenini ve kazandıran kuralı görmek için Pro'ya geç."))
+                            viewModel.onEvent(.openPaywall(reasonTr: "Denemedeki her çeldiricinin tuzak açıklaması ve kazandıran kural Pro'da."))
                         },
                         onContinueNextQuestion: { viewModel.onEvent(.closeReview) }
                     )
                 } else if let correctOption {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(answer == nil ? "Boş bıraktın — kazandıran kural:" : "Doğru! Kazandıran kural:")
-                            .font(AppTheme.Typography.label.weight(.bold))
+                        Text(answer == nil ? "Boş bıraktın — kazandıran kural:" : "Doğru. Kazandıran kural:")
+                            .font(AppTheme.Typography.label.weight(.medium))
                         Text(correctOption.distractorCoachFeedback.winningRuleTr)
                             .font(AppTheme.Typography.bodyMedium)
                             .blur(radius: state.isPaywallBlurActive && answer == nil ? 6 : 0)
                     }
                     .padding(AppTheme.Spacing.base)
-                    .background(AppTheme.Colors.primary100)
+                    .background(AppTheme.Colors.muted)
                     .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.chip))
                 }
             }

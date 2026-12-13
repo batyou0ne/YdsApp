@@ -210,7 +210,7 @@ public final class DashboardViewModel: ObservableObject {
             }
 
             let banner = String(
-                format: "Adım %d/14 tamamlandı! Tahmini sınav puanına +%.2f puan eklendi.",
+                format: "Adım %d/14 tamamlandı · tahmini puanına +%.2f",
                 step.stepIndex,
                 step.estimatedScoreImpact
             )

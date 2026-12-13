@@ -92,7 +92,7 @@ public enum YokdilReadingSeedData {
              tag: "PARAGRAPH_NEXT_SENTENCE_LINK", correct: "C", [
                 ("However, many people find it difficult to exercise every day.", "Konuyla ilgili bir cümle seçtin.", "'However' zorluk anlatır; ardından gelen 'As a result ... lower risk' sonucuna bağlanamaz."),
                 ("Heart disease was first described by ancient physicians.", "Kalp hastalığı kelimesini yakaladın.", "Tarihsel bilgi akışı koparır; fayda zinciri bölünür."),
-                ("In addition, it improves cholesterol levels by raising 'good' HDL cholesterol.", "Ek fayda zincirini sürdürdün!", "'In addition' ile üçüncü faydayı ekledin; 'As a result' bu faydaların toplam sonucunu bağlıyor."),
+                ("In addition, it improves cholesterol levels by raising 'good' HDL cholesterol.", "Ek fayda zincirini sürdürdün.", "'In addition' ile üçüncü faydayı ekledin; 'As a result' bu faydaların toplam sonucunu bağlıyor."),
                 ("Some sports, such as boxing, can cause serious injuries.", "Spor kelimesine odaklandın.", "Olumsuz yön, sonraki olumlu sonuçla çelişir."),
                 ("Therefore, doctors rarely recommend exercise to their patients.", "Bir sonuç bağlacı seçtin.", "Anlamı tersine çeviriyor; paragraf egzersizin faydasını savunuyor.")
              ]),
@@ -101,7 +101,7 @@ public enum YokdilReadingSeedData {
              clues: [("Today, however", .conjunction, "Sonraki cümle GEÇMİŞ ile BUGÜNÜ zıtlaştırıyor: boşluk geçmişteki saygın rolü desteklemeli.")],
              rule: "'Today, however' gibi zaman + zıtlık ifadesi, boşluğun geçmiş durumu destekleyen bir cümle olduğunu gösterir.",
              tag: "PARAGRAPH_PAST_PRESENT_CONTRAST", correct: "A", [
-                ("Their experience was valued, and they often made important decisions for the household.", "Geçmişteki saygın rolü genişlettin!", "Bu cümle 'Today, however' zıtlığına zemin hazırlıyor."),
+                ("Their experience was valued, and they often made important decisions for the household.", "Geçmişteki saygın rolü genişlettin.", "Bu cümle 'Today, however' zıtlığına zemin hazırlıyor."),
                 ("Many young people today prefer to live in large cities.", "Kentleşme fikrini yakaladın.", "Bugüne ait bilgi, 'Today, however' cümlesinden ÖNCE gelirse zıtlık çöker."),
                 ("Elderly people are now more isolated than ever before.", "Yalnızlık temasını gördün.", "Bu, sonraki cümlenin söyleyeceği sonucu erkenden verir; tekrar olur."),
                 ("Urbanisation is mainly caused by industrial growth.", "Kentleşmeye odaklandın.", "Neden-sonuç detayı yaşlıların rolü konusundan sapar."),
@@ -115,7 +115,7 @@ public enum YokdilReadingSeedData {
                 ("They have a high energy density and a long cycle life.", "Teknik özelliği doğru okudun.", "Yalnızca avantaj sayıyor; 'therefore alternatives' için gerekçe olmaz."),
                 ("The first commercial lithium-ion battery was released in 1991.", "Tarihsel bilgiyi değerlendirdin.", "Tarih, alternatif arayışını açıklamaz."),
                 ("Electric vehicles are becoming increasingly popular worldwide.", "Elektrikli araç kelimesini yakaladın.", "Popülerlik bir sorun değil; 'therefore' bağı kurulamaz."),
-                ("However, lithium is relatively scarce, and these batteries can overheat and catch fire.", "Problem-çözüm zincirini kurdun!", "Kıtlık ve güvenlik sorunu, 'more abundant materials' ve 'improved safety' ifadeleriyle birebir eşleşiyor."),
+                ("However, lithium is relatively scarce, and these batteries can overheat and catch fire.", "Problem-çözüm zincirini kurdun.", "Kıtlık ve güvenlik sorunu, 'more abundant materials' ve 'improved safety' ifadeleriyle birebir eşleşiyor."),
                 ("Sodium is found in common table salt.", "Sodyum bağlantısını gördün.", "Çözüme ait detay; önce problem gelmeli.")
              ]),
         make("pc-m2", .paragraphCompletion, .healthSciences, .medium, irt: 0.2, diagnostic: true,
@@ -124,7 +124,7 @@ public enum YokdilReadingSeedData {
              rule: "'For instance / For example' ile başlayan cümleden önce, o örneğin GENEL ifadesi gelir. Örneği kapsayan genellemeyi seç.",
              tag: "PARAGRAPH_GENERAL_TO_EXAMPLE", correct: "B", [
                 ("Viruses are much smaller than bacteria.", "Virüs-bakteri ayrımını yaptın.", "Genel kural değil; örnekteki 'yanlış kullanım' fikrini kapsamaz."),
-                ("The misuse and overuse of antibiotics greatly accelerate this process.", "Genellemeden örneğe akışı yakaladın!", "Soğuk algınlığına antibiyotik vermek = 'misuse' kavramının örneği."),
+                ("The misuse and overuse of antibiotics greatly accelerate this process.", "Genellemeden örneğe akışı yakaladın.", "Soğuk algınlığına antibiyotik vermek = 'misuse' kavramının örneği."),
                 ("Penicillin was discovered by Alexander Fleming in 1928.", "Antibiyotik tarihini hatırladın.", "Tarih bilgisi örneğe bağlanmaz."),
                 ("Some bacteria are beneficial for human digestion.", "Bakteri konusunu takip ettin.", "Faydalı bakteri, direnç ve yanlış kullanım konusundan sapar."),
                 ("As a result, new antibiotics are developed every year.", "Sonuç bağlacı kurdun.", "Yanlış bilgi ve 'For instance' örneğiyle ilişkisiz.")
@@ -139,7 +139,7 @@ public enum YokdilReadingSeedData {
                 ("Behavioural economics emerged in the late twentieth century.", "Davranışsal ekonomiyi tanıdın.", "Tarih bilgisi 'this ideal' göndergesi sağlamaz."),
                 ("Loss aversion refers to the tendency to prefer avoiding losses to acquiring gains.", "Terimi doğru tanımladın.", "Sonraki cümlede geçen bir kavramı önceden açıklamak akışı ters çevirir."),
                 ("Markets, therefore, always reach equilibrium quickly.", "Klasik teoriyle bağ kurdun.", "Konu bireysel karar; piyasa dengesi kapsam dışı ve 'this ideal' karşılıksız kalır."),
-                ("According to this view, people carefully weigh all available information before choosing the best option.", "'this ideal' göndergesini kurdun!", "İdeal rasyonel karar vericiyi tanımlıyor; ardından gelen 'by contrast' sapmaları anlatıyor.")
+                ("According to this view, people carefully weigh all available information before choosing the best option.", "'this ideal' göndergesini kurdun.", "İdeal rasyonel karar vericiyi tanımlıyor; ardından gelen 'by contrast' sapmaları anlatıyor.")
              ]),
         make("pc-h2", .paragraphCompletion, .naturalSciences, .hard, irt: 1.3, diagnostic: true,
              stem: "Coral reefs occupy less than one percent of the ocean floor, yet they support roughly a quarter of all marine species. Rising sea temperatures cause corals to expel the symbiotic algae that provide them with nutrients, a process known as bleaching. ____ Unless global emissions are reduced substantially, scientists warn that most reefs could disappear by the end of the century.",
@@ -147,7 +147,7 @@ public enum YokdilReadingSeedData {
                      ("a process known as bleaching", .topicShift, "Boşluk 'bleaching' sürecini devam ettirmeli.")],
              rule: "Paragrafın son cümlesi bir uyarı/sonuç ise, boşluk önceki süreci o sonuca bağlayan köprü cümledir: süreç → sonucu → gelecek uyarısı.",
              tag: "PARAGRAPH_BRIDGE_PROCESS_OUTCOME", correct: "A", [
-                ("If high temperatures persist, bleached corals starve and eventually die, leaving the reef ecosystem in collapse.", "Süreç → sonuç → uyarı köprüsünü kurdun!", "Ağartmanın ölümcül sonucu, 'most reefs could disappear' uyarısını doğrudan hazırlıyor."),
+                ("If high temperatures persist, bleached corals starve and eventually die, leaving the reef ecosystem in collapse.", "Süreç → sonuç → uyarı köprüsünü kurdun.", "Ağartmanın ölümcül sonucu, 'most reefs could disappear' uyarısını doğrudan hazırlıyor."),
                 ("Some coral species are brightly coloured, attracting tourists.", "Mercan kelimesini takip ettin.", "Turizm detayı ağartma sürecinden kopuyor."),
                 ("The algae, however, can survive comfortably in warmer water.", "Alg bilgisine odaklandın.", "Belirsiz ve ilgisiz; uyarıya bağlanmıyor."),
                 ("Coral reefs were first mapped in detail in the nineteenth century.", "Tarihsel bilgi denedin.", "Akış süreçten tarihe kayar."),
@@ -164,7 +164,7 @@ public enum YokdilReadingSeedData {
              rule: "Sonraki cümle bir kavramı ('the historical data') belirli tanımlıkla (the) anıyorsa, o kavram boşlukta ilk kez tanıtılmış olmalıdır.",
              tag: "PARAGRAPH_DEFINITE_ARTICLE_INTRO", correct: "B", [
                 ("Computers became widely available to the public in the 1980s.", "Teknoloji tarihini düşündün.", "'the historical data' ifadesi için bir tanıtım sağlamıyor."),
-                ("However, these models learn from historical data, which are not always neutral.", "'the historical data' tanıtımını yakaladın!", "Veriyi ilk kez tanıtıp tarafsız olmadığını söylüyor; sonraki cümle bunu açıklıyor."),
+                ("However, these models learn from historical data, which are not always neutral.", "'the historical data' tanıtımını yakaladın.", "Veriyi ilk kez tanıtıp tarafsız olmadığını söylüyor; sonraki cümle bunu açıklıyor."),
                 ("Many banks have closed their local branches in recent years.", "Banka/kredi bağlantısını kurdun.", "Şube kapanması model yanlılığıyla ilgisiz."),
                 ("Machine learning is a branch of artificial intelligence.", "Doğru bir tanım seçtin.", "Tanım doğru ama veriye ve riske köprü kurmuyor."),
                 ("As a result, these systems are always fairer than humans.", "Sonuç bağlacı kullandın.", "Mutlak iddia, sonraki risk cümlesiyle çelişir.")
@@ -177,7 +177,7 @@ public enum YokdilReadingSeedData {
                 ("Black holes are regions where gravity is so strong that nothing can escape.", "Kara deliği doğru tanımladın.", "Bir gözlem anlatmıyor; 'This historic observation' karşılıksız kalır."),
                 ("Einstein also made important contributions to quantum theory.", "Einstein'ı takip ettin.", "Konu kayar ve gözlem içermez."),
                 ("Many physicists, therefore, abandoned the search for many years.", "Einstein'ın şüphesini devam ettirdin.", "Vazgeçmek bir 'tarihi gözlem' değildir."),
-                ("Nearly a century later, in 2015, the LIGO detectors finally recorded such waves directly.", "'This historic observation' göndergesini kurdun!", "Einstein'ın şüphesinden ilk doğrudan tespite geçiş tam bir zıtlık-çözüm köprüsü."),
+                ("Nearly a century later, in 2015, the LIGO detectors finally recorded such waves directly.", "'This historic observation' göndergesini kurdun.", "Einstein'ın şüphesinden ilk doğrudan tespite geçiş tam bir zıtlık-çözüm köprüsü."),
                 ("Space-time is a four-dimensional concept.", "Kavramı açıklamaya çalıştın.", "Gözlem değil, tanım; akış kopuyor.")
              ]),
         make("pc-sag1", .paragraphCompletion, .healthSciences, .medium, irt: 0.1, diagnostic: false,
@@ -187,7 +187,7 @@ public enum YokdilReadingSeedData {
              tag: "PARAGRAPH_CAUSE_RECOMMENDATION", correct: "C", [
                 ("Insulin was first used to treat patients in 1922.", "İnsülin tarihini hatırladın.", "Tarih bilgisi önleme kampanyalarını gerekçelendirmez."),
                 ("Type 1 diabetes, on the other hand, usually appears in childhood.", "Tip 1 ile karşılaştırdın.", "Konu Tip 1'e kayar; 'Consequently' bağı kopar."),
-                ("Research shows that obesity, poor diet and physical inactivity are major risk factors for the disease.", "Neden-öneri eşlemesini yaptın!", "Obezite-beslenme-hareketsizlik, kampanyadaki kilo-diyet-aktivite önerileriyle birebir örtüşüyor."),
+                ("Research shows that obesity, poor diet and physical inactivity are major risk factors for the disease.", "Neden-öneri eşlemesini yaptın.", "Obezite-beslenme-hareketsizlik, kampanyadaki kilo-diyet-aktivite önerileriyle birebir örtüşüyor."),
                 ("Diabetes can cause complications in the eyes and kidneys.", "Komplikasyonları bildin.", "Komplikasyon, yaşam tarzı önerilerinin nedeni olarak zayıf kalır."),
                 ("Genetic factors cannot be changed by any intervention.", "Genetik etkeni düşündün.", "Değiştirilemeyen faktör, yaşam tarzı kampanyasını açıklamaz.")
              ]),
@@ -197,7 +197,7 @@ public enum YokdilReadingSeedData {
                      ("pre-existing differences between the groups", .topicShift, "Boşluk 'groups' kavramını tanıtmalı.")],
              rule: "'In this way / By doing so' bir yöntemin sonucunu verir; boşluğa o yöntemi (nasıl yapıldığını) anlatan cümleyi koy.",
              tag: "PARAGRAPH_METHOD_RESULT", correct: "A", [
-                ("Participants are randomly assigned either to a treatment group or to a control group.", "Yöntem → sonuç bağını kurdun!", "Rastgele atama, gruplar arası önceden var olan farkları dengeler; 'In this way' bunu işaret ediyor."),
+                ("Participants are randomly assigned either to a treatment group or to a control group.", "Yöntem → sonuç bağını kurdun.", "Rastgele atama, gruplar arası önceden var olan farkları dengeler; 'In this way' bunu işaret ediyor."),
                 ("Such trials are often very expensive and time-consuming.", "Dezavantajı fark ettin.", "Maliyet bilgisi 'In this way' ile gelen sonucu açıklamaz."),
                 ("Many patients refuse to take part in clinical research.", "Katılım sorununu düşündün.", "Yöntem değil; sonuçla bağ kurulamaz."),
                 ("Observational studies, by contrast, cannot prove causation.", "Karşılaştırma yaptın.", "Konu başka çalışma tipine kayar ve 'groups' kavramı tanıtılmaz."),
@@ -211,7 +211,7 @@ public enum YokdilReadingSeedData {
                 ("Johannes Gutenberg was born in Mainz around 1400.", "Gutenberg'i hatırladın.", "Biyografi 'wider access' ifadesine karşılık gelmez."),
                 ("Before this, monks copied manuscripts by hand.", "Öncesini anlattın.", "Erişimin arttığını değil, eski durumu söylüyor; 'This wider access' göndergesi yok."),
                 ("The Reformation began in Germany in 1517.", "Reformu bağladın.", "Sonraki cümlenin sonucunu erken veriyor."),
-                ("As a result, books became affordable to a much larger proportion of the population.", "Özet isminin ayrıntısını verdin!", "Ucuzlayan kitap → daha geniş erişim; 'This wider access' tam olarak bunu özetliyor."),
+                ("As a result, books became affordable to a much larger proportion of the population.", "Özet isminin ayrıntısını verdin.", "Ucuzlayan kitap → daha geniş erişim; 'This wider access' tam olarak bunu özetliyor."),
                 ("Many governments tried to censor printed materials.", "Sansür konusunu düşündün.", "Erişimi kısıtlayan bilgi, 'wider access' ile çelişir.")
              ]),
         make("pc-sos2", .paragraphCompletion, .socialSciences, .hard, irt: 1.1, diagnostic: false,
@@ -220,7 +220,7 @@ public enum YokdilReadingSeedData {
              rule: "Paragraf 'bir iddia → sonuç: tartışmalı' akışındaysa boşluk karşı görüşü sunar; iddiayı destekleyen şıklar sonuca bağlanmaz.",
              tag: "PARAGRAPH_CLAIM_COUNTERCLAIM", correct: "B", [
                 ("Bilingual children also tend to have larger vocabularies overall.", "Olumlu bulgu ekledin.", "Destekleyici bilgi 'debate' sonucunu açıklamaz; üstelik genelde yanlış."),
-                ("Other studies, however, have failed to replicate these findings in large samples.", "İddia-karşı iddia akışını kurdun!", "Tekrarlanamayan bulgular, 'bilingual advantage'ın tartışmalı olmasının nedeni."),
+                ("Other studies, however, have failed to replicate these findings in large samples.", "İddia-karşı iddia akışını kurdun.", "Tekrarlanamayan bulgular, 'bilingual advantage'ın tartışmalı olmasının nedeni."),
                 ("Learning a second language is easier in early childhood.", "Dil edinimi bilgisini kullandın.", "Konu yönetici işlevlerden kritik döneme kayar."),
                 ("Executive functions are controlled by the prefrontal cortex.", "Beyin bölgesini bildin.", "Tanımsal bilgi tartışmayı gerekçelendirmez."),
                 ("Therefore, all children should be raised bilingually.", "Bir sonuç önerdin.", "Kesin öneri, 'tartışmalı' sonucuyla çelişir.")
@@ -253,7 +253,7 @@ public enum YokdilReadingSeedData {
              tag: "READING_DETAIL_PARAPHRASE", correct: "C", [
                 ("cities receive more sunlight than the countryside", "Güneş ışığını fark ettin.", "Metin daha FAZLA ışık aldığını değil, koyu yüzeylerin ışığı EMDİĞİNİ söylüyor."),
                 ("rural areas have more air conditioners", "Klima detayını hatırladın.", "Klimalar şehirdeki atık ısı kaynağı; köyle ilgili bilgi yok."),
-                ("urban materials store heat during the day and release it at night", "Paraphrase'i yakaladın!", "'absorb ... release it slowly at night' = 'store heat ... release it at night'."),
+                ("urban materials store heat during the day and release it at night", "Paraphrase'i yakaladın.", "'absorb ... release it slowly at night' = 'store heat ... release it at night'."),
                 ("evaporation is stronger in cities", "Buharlaşmayı yakaladın.", "Tam tersi: bitki azlığı buharlaşmalı serinlemeyi AZALTIR."),
                 ("cities are usually built at lower altitudes", "Mantıklı bir neden ürettin.", "Metinde yükseklikten hiç söz edilmiyor; dış bilgiye kapılma.")
              ]),
@@ -263,7 +263,7 @@ public enum YokdilReadingSeedData {
              rule: "'It is stated' sorularında aşırı genelleme (always, only, completely) içeren şıklar genelde çeldiricidir; metnin ölçülü ifadesini koruyan şıkkı seç.",
              tag: "READING_STATED_FACT", correct: "B", [
                 ("affects only people's comfort levels", "Konfor kelimesini gördün.", "'not merely a matter of comfort' tam tersini söylüyor; 'only' tuzağı."),
-                ("can pose a health risk, especially to older people", "Ölçülü ifadeyi korudun!", "'raise the risk of heat-related illness, particularly among the elderly' ile birebir."),
+                ("can pose a health risk, especially to older people", "Ölçülü ifadeyi korudun.", "'raise the risk of heat-related illness, particularly among the elderly' ile birebir."),
                 ("has been completely solved by cool roofs", "Çözüm önerisini hatırladın.", "Metin çözümleri önerir ama 'completely solved' demez."),
                 ("reduces energy demand in summer", "Enerji talebini gördün.", "Metin enerji talebinin ARTTIĞINI söylüyor."),
                 ("is caused mainly by industrial pollution", "Sanayiye odaklandın.", "Sanayi atık ısısı ek etken; 'mainly' metinde yok.")
@@ -278,7 +278,7 @@ public enum YokdilReadingSeedData {
                 ("should be avoided until more research is done", "Temkinli tonu sezdin.", "Yazar önlemlere karşı değil; nasıl uygulanacağına dair uyarıyor."),
                 ("work best when applied in small, separate projects", "'piecemeal' kelimesini gördün.", "Ters anlam: 'rather than piecemeal' küçük dağınık projeleri REDDEDİYOR."),
                 ("have no measurable effect on temperatures", "Şüpheci yorumu seçtin.", "Metin etkisiz demiyor; 'most effective when ...' etkili olduklarını kabul ediyor."),
-                ("are most useful as part of comprehensive long-term planning", "'rather than' tercihini doğru okudun!", "'integrated into long-term urban planning' = 'part of comprehensive long-term planning'.")
+                ("are most useful as part of comprehensive long-term planning", "'rather than' tercihini doğru okudun.", "'integrated into long-term urban planning' = 'part of comprehensive long-term planning'.")
              ]),
 
         // Sağlık — Gut Microbiome
@@ -287,7 +287,7 @@ public enum YokdilReadingSeedData {
              clues: [("play an active role in digestion, vitamin synthesis and the training of the immune system", .mainVerb, "Detay: mikropların aktif görevleri sayılıyor.")],
              rule: "Detay sorularında metindeki listeyi bul ve listeden en az bir öğeyi doğru aktaran şıkkı seç; listede olmayanı ele.",
              tag: "READING_DETAIL_PARAPHRASE", correct: "A", [
-                ("help the body produce certain vitamins", "Listeden doğru öğeyi aktardın!", "'vitamin synthesis' = 'help produce vitamins'."),
+                ("help the body produce certain vitamins", "Listeden doğru öğeyi aktardın.", "'vitamin synthesis' = 'help produce vitamins'."),
                 ("are merely passive passengers in the gut", "'passengers' kelimesini gördün.", "'Once regarded' = eskiden öyle sanılıyordu; artık aktif oldukları biliniyor."),
                 ("always cause inflammatory bowel disease", "Hastalık bağlantısını hatırladın.", "Metin 'associated with' der, 'always cause' demez."),
                 ("are completely destroyed by probiotics", "Probiyotik ile ilişkilendirdin.", "Metinde böyle bir bilgi yok; antibiyotik ile karıştırma."),
@@ -301,7 +301,7 @@ public enum YokdilReadingSeedData {
                 ("prove that the microbiome causes obesity", "Obezite bağlantısını hatırladın.", "Tam tersi: bu çalışmalar nedenselliği KANITLAYAMAZ."),
                 ("praise the quality of recent research", "Araştırmalara değinildiğini gördün.", "Yazar övmüyor, sınırlılık vurguluyor."),
                 ("recommend that people take probiotics", "Probiyotik önerisini düşündün.", "Yazar probiyotik iddialarına şüpheyle yaklaşıyor."),
-                ("point out the limitations of the existing evidence", "Amacı doğru belirledin!", "'However ... associations but not cause and effect' = kanıtın sınırları."),
+                ("point out the limitations of the existing evidence", "Amacı doğru belirledin.", "'However ... associations but not cause and effect' = kanıtın sınırları."),
                 ("explain how antibiotics work", "Antibiyotiği hatırladın.", "Antibiyotik yalnızca bir örnek; amaç sorusuyla ilgisiz.")
              ]),
         make("rc-sag-3", .readingComprehension, .healthSciences, .hard, irt: 1.1, diagnostic: false,
@@ -311,7 +311,7 @@ public enum YokdilReadingSeedData {
              tag: "READING_AUTHOR_ATTITUDE", correct: "C", [
                 ("enthusiastic support", "Pazarlama vurgusunu gördün.", "'widely marketed' yazarın değil pazarlamacıların tutumu."),
                 ("complete indifference", "Nötr ton aradın.", "Yazar açıkça değerlendirme yapıyor; kayıtsız değil."),
-                ("cautious scepticism", "Tutumu doğru tarttın!", "İddiaların verinin ötesine geçtiğini söylemek = temkinli şüphecilik."),
+                ("cautious scepticism", "Tutumu doğru tarttın.", "İddiaların verinin ötesine geçtiğini söylemek = temkinli şüphecilik."),
                 ("open hostility", "Eleştiriyi sezdin.", "Aşırı uç: yazar düşmanca değil, kanıt temelli temkinli."),
                 ("strong confidence", "Bilimsel tonu sezdin.", "Yazar güvenmiyor, tam tersine kanıt eksikliğini vurguluyor.")
              ]),
@@ -323,7 +323,7 @@ public enum YokdilReadingSeedData {
              rule: "Görüş sahibi belirtilen sorularda (supporters / critics) yalnızca o grubun cümlesine bak; diğer grubun görüşünü taşıyan şıkları ele.",
              tag: "READING_VIEWPOINT_ATTRIBUTION", correct: "B", [
                 ("is more accurate than written documents", "Sözlü tarihi savundun.", "Destekçiler doğruluk iddiasında bulunmuyor."),
-                ("includes the experiences of people neglected by official records", "Destekçilerin görüşünü doğru aktardın!", "'gives a voice to groups ... absent from official records' ile birebir."),
+                ("includes the experiences of people neglected by official records", "Destekçilerin görüşünü doğru aktardın.", "'gives a voice to groups ... absent from official records' ile birebir."),
                 ("shows that memory is selective", "Bellek seçiciliğini hatırladın.", "Bu, ELEŞTİRMENLERİN görüşü."),
                 ("can replace documentary sources entirely", "Güçlü bir rol biçtin.", "Metin ikisinin BİRLİKTE kullanılmasını öneriyor."),
                 ("is cheaper than archival research", "Pratik avantaj düşündün.", "Maliyetten hiç söz edilmiyor.")
@@ -337,7 +337,7 @@ public enum YokdilReadingSeedData {
                 ("criticising", "Eleştiri bağlamını hatırladın.", "Yöntemler birbirini eleştirmiyor, tamamlıyor."),
                 ("ignoring", "Zıt anlam denedin.", "'ignoring the limitations' cümlenin mantığını bozar."),
                 ("increasing", "Etkiyi düşündün.", "Sınırlılıkları artırmak önerinin tersidir."),
-                ("making up", "Bağlamsal anlamı yakaladın!", "'compensate for' = 'make up for' (eksiği kapatmak).")
+                ("making up", "Bağlamsal anlamı yakaladın.", "'compensate for' = 'make up for' (eksiği kapatmak).")
              ]),
         make("rc-sos-3", .readingComprehension, .socialSciences, .hard, irt: 1.2, diagnostic: false,
              stem: sosPassage + "\n\nQuestion: Which of the following best describes how many historians now respond to the criticism that memory is selective?",
@@ -345,7 +345,7 @@ public enum YokdilReadingSeedData {
                      ("treat the very distortions of memory as valuable evidence", .mainVerb, "Zayıflığı veriye dönüştürüyorlar.")],
              rule: "'Rather than A, B' yapısında yazarın/aktörün tercihi B'dir; A'yı tekrar eden şıklar çeldiricidir.",
              tag: "READING_RATHER_THAN_PREFERENCE", correct: "A", [
-                ("They see the distortions themselves as a useful source of insight.", "'Rather than' tercihini doğru okudun!", "Bellekteki çarpıtmaları değerli kanıt saymak = yararlı içgörü kaynağı."),
+                ("They see the distortions themselves as a useful source of insight.", "'Rather than' tercihini doğru okudun.", "Bellekteki çarpıtmaları değerli kanıt saymak = yararlı içgörü kaynağı."),
                 ("They reject oral sources as unreliable.", "Eleştiriyi ciddiye aldın.", "Metin 'Rather than dismissing' diyor; reddetmiyorlar."),
                 ("They argue that memory is never selective.", "Eleştiriye karşı çıktın.", "Tarihçiler seçiciliği inkâr etmiyor, onu kullanıyor."),
                 ("They rely only on interviews with minority groups.", "Azınlık vurgusunu hatırladın.", "'only' aşırı sınırlama; metinle ilgisiz."),

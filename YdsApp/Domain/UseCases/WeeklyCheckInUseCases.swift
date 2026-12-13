@@ -41,7 +41,7 @@ public struct BuildWeeklyCheckInUseCase: Sendable {
             targetBands: [.easy, .medium, .hard]
         ),
         CategorySlot(
-            name: "Cümle Tamamlama",
+            name: "Cümle tamamlama",
             categories: [.sentenceCompletion],
             targetCount: 2,
             targetBands: [.easy, .medium]
@@ -275,7 +275,7 @@ public struct EvaluateWeeklyCheckInUseCase: Sendable {
             )
             let dummyExplanation = ScoreChangeExplanation(
                 deltaPoints: 0.0,
-                headlineTr: "Check-In Tamamlanamadı",
+                headlineTr: "Check-in tamamlanamadı",
                 reasonTr: "Soru bulunamadı.",
                 nextActionTr: "Yeniden deneyiniz."
             )
@@ -353,11 +353,11 @@ public struct EvaluateWeeklyCheckInUseCase: Sendable {
 
             let noteTr: String
             if accuracy >= 0.75 {
-                noteTr = "\(category.shortTitleTr) alanında güçlü refleks sergiledin!"
+                noteTr = "\(category.shortTitleTr) sorularında hızlı ve isabetlisin."
             } else if accuracy >= 0.50 {
                 noteTr = "\(category.shortTitleTr) sorularında orta seviyedesin, pratikle hızlanabilirsin."
             } else {
-                noteTr = "En çok puan kaçırdığın alan. Önümüzdeki hafta odaklanmalısın!"
+                noteTr = "En çok puan kaçırdığın soru tipi; önümüzdeki hafta buna odaklan."
             }
 
             categoryReports.append(CheckInCategoryReport(

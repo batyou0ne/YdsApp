@@ -274,7 +274,7 @@ public actor DefaultMistakeVaultRepository: MistakeVaultRepository {
         let item = MistakeVaultItem(
             id: existing?.id ?? "mv-\(question.id)-\(Int(date.timeIntervalSince1970))",
             questionId: question.id,
-            stemPreview: String(question.stemText.prefix(135)),
+            stemPreview: MistakeVaultItem.makeStemPreview(from: question.stemText),
             selectedWrongOptionId: selectedId,
             selectedWrongOptionText: selectedText,
             correctOptionId: question.correctOptionId,
@@ -336,21 +336,21 @@ public actor DefaultMistakeVaultRepository: MistakeVaultRepository {
     public static func ruleTitle(for tag: String, category: QuestionCategory) -> String {
         switch tag {
         case "CONJ_CLAUSE_VS_NP", "CONJ_PARTICIPLE_NP_TRAP":
-            return "Tam Cümle (Although) vs İsim Öbeği (Despite/Regardless of) Kuralı"
+            return "Tam cümle (although) ya da isim öbeği (despite, regardless of)"
         case "CONJ_CAUSE_VS_CONTRAST", "CONJ_POLARITY_CONTRAST":
-            return "Artı (+) / Eksi (-) Bağlaç Kutbu Uyumu"
+            return "Bağlacın yönü: zıtlık mı, paralellik mi"
         case "PREP_TURKISH_AGAINST_TRAP", "PREP_SUSCEPTIBLE_TO_IN":
-            return "Yatkınlık Sıfatlarında 'Susceptible/Vulnerable TO' Kuralı"
+            return "Yatkınlık sıfatlarından sonra 'to' (susceptible to, vulnerable to)"
         case "TRANS_MAIN_VERB_MISMATCH", "TRANS_MAIN_VERB_AND_CONJ":
-            return "Çeviri Sorularında Ana Yüklem ve Bağlaç Eklemi Eşleşmesi"
+            return "Çeviride ana yüklem ve bağlaç eşleşmesi"
         case "TRANS_SINCE_CAUSE_VS_TIME":
-            return "Geniş Zamanda 'Since' (-dığı için) Çeviri Kuralı"
+            return "'Since' neden mi (-dığı için), zaman mı"
         case "RED_ACTIVE_VS_PASSIVE_PARTICIPLE":
-            return "Cansız Özne + Edat Önünde Pasif (V3) Kısaltma Kuralı"
+            return "Cansız özneden sonra pasif kısaltma (V3)"
         case "IRRELEVANT_PRONOUN_CHAIN", "IRRELEVANT_TOPIC_SHIFT":
-            return "Akış Bozan Cümlede Zamir Köprüsü (This/Such/They) Takibi"
+            return "Anlamı bozan cümlede zamir takibi (this, such, they)"
         default:
-            return "\(category.shortTitleTr) Sınav Tuzak Kuralı (\(tag))"
+            return "\(category.shortTitleTr) sorusundaki tuzak"
         }
     }
 }

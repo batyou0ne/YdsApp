@@ -31,93 +31,84 @@ public struct StrategicPaywallSheetView: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 20) {
-                VStack(spacing: 10) {
-                    HStack(spacing: 6) {
-                        Image(systemName: "crown.fill")
-                            .foregroundStyle(AppTheme.proGold)
-                        Text("YÖKDİL PRO KOÇLUK")
-                            .font(.caption.weight(.heavy))
-                            .foregroundStyle(AppTheme.proGold)
-                    }
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(AppTheme.proGold.opacity(0.16))
-                    .clipShape(Capsule())
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("YÖKDİL Pro")
+                        .font(AppTheme.Typography.label)
+                        .foregroundStyle(AppTheme.textSecondary)
 
-                    Text("\(currentScoreText) → \(targetScoreText): Hedef Puanını Güvenceye Al")
-                        .font(.title2.weight(.heavy))
+                    Text("\(currentScoreText) → \(targetScoreText)")
+                        .font(.system(size: 32, weight: .regular, design: .serif).monospacedDigit())
                         .foregroundStyle(AppTheme.textPrimary)
-                        .multilineTextAlignment(.center)
 
                     Text(reasonMessageTr)
-                        .font(.subheadline)
+                        .font(AppTheme.Typography.bodyMedium)
                         .foregroundStyle(AppTheme.textSecondary)
-                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
 
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 16) {
                     featureRow(
                         icon: "checklist.checked",
-                        title: "Günlük 15 Dakikalık Tam Reçete (14/14 Adım)",
-                        subtitle: "Ücretsiz %50 (7 adım) sınırını kaldır, her gün +0.55 puana kadar ekle."
+                        title: "Günlük planın 14 adımı",
+                        subtitle: "Ücretsiz planda ilk 7 adım açık; Pro'da hepsi"
                     )
                     featureRow(
-                        icon: "waveform.path.ecg.rectangle.fill",
-                        title: "Sınırsız Cümle Röntgeni (Sentence X-Ray)",
-                        subtitle: "Günde 1 cümle sınırını kaldır; 5 satırlık tüm akademik cümlelerin iskeletini aç."
+                        icon: "waveform.path.ecg.rectangle",
+                        title: "Sınırsız Cümle Röntgeni",
+                        subtitle: "Ücretsiz planda günde 1 cümle"
                     )
                     featureRow(
-                        icon: "eye.fill",
-                        title: "Bulanık Olmayan 'Neden Yanlış Yaptım?' Koçu",
-                        subtitle: "Düştüğün sınav tuzağını (trapReason) ve doğru cevap kısa yolunu (winningRule) net gör."
+                        icon: "eye",
+                        title: "Çeldirici koçunun tamamı",
+                        subtitle: "Düştüğün tuzak ve doğru şıkkı bulduran kural"
                     )
                     featureRow(
                         icon: "slider.horizontal.3",
-                        title: "YÖKDİL Sağlık • Fen • Sosyal Alan Filtreleri",
-                        subtitle: "Kendi alanındaki 3 boyutlu kelime paketlerine ve Hata Kumbarasına tam eriş."
+                        title: "Sağlık, Fen ve Sosyal alan kitapçıkları",
+                        subtitle: "Üç alanın kelime paketleri ve deneme soruları"
                     )
                 }
-                .padding(16)
+                .padding(20)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .background(AppTheme.surfaceCard)
-                .clipShape(RoundedRectangle(cornerRadius: 18))
+                .overlay(RoundedRectangle(cornerRadius: AppTheme.Radius.card).stroke(AppTheme.borderSubtle, lineWidth: 1))
+                .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.card))
 
                 VStack(spacing: 12) {
                     planOptionCard(
                         tier: .proAnnual,
-                        title: "Yıllık Sınav Paketi (En Popüler)",
-                        priceText: "₺149,90 / ay (Yıllık faturalandırılır)",
-                        badge: "%50 TASARRUF"
+                        title: "Yıllık",
+                        priceText: "₺149,90 / ay · yıllık ödenir",
+                        badge: "%50 daha ucuz"
                     )
 
                     planOptionCard(
                         tier: .proMonthly,
-                        title: "Aylık Hızlandırma Paketi",
-                        priceText: "₺299,90 / ay (İstediğin an iptal et)",
-                        badge: "ESNEK"
+                        title: "Aylık",
+                        priceText: "₺299,90 / ay · istediğin an iptal",
+                        badge: "Esnek"
                     )
                 }
 
                 Button {
                     onActivatePro(selectedTier.isPro ? selectedTier : .proAnnual)
                 } label: {
-                    HStack {
-                        Image(systemName: "bolt.shield.fill")
-                        Text("YÖKDİL Pro'yu Başlat ve Tüm Kilitleri Aç")
-                            .font(.headline.weight(.bold))
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 16)
-                    .background(AppTheme.primaryActionGradient)
-                    .foregroundStyle(Color.white)
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                    Text("Pro'ya geç")
+                        .font(AppTheme.Typography.bodyLarge)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 48)
+                        .background(AppTheme.Colors.primary500)
+                        .foregroundStyle(AppTheme.Colors.textOnPrimary)
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
                 }
                 .buttonStyle(.plain)
 
                 Button {
                     onContinueFree()
                 } label: {
-                    Text("Şimdilik Ücretsiz Planla (%50 Günlük Reçete Sınırı) Devam Et")
-                        .font(.footnote.weight(.semibold))
+                    Text("Ücretsiz planla devam et")
+                        .font(AppTheme.Typography.label)
                         .foregroundStyle(AppTheme.textSecondary)
                         .padding(.vertical, 6)
                 }
@@ -131,13 +122,13 @@ public struct StrategicPaywallSheetView: View {
     private func featureRow(icon: String, title: String, subtitle: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: icon)
-                .font(.title3)
-                .foregroundStyle(AppTheme.emeraldSuccess)
-                .frame(width: 28)
+                .font(.system(size: 16))
+                .foregroundStyle(AppTheme.textMuted)
+                .frame(width: 20)
 
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 4) {
                 Text(title)
-                    .font(.subheadline.weight(.bold))
+                    .font(.subheadline.weight(.medium))
                     .foregroundStyle(AppTheme.textPrimary)
                 Text(subtitle)
                     .font(.caption)
@@ -159,11 +150,11 @@ public struct StrategicPaywallSheetView: View {
             HStack {
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
-                    .foregroundStyle(isSelected ? AppTheme.emeraldSuccess : AppTheme.textSecondary)
+                    .foregroundStyle(isSelected ? AppTheme.textPrimary : AppTheme.textSecondary)
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title)
-                        .font(.subheadline.weight(.bold))
+                        .font(.subheadline.weight(.medium))
                         .foregroundStyle(AppTheme.textPrimary)
                     Text(priceText)
                         .font(.caption)
@@ -173,18 +164,14 @@ public struct StrategicPaywallSheetView: View {
                 Spacer()
 
                 Text(badge)
-                    .font(.caption2.weight(.heavy))
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(isSelected ? AppTheme.emeraldSuccess.opacity(0.22) : AppTheme.surfaceElevated)
-                    .foregroundStyle(isSelected ? AppTheme.emeraldSuccess : AppTheme.textSecondary)
-                    .clipShape(Capsule())
+                    .font(AppTheme.Typography.caption)
+                    .foregroundStyle(AppTheme.textMuted)
             }
-            .padding(14)
+            .padding(16)
             .background(AppTheme.surfaceCard)
             .overlay(
                 RoundedRectangle(cornerRadius: 16)
-                    .stroke(isSelected ? AppTheme.emeraldSuccess : AppTheme.borderSubtle, lineWidth: isSelected ? 2 : 1)
+                    .stroke(isSelected ? AppTheme.Colors.primary500 : Color.clear, lineWidth: isSelected ? 1.5 : 1)
             )
             .clipShape(RoundedRectangle(cornerRadius: 16))
         }

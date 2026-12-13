@@ -99,14 +99,14 @@ public struct EvaluateVocab3DMasteryUseCase: Sendable {
         if isCorrect {
             if fullyLearned {
                 scoreDelta = 0.15
-                feedback = "Tebrikler! '\(card.formattedWithPreposition)' kelimesinin 3 boyutunu da (Anlam + Edat + YÖKDİL İkizi) ustalıkla tamamladın (+0.15 puan)!"
+                feedback = "'\(card.formattedWithPreposition)' üç boyutta da tamam: anlam, edat ve eş anlamlı (+0.15 puan)."
             } else {
                 scoreDelta = 0.05
                 feedback = "\(dimension.titleTr) doğrulandı (\(masteredCount)/3 boyut). Tam ustalık için kalan boyutları tamamla (+0.05 puan)."
             }
         } else {
             scoreDelta = 0.0
-            feedback = "Dikkat! \(dimension.titleTr) boyutunda hata yaptığın için bu boyut sıfırlandı ve '\(card.formattedWithPreposition)' tekrar kuyruğunun en önüne çekildi."
+            feedback = "\(dimension.titleTr) boyutunda hata yaptığın için bu boyut sıfırlandı ve '\(card.formattedWithPreposition)' tekrar kuyruğunun en önüne çekildi."
         }
 
         return EvaluationOutput(
