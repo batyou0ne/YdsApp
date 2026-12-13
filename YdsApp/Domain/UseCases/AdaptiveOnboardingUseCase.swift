@@ -100,23 +100,23 @@ public struct RunAdaptiveOnboardingDiagnosticUseCase: Sendable {
         let headline: String
         let detail: String
         if needed <= 0 {
-            headline = "Hedefin şu an cepte görünüyor. Sırada güvenlik payı var: \(weakNames)"
+            headline = "Hedef cepte. Güvenlik payı için: \(weakNames)"
             detail = String(
-                format: "Ölçülen tahmini puanın %.2f, hedefin %.2f. Sınav günü dalgalanmasına karşı en az +%.2f puanlık güvenlik payı (%.2f) bırakmanı öneriyoruz; günlük reçeten bu payı korumak için hazır.",
+                format: "Puanın %.2f, hedefin %.2f. Sınav günü için +%.2f puanlık güvenlik payı (%.2f) bırak.",
                 locale: Locale(identifier: "en_US_POSIX"),
                 score, effectiveTarget, safetyMargin, min(100.0, effectiveTarget + safetyMargin)
             )
         } else if outcome.confidenceLevel == .low {
-            headline = "İlk adımda odaklanacağımız alanlar: \(weakNames)"
+            headline = "İlk odak: \(weakNames)"
             detail = String(
-                format: "Başlangıç tahmini puanın %.2f. Birkaç gün çalışınca puanını netleştireceğiz. Hedefin %.2f için +%.2f puanlık yol var; günlük reçeten bunun için hazır.",
+                format: "Başlangıç puanın %.2f. Hedef %.2f için +%.2f puan gerek.",
                 locale: Locale(identifier: "en_US_POSIX"),
                 score, effectiveTarget, needed
             )
         } else {
             headline = "En çok puan kazanacağın alan: \(weakNames)"
             detail = String(
-                format: "Mevcut tahmini puanın %.2f olarak ölçüldü. Hedefin %.2f için +%.2f puanlık yol var. Günlük 15 dakikalık reçeten bu farkı kapatmak için hazırlandı.",
+                format: "Puanın %.2f. Hedef %.2f için +%.2f puan gerek.",
                 locale: Locale(identifier: "en_US_POSIX"),
                 score, effectiveTarget, needed
             )

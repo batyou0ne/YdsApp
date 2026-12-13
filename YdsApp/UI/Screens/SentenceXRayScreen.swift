@@ -95,7 +95,7 @@ public struct SentenceXRayScreen: View {
         VStack(alignment: .leading, spacing: 12) {
             ScreenHeader(
                 title: "Cümle röntgeni",
-                subtitle: "Uzun akademik cümlede yan cümlecikleri ayıkla, özne ve ana yüklemi bul",
+                subtitle: "Uzun cümlede özne ve ana yüklemi bul",
                 scoreText: state.formattedCurrentScore
             )
 
@@ -225,7 +225,7 @@ public struct SentenceXRayScreen: View {
     private func examLogicCoachingCard(segment: SentenceSegment) -> some View {
         let roleColor = AppTheme.roleColor(for: segment.role)
         let tipText = segment.examLogicTipTr
-            ?? "Bu parça cümlenin tamamlayıcı öğesidir. Çeviri sorularında önce özneyi ve ana yüklemi parçalarını eşleştir."
+            ?? "Tamamlayıcı öğe. Çeviride önce özne ve yüklemi eşleştir"
 
         return VStack(alignment: .leading, spacing: 10) {
             HStack {

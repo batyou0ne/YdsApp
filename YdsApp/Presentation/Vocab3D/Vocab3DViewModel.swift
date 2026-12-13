@@ -10,6 +10,10 @@ public final class Vocab3DViewModel: ObservableObject {
     private let evaluateVocab3DMasteryUseCase: EvaluateVocab3DMasteryUseCase
     private let calculateEstimatedScoreUseCase: CalculateEstimatedScoreUseCase
     private let checkEntitlementUseCase: CheckEntitlementUseCase
+    private let wordRaceUseCase: WordRaceUseCase
+    private let pronunciationSpeaker: any PronunciationSpeaking
+    private var raceTimerTask: Task<Void, Never>?
+    private var raceAnswers: [(cardId: String, isCorrect: Bool)] = []
 
     public init(
         container: AppDependencyContainer,
@@ -21,6 +25,12 @@ public final class Vocab3DViewModel: ObservableObject {
         self.evaluateVocab3DMasteryUseCase = container.evaluateVocab3DMasteryUseCase
         self.calculateEstimatedScoreUseCase = container.calculateEstimatedScoreUseCase
         self.checkEntitlementUseCase = container.checkEntitlementUseCase
+        self.wordRaceUseCase = container.wordRaceUseCase
+        self.pronunciationSpeaker = container.pronunciationSpeaker
+    }
+
+    deinit {
+        raceTimerTask?.cancel()
     }
 
     public func onEvent(_ event: Vocab3DUiEvent) {
@@ -31,7 +41,21 @@ public final class Vocab3DViewModel: ObservableObject {
         case .selectTrack(let track):
             Task { await handleSelectTrack(track) }
 
+        case .pronounce(let text):
+            let speaker = pronunciationSpeaker
+            Task { await speaker.speak(text) }
+
+        case .startWordRace:
+            startWordRace()
+
+        case .selectWordRaceOption(let option):
+            handleWordRaceOption(option)
+
+        case .stopWordRace:
+            finishWordRace()
+
         case .switchInteractionMode(let mode):
+            if mode != .wordRace, state.wordRace.phase == .running { finishWordRace() }
             let currentCard = state.currentCard
             let targetDimension = currentCard?.masteryProgress.nextPendingDimension ?? state.activeDimensionTab
             let quiz = currentCard.map { Self.buildQuizQuestion(for: $0, dimension: targetDimension) }
@@ -92,6 +116,70 @@ public final class Vocab3DViewModel: ObservableObject {
         case .upgradeSubscription(let tier):
             Task { await handleUpgradeSubscription(tier) }
         }
+    }
+
+    // MARK: - 60 sn kelime yarışı
+
+    private func startWordRace() {
+        raceTimerTask?.cancel()
+        raceAnswers = []
+        let best = state.wordRace.bestCorrectCount
+        updateState(wordRace: WordRaceViewState(
+            phase: .running,
+            question: wordRaceUseCase.question(cards: state.cards, round: 0),
+            bestCorrectCount: best
+        ))
+        raceTimerTask = Task { [weak self] in
+            for _ in 0..<WordRaceUseCase.durationSeconds {
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                guard !Task.isCancelled else { return }
+                await MainActor.run { self?.tickWordRace() }
+            }
+        }
+    }
+
+    private func tickWordRace() {
+        let race = state.wordRace
+        guard race.phase == .running else { return }
+        let remaining = race.remainingSeconds - 1
+        if remaining <= 0 {
+            finishWordRace()
+            return
+        }
+        updateState(wordRace: race.copy(remainingSeconds: remaining))
+    }
+
+    private func handleWordRaceOption(_ option: String) {
+        let race = state.wordRace
+        guard race.phase == .running, let question = race.question else { return }
+        let isCorrect = option == question.correctOption
+        raceAnswers.append((question.cardId, isCorrect))
+        let nextRound = race.round + 1
+        updateState(wordRace: race.copy(
+            round: nextRound,
+            question: .some(wordRaceUseCase.question(cards: state.cards, round: nextRound)),
+            lastSelectedOption: .some(option),
+            lastWasCorrect: .some(isCorrect),
+            correctCount: race.correctCount + (isCorrect ? 1 : 0),
+            wrongCount: race.wrongCount + (isCorrect ? 0 : 1)
+        ))
+    }
+
+    private func finishWordRace() {
+        raceTimerTask?.cancel()
+        raceTimerTask = nil
+        let race = state.wordRace
+        guard race.phase == .running else { return }
+        let result = wordRaceUseCase.result(answers: raceAnswers)
+        let missed = result.missedCardIds.compactMap { id in state.cards.first(where: { $0.id == id })?.headword }
+        updateState(wordRace: race.copy(
+            phase: .finished,
+            remainingSeconds: 0,
+            question: .some(nil),
+            bestCorrectCount: max(race.bestCorrectCount, result.correctCount),
+            result: .some(result),
+            missedHeadwords: missed
+        ))
     }
 
     // MARK: - Deterministic Quiz Builder
@@ -173,7 +261,7 @@ public final class Vocab3DViewModel: ObservableObject {
             !checkEntitlementUseCase.canSwitchAcademicTrackFilter(tier: state.profile.subscriptionTier) {
             updateState(
                 isPaywallPresented: true,
-                paywallReasonTr: "YÖKDİL Sağlık, Fen ve Sosyal Bilimler 3 boyutlu kelime paketleri arasında sınırsız geçiş yapmak için YÖKDİL Pro'ya yükselt."
+                paywallReasonTr: "Üç alanın kelime paketleri Pro'da."
             )
             return
         }
@@ -386,7 +474,8 @@ public final class Vocab3DViewModel: ObservableObject {
         lastEvaluationFeedbackTr: String?? = nil,
         lastEarnedScoreDeltaText: String?? = nil,
         isPaywallPresented: Bool? = nil,
-        paywallReasonTr: String? = nil
+        paywallReasonTr: String? = nil,
+        wordRace: WordRaceViewState? = nil
     ) {
         state = Vocab3DViewState(
             profile: profile ?? state.profile,
@@ -399,7 +488,38 @@ public final class Vocab3DViewModel: ObservableObject {
             lastEvaluationFeedbackTr: lastEvaluationFeedbackTr ?? state.lastEvaluationFeedbackTr,
             lastEarnedScoreDeltaText: lastEarnedScoreDeltaText ?? state.lastEarnedScoreDeltaText,
             isPaywallPresented: isPaywallPresented ?? state.isPaywallPresented,
-            paywallReasonTr: paywallReasonTr ?? state.paywallReasonTr
+            paywallReasonTr: paywallReasonTr ?? state.paywallReasonTr,
+            wordRace: wordRace ?? state.wordRace
+        )
+    }
+}
+
+extension WordRaceViewState {
+    func copy(
+        phase: Phase? = nil,
+        remainingSeconds: Int? = nil,
+        round: Int? = nil,
+        question: WordRaceQuestion?? = nil,
+        lastSelectedOption: String?? = nil,
+        lastWasCorrect: Bool?? = nil,
+        correctCount: Int? = nil,
+        wrongCount: Int? = nil,
+        bestCorrectCount: Int? = nil,
+        result: WordRaceResult?? = nil,
+        missedHeadwords: [String]? = nil
+    ) -> WordRaceViewState {
+        WordRaceViewState(
+            phase: phase ?? self.phase,
+            remainingSeconds: remainingSeconds ?? self.remainingSeconds,
+            round: round ?? self.round,
+            question: question ?? self.question,
+            lastSelectedOption: lastSelectedOption ?? self.lastSelectedOption,
+            lastWasCorrect: lastWasCorrect ?? self.lastWasCorrect,
+            correctCount: correctCount ?? self.correctCount,
+            wrongCount: wrongCount ?? self.wrongCount,
+            bestCorrectCount: bestCorrectCount ?? self.bestCorrectCount,
+            result: result ?? self.result,
+            missedHeadwords: missedHeadwords ?? self.missedHeadwords
         )
     }
 }

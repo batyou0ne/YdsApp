@@ -21,6 +21,8 @@ public final class DashboardViewModel: ObservableObject {
     private let mockExamHistoryRepository: any YokdilMockExamHistoryRepository
     private let mockExamTrendUseCase: YokdilMockExamTrendUseCase
     private let onRequestOnboardingReset: (@Sendable () -> Void)?
+    private let studyReminderScheduler: any StudyReminderScheduling
+    private let studyReminderPolicy: StudyReminderPolicy
 
     public init(
         container: AppDependencyContainer,
@@ -43,12 +45,17 @@ public final class DashboardViewModel: ObservableObject {
         self.mockExamHistoryRepository = container.mockExamHistoryRepository
         self.mockExamTrendUseCase = container.yokdilMockExamTrendUseCase
         self.onRequestOnboardingReset = onRequestOnboardingReset
+        self.studyReminderScheduler = container.studyReminderScheduler
+        self.studyReminderPolicy = container.studyReminderPolicy
     }
 
     public func onEvent(_ event: DashboardUiEvent) {
         switch event {
         case .onAppear:
             Task { await refreshDashboardData() }
+
+        case .toggleDailyReminder:
+            Task { await handleToggleDailyReminder() }
 
         case .startNextPrescriptionStep:
             if let nextPending = state.dailyPrescription.steps.first(where: { !$0.isCompleted }) {
@@ -154,7 +161,34 @@ public final class DashboardViewModel: ObservableObject {
             checkInEligibility: eligibility,
             latestCheckInReport: .some(latestCheckIn),
             examCountdown: .some(countdown),
-            mockExamTrend: .some(mockTrend)
+            mockExamTrend: .some(mockTrend),
+            isDailyReminderEnabled: await studyReminderScheduler.isDailyReminderEnabled()
+        )
+
+        // Hatırlatma açıksa metni güncel puan açığıyla yenile
+        if state.isDailyReminderEnabled {
+            _ = await studyReminderScheduler.enableDailyReminder(
+                hour: StudyReminderPolicy.defaultHour,
+                content: studyReminderPolicy.content(for: profile)
+            )
+        }
+    }
+
+    private func handleToggleDailyReminder() async {
+        if state.isDailyReminderEnabled {
+            await studyReminderScheduler.disableDailyReminder()
+            updateState(workoutCompletionBannerTr: .some("Günlük hatırlatma kapatıldı"), isDailyReminderEnabled: false)
+            return
+        }
+        let granted = await studyReminderScheduler.enableDailyReminder(
+            hour: StudyReminderPolicy.defaultHour,
+            content: studyReminderPolicy.content(for: state.profile)
+        )
+        updateState(
+            workoutCompletionBannerTr: .some(granted
+                ? "Her gün \(StudyReminderPolicy.defaultHour):00'de hatırlatırız"
+                : "Bildirim izni yok. Ayarlar'dan açabilirsin"),
+            isDailyReminderEnabled: granted
         )
     }
 
@@ -165,7 +199,7 @@ public final class DashboardViewModel: ObservableObject {
         ) {
             updateState(
                 isPaywallPresented: true,
-                paywallTriggerReasonTr: "Ücretsiz kullanıcılar günlük 14 adımlık reçetenin ilk 7 adımını (%50) tamamlayabilir. \(step.stepIndex). adıma (\(step.titleTr)) geçmek ve günde +0.55 puana kadar kazanmak için YÖKDİL Pro'yu aç."
+                paywallTriggerReasonTr: "Ücretsiz planda ilk 7 adım açık. \(step.stepIndex). adım Pro'da."
             )
             return
         }
@@ -227,7 +261,7 @@ public final class DashboardViewModel: ObservableObject {
             !checkEntitlementUseCase.canSwitchAcademicTrackFilter(tier: state.profile.subscriptionTier) {
             updateState(
                 isPaywallPresented: true,
-                paywallTriggerReasonTr: "YÖKDİL Sağlık, Fen ve Sosyal Bilimler alan filtreleri arasında sınırsız geçiş yapmak için YÖKDİL Pro'ya yükselt."
+                paywallTriggerReasonTr: "Üç alanın hepsi Pro'da."
             )
             return
         }
@@ -291,7 +325,8 @@ public final class DashboardViewModel: ObservableObject {
         isWeeklyCheckInSheetPresented: Bool? = nil,
         isMockExamPresented: Bool? = nil,
         examCountdown: YokdilExamCountdownUseCase.Countdown?? = nil,
-        mockExamTrend: YokdilMockExamTrend?? = nil
+        mockExamTrend: YokdilMockExamTrend?? = nil,
+        isDailyReminderEnabled: Bool? = nil
     ) {
         state = DashboardViewState(
             profile: profile ?? state.profile,
@@ -307,7 +342,8 @@ public final class DashboardViewModel: ObservableObject {
             isWeeklyCheckInSheetPresented: isWeeklyCheckInSheetPresented ?? state.isWeeklyCheckInSheetPresented,
             isMockExamPresented: isMockExamPresented ?? state.isMockExamPresented,
             examCountdown: examCountdown != nil ? examCountdown! : state.examCountdown,
-            mockExamTrend: mockExamTrend != nil ? mockExamTrend! : state.mockExamTrend
+            mockExamTrend: mockExamTrend != nil ? mockExamTrend! : state.mockExamTrend,
+            isDailyReminderEnabled: isDailyReminderEnabled ?? state.isDailyReminderEnabled
         )
     }
 }

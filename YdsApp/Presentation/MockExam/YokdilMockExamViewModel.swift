@@ -85,7 +85,7 @@ public final class YokdilMockExamViewModel: ObservableObject {
         let profile = await userStudyRepository.getUserProfile()
         guard entitlementUseCase.canStartMockExam(format: state.selectedFormat, tier: profile.subscriptionTier) else {
             state = YokdilMockExamReducer.reduce(state, .openPaywall(
-                reasonTr: "\(state.selectedFormat.titleTr) Pro'ya özel. Gerçek sınav temposunu (\(state.selectedFormat.subtitleTr)) yaşamak için Pro'ya geç; Çeyrek Deneme her zaman ücretsiz."
+                reasonTr: "\(state.selectedFormat.titleTr) Pro'da. Çeyrek deneme hep ücretsiz."
             ))
             return
         }

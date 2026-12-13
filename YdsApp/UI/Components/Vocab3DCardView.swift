@@ -5,13 +5,31 @@ import SwiftUI
 public struct Vocab3DCardView: View {
     public let card: Vocab3DCard
     public let onSelectDimensionQuiz: (VocabQuizDimension) -> Void
+    public let onPronounce: ((String) -> Void)?
 
     public init(
         card: Vocab3DCard,
-        onSelectDimensionQuiz: @escaping (VocabQuizDimension) -> Void
+        onSelectDimensionQuiz: @escaping (VocabQuizDimension) -> Void,
+        onPronounce: ((String) -> Void)? = nil
     ) {
         self.card = card
         self.onSelectDimensionQuiz = onSelectDimensionQuiz
+        self.onPronounce = onPronounce
+    }
+
+    @ViewBuilder
+    private func speakerButton(_ text: String, label: String) -> some View {
+        if let onPronounce {
+            Button { onPronounce(text) } label: {
+                Image(systemName: "speaker.wave.2")
+                    .font(.system(size: 16))
+                    .foregroundStyle(AppTheme.textSecondary)
+                    .frame(width: 32, height: 32)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(label)
+        }
     }
 
     public var body: some View {
@@ -145,6 +163,11 @@ public struct Vocab3DCardView: View {
             Text(card.headword)
                 .font(.system(size: 28, weight: .regular, design: .serif).monospacedDigit())
                 .foregroundStyle(AppTheme.textPrimary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .layoutPriority(1)
+
+            speakerButton(card.headword, label: "\(card.headword) kelimesini dinle")
 
             Text(card.mandatoryPreposition.lowercased())
                 .font(.system(size: 18, weight: .medium))
@@ -286,9 +309,13 @@ public struct Vocab3DCardView: View {
 
     private var academicSentenceExampleCard: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Sınav cümlesi örneği")
-                .font(.system(size: 10, weight: .medium))
-                .foregroundStyle(AppTheme.textSecondary)
+            HStack {
+                Text("Sınav cümlesi örneği")
+                    .font(AppTheme.Typography.caption)
+                    .foregroundStyle(AppTheme.textSecondary)
+                Spacer()
+                speakerButton(card.examExampleSentenceEn, label: "Örnek cümleyi dinle")
+            }
 
             Text(card.examExampleSentenceEn)
                 .font(.system(.subheadline, design: .serif).weight(.medium))

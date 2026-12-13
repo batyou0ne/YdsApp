@@ -41,23 +41,23 @@ public enum OnboardingStartPath: String, CaseIterable, Equatable, Sendable {
         switch self {
         case .declaredScore: return "Son sınav puanım var"
         case .quickDiagnostic: return "3 dakikalık seviye testi"
-        case .freshStart: return "Sıfırdan Başlıyorum"
+        case .freshStart: return "Sıfırdan başlıyorum"
         }
     }
 
     public var subtitleTr: String {
         switch self {
-        case .declaredScore: return "Adım 2'de girdiğin puanı 2 kısa soruyla birlikte teyit ederiz."
-        case .quickDiagnostic: return "6 kısa soru: sana göre kolaylaşır ya da zorlaşır. En net sonuç bu yoldan çıkar."
-        case .freshStart: return "Soru yok. 35.00 puandan başlarız; birkaç gün çalışınca puanını netleştiririz."
+        case .declaredScore: return "Girdiğin puanı 2 soruyla doğrularız"
+        case .quickDiagnostic: return "6 soru, seviyene göre zorlaşır. En net sonuç"
+        case .freshStart: return "Soru yok. 35.00 puandan başlarsın"
         }
     }
 
     public var iconSystemName: String {
         switch self {
         case .declaredScore: return "doc.text.magnifyingglass"
-        case .quickDiagnostic: return "bolt.heart.fill"
-        case .freshStart: return "leaf.fill"
+        case .quickDiagnostic: return "timer"
+        case .freshStart: return "leaf"
         }
     }
 
@@ -214,8 +214,9 @@ public struct OnboardingViewState: Equatable, Sendable {
     /// "+0.50 puan" / "-0.25 puan"; yalnızca fark varsa
     public var liveScoreHintText: String? {
         guard let hint = estimatedLiveScoreHint else { return nil }
-        let base = String(format: "Tahmini puan: %.2f", locale: Locale(identifier: "en_US_POSIX"), hint)
-        guard let delta = liveScoreDeltaHint, abs(delta) > 0.0001 else { return base }
+        let base = String(format: "Tahmini puan %.2f", locale: Locale(identifier: "en_US_POSIX"), hint)
+        // Fark yalnızca az önce cevaplanan soruya aittir; yeni soruda gösterme
+        guard lastAnswerWasCorrect != nil, let delta = liveScoreDeltaHint, abs(delta) > 0.0001 else { return base }
         return base + String(format: " (%+.2f puan)", locale: Locale(identifier: "en_US_POSIX"), delta)
     }
 
@@ -235,7 +236,7 @@ public struct OnboardingViewState: Equatable, Sendable {
     }
 
     public var formattedProjectedGain: String {
-        String(format: "+%.2f puan hedef", max(0.0, targetScore - declaredBaselineScore))
+        String(format: "+%.2f puan", max(0.0, targetScore - declaredBaselineScore))
     }
 }
 
@@ -259,4 +260,15 @@ public enum OnboardingUiEvent: Sendable {
     case tickTimer
     case selectSubscriptionPlan(SubscriptionTier)
     case completeOnboardingWithSelectedTier(SubscriptionTier)
+}
+
+extension OnboardingViewState {
+    /// Canlı puan bandının alt satırı: cevap yoksa nil (eski "Yanlış" metni yeni soruda görünmesin)
+    public var liveScoreVerdictTr: String? {
+        switch lastAnswerWasCorrect {
+        case .some(true): return "Doğru. Tahminin güncellendi"
+        case .some(false): return "Yanlış. Sıradaki soru seviyene göre seçilecek"
+        case .none: return nil
+        }
+    }
 }

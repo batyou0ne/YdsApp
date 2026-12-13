@@ -139,7 +139,7 @@ public final class MicroSprintViewModel: ObservableObject {
             !checkEntitlementUseCase.canSwitchAcademicTrackFilter(tier: profile.subscriptionTier) {
             updateState(
                 isPaywallPresented: true,
-                paywallReasonTr: "YÖKDİL Sağlık, Fen ve Sosyal Bilimler Mikro-Sprint soru havuzları arasında sınırsız filtreleme yapmak için YÖKDİL Pro'ya yükselt."
+                paywallReasonTr: "Üç alanın soru havuzu Pro'da."
             )
             return
         }
