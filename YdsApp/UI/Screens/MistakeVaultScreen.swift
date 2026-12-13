@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Hata Kumbarası (Mistake Vault) Ekranı
 /// Yanlış yapılan her soruyu `grammarRuleTag` ve `QuestionCategory` ile kaydeder,
-/// Çeldirici Koçu notlarını gösterir ve kullanıcıya "+0.25 Puan Kurtarma Testi" sunar.
+/// Çeldirici Koçu notlarını gösterir ve kullanıcıya "+0.25 puanlık tekrar testi" sunar.
 public struct MistakeVaultScreen: View {
     @ObservedObject private var viewModel: MistakeVaultViewModel
 
@@ -13,7 +13,7 @@ public struct MistakeVaultScreen: View {
     public var body: some View {
         let state = viewModel.state
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: 20) {
                 headerSection(state: state)
 
                 recoverableScoreBanner(state: state)
@@ -28,15 +28,15 @@ public struct MistakeVaultScreen: View {
                 if state.filteredMistakes.isEmpty {
                     emptyVaultStateCard(state: state)
                 } else {
-                    VStack(spacing: 14) {
+                    VStack(spacing: 16) {
                         ForEach(state.filteredMistakes) { item in
                             mistakeVaultCard(state: state, item: item)
                         }
                     }
                 }
             }
-            .padding(18)
-            .animation(.spring(response: 0.4, dampingFraction: 0.82), value: state.activePracticeQuestion?.id)
+            .padding(20)
+            .animation(AppTheme.standardAnimation, value: state.activePracticeQuestion?.id)
         }
         .background(AppTheme.backgroundDark.ignoresSafeArea())
         .onAppear {
@@ -67,71 +67,35 @@ public struct MistakeVaultScreen: View {
     // MARK: - 1. Üst Başlık ve Canlı Puan
 
     private func headerSection(state: MistakeVaultViewState) -> some View {
-        HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) {
-                    Image(systemName: "tray.full.fill")
-                        .foregroundStyle(AppTheme.coralConjunction)
-                    Text("Hata Kumbarası & Tuzak Arşivi")
-                        .font(.title3.weight(.heavy))
-                        .foregroundStyle(AppTheme.textPrimary)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.85)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Text("Yanlış yaptığın ya da boş bıraktığın her soru tuzak etiketiyle kaydedilir; tekrar çözüp +0.25 puanını geri al.")
-                    .font(.caption)
-                    .foregroundStyle(AppTheme.textSecondary)
-            }
-
-            Spacer()
-
-            VStack(alignment: .trailing, spacing: 4) {
-                Text("TAHMİNİ PUAN")
-                    .font(.system(size: 9, weight: .heavy))
-                    .foregroundStyle(AppTheme.textSecondary)
-                Text(state.formattedCurrentScore)
-                    .font(.headline.weight(.heavy))
-                    .foregroundStyle(AppTheme.emeraldSuccess)
-            }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 6)
-            .background(AppTheme.surfaceCard)
-            .clipShape(RoundedRectangle(cornerRadius: 12))
-        }
+        ScreenHeader(
+            title: "Hata kumbarası",
+            subtitle: "Yanlış yaptığın ya da boş bıraktığın sorular tuzak etiketiyle burada; tekrar çözünce puanı geri alırsın",
+            scoreText: state.formattedCurrentScore
+        )
     }
 
     // MARK: - 2. Kurtarılabilir Puan Banner'ı
 
     private func recoverableScoreBanner(state: MistakeVaultViewState) -> some View {
-        HStack(spacing: 12) {
-            ZStack {
-                Circle()
-                    .fill(AppTheme.amberMainVerb.opacity(0.20))
-                    .frame(width: 40, height: 40)
-                Image(systemName: "arrow.triangle.2.circlepath.circle.fill")
-                    .font(.title3)
-                    .foregroundStyle(AppTheme.amberMainVerb)
-            }
-
-            VStack(alignment: .leading, spacing: 3) {
+        HStack(alignment: .firstTextBaseline, spacing: 16) {
+            VStack(alignment: .leading, spacing: 4) {
                 Text(state.recoverableScorePointsText)
-                    .font(.subheadline.weight(.bold))
+                    .font(AppTheme.Typography.bodyMedium.weight(.medium))
                     .foregroundStyle(AppTheme.textPrimary)
-                Text("Açık Tuzak: \(state.unresolvedCount) • Çözülen Tuzak: \(state.resolvedCount)")
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(AppTheme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("\(state.unresolvedCount) açık hata · \(state.resolvedCount) çözüldü")
+                    .font(AppTheme.Typography.meta)
+                    .foregroundStyle(AppTheme.textMuted)
             }
-
-            Spacer()
+            Spacer(minLength: 0)
         }
-        .padding(14)
+        .padding(16)
         .background(AppTheme.surfaceCard)
         .overlay(
-            RoundedRectangle(cornerRadius: 16)
-                .stroke(AppTheme.amberMainVerb.opacity(0.40), lineWidth: 1)
+            RoundedRectangle(cornerRadius: AppTheme.Radius.card)
+                .stroke(AppTheme.borderSubtle, lineWidth: 1)
         )
-        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.card))
     }
 
     // MARK: - 3. Kategori ve "Sadece Çözülmemişler" Filtre Çubuğu
@@ -141,7 +105,7 @@ public struct MistakeVaultScreen: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     categoryChip(
-                        title: "Tüm Kategoriler (\(state.allMistakes.count))",
+                        title: "Tümü \(state.allMistakes.count)",
                         isSelected: state.selectedCategoryFilter == nil,
                         action: { viewModel.onEvent(.selectCategoryFilter(nil)) }
                     )
@@ -150,7 +114,7 @@ public struct MistakeVaultScreen: View {
                         let count = state.allMistakes.filter { $0.category == category }.count
                         if count > 0 {
                             categoryChip(
-                                title: "\(category.shortTitleTr) (\(count))",
+                                title: "\(category.shortTitleTr) \(count)",
                                 isSelected: state.selectedCategoryFilter == category,
                                 action: { viewModel.onEvent(.selectCategoryFilter(category)) }
                             )
@@ -166,8 +130,8 @@ public struct MistakeVaultScreen: View {
                     HStack(spacing: 6) {
                         Image(systemName: state.showOnlyUnresolved ? "checkmark.square.fill" : "square")
                             .foregroundStyle(state.showOnlyUnresolved ? AppTheme.emeraldSuccess : AppTheme.textSecondary)
-                        Text("Sadece Çözülmemiş Hataları Göster")
-                            .font(.caption.weight(.semibold))
+                        Text("Yalnızca çözülmemiş hatalar")
+                            .font(.caption.weight(.medium))
                             .foregroundStyle(AppTheme.textPrimary)
                     }
                 }
@@ -181,14 +145,14 @@ public struct MistakeVaultScreen: View {
     private func categoryChip(title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.caption.weight(.bold))
+                .font(.caption.weight(.medium))
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
-                .background(isSelected ? AppTheme.cyanMainSubject.opacity(0.22) : AppTheme.surfaceCard)
-                .foregroundStyle(isSelected ? AppTheme.cyanMainSubject : AppTheme.textSecondary)
+                .background(isSelected ? AppTheme.Colors.surface : AppTheme.Colors.muted)
+                .foregroundStyle(isSelected ? AppTheme.textPrimary : AppTheme.textSecondary)
                 .overlay(
                     Capsule()
-                        .stroke(isSelected ? AppTheme.cyanMainSubject : AppTheme.borderSubtle, lineWidth: 1)
+                        .stroke(isSelected ? AppTheme.Colors.primary500 : Color.clear, lineWidth: 1)
                 )
                 .clipShape(Capsule())
         }
@@ -198,14 +162,12 @@ public struct MistakeVaultScreen: View {
     // MARK: - 4. Canlı Kurtarma Testi Mini Kartı (activePracticeQuestion)
 
     private func practiceReviewModalCard(state: MistakeVaultViewState, question: SprintQuestion) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 16) {
             HStack {
                 HStack(spacing: 6) {
-                    Image(systemName: "flame.fill")
-                        .foregroundStyle(AppTheme.amberMainVerb)
-                    Text("KURAL KURTARMA TESTİ • +0.25 PUAN")
-                        .font(.caption.weight(.heavy))
-                        .foregroundStyle(AppTheme.amberMainVerb)
+                    Text("Kural tekrar testi · +0.25 puan")
+                        .font(AppTheme.Typography.caption)
+                        .foregroundStyle(AppTheme.textSecondary)
                 }
 
                 Spacer()
@@ -217,20 +179,20 @@ public struct MistakeVaultScreen: View {
                         Image(systemName: "xmark.circle.fill")
                         Text("Kapat")
                     }
-                    .font(.caption.weight(.bold))
+                    .font(.caption.weight(.medium))
                     .foregroundStyle(AppTheme.textSecondary)
                 }
                 .buttonStyle(.plain)
             }
 
             Text(question.stemText)
-                .font(.system(.subheadline, design: .serif).weight(.semibold))
+                .font(.system(.subheadline, design: .serif).weight(.medium))
                 .foregroundStyle(AppTheme.textPrimary)
                 .lineSpacing(4)
-                .padding(14)
+                .padding(16)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(AppTheme.backgroundDark.opacity(0.65))
-                .clipShape(RoundedRectangle(cornerRadius: 14))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
 
             VStack(spacing: 8) {
                 ForEach(question.options) { option in
@@ -238,52 +200,25 @@ public struct MistakeVaultScreen: View {
                     let isAnswered = state.selectedPracticeOptionId != nil
                     let isCorrect = option.id == question.correctOptionId
 
-                    Button {
+                    QuestionOptionTile(
+                        optionLetter: option.id,
+                        optionText: option.text,
+                        tileState: isAnswered
+                            ? (isCorrect ? .correct : (isSelected ? .wrong : .normal))
+                            : .normal
+                    ) {
                         viewModel.onEvent(.submitPracticeOption(option.id))
-                    } label: {
-                        HStack(alignment: .top, spacing: 10) {
-                            Text(option.id)
-                                .font(.caption.weight(.heavy))
-                                .frame(width: 26, height: 26)
-                                .background(
-                                    isAnswered
-                                        ? (isCorrect ? AppTheme.emeraldSuccess : (isSelected ? AppTheme.coralConjunction : AppTheme.surfaceElevated))
-                                        : AppTheme.surfaceElevated
-                                )
-                                .foregroundStyle(Color.white)
-                                .clipShape(Circle())
-
-                            Text(option.text)
-                                .font(.caption.weight(.medium))
-                                .foregroundStyle(AppTheme.textPrimary)
-                                .multilineTextAlignment(.leading)
-
-                            Spacer()
-                        }
-                        .padding(12)
-                        .background(AppTheme.backgroundDark.opacity(0.45))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 12)
-                                .stroke(
-                                    isAnswered && isCorrect
-                                        ? AppTheme.emeraldSuccess
-                                        : (isAnswered && isSelected ? AppTheme.coralConjunction : AppTheme.borderSubtle),
-                                    lineWidth: isAnswered && (isCorrect || isSelected) ? 2 : 1
-                                )
-                        )
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
-                    .buttonStyle(.plain)
                     .disabled(isAnswered)
                 }
             }
 
             if let feedbackBanner = state.practiceFeedbackBannerTr {
                 HStack(alignment: .top, spacing: 10) {
-                    Image(systemName: state.isPracticeAnsweredCorrectly ? "checkmark.seal.fill" : "exclamationmark.triangle.fill")
+                    Image(systemName: state.isPracticeAnsweredCorrectly ? "checkmark.seal" : "exclamationmark.triangle")
                         .foregroundStyle(state.isPracticeAnsweredCorrectly ? AppTheme.emeraldSuccess : AppTheme.coralConjunction)
                     Text(feedbackBanner)
-                        .font(.caption.weight(.bold))
+                        .font(.caption.weight(.medium))
                         .foregroundStyle(AppTheme.textPrimary)
                     Spacer()
                 }
@@ -295,103 +230,79 @@ public struct MistakeVaultScreen: View {
                 .clipShape(RoundedRectangle(cornerRadius: 12))
             }
         }
-        .padding(18)
+        .padding(20)
         .background(AppTheme.surfaceElevated)
         .overlay(
-            RoundedRectangle(cornerRadius: 20)
+            RoundedRectangle(cornerRadius: 16)
                 .stroke(AppTheme.amberMainVerb, lineWidth: 2)
         )
-        .clipShape(RoundedRectangle(cornerRadius: 20))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
     // MARK: - 5. Hata Kumbarası Kartları
 
+    private func answerCompareCell(label: String, text: String, tint: Color) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(label)
+                .font(AppTheme.Typography.caption)
+                .foregroundStyle(tint)
+            Text(text)
+                .font(AppTheme.Typography.caption.weight(.medium))
+                .foregroundStyle(AppTheme.textPrimary)
+                .lineLimit(2)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(tint.opacity(0.06))
+        .overlay(RoundedRectangle(cornerRadius: 10).stroke(tint.opacity(0.25), lineWidth: 1))
+        .clipShape(RoundedRectangle(cornerRadius: 10))
+    }
+
     private func mistakeVaultCard(state: MistakeVaultViewState, item: MistakeVaultItem) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .top) {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 6) {
-                        Image(systemName: item.category.iconName)
-                            .font(.caption2)
-                            .foregroundStyle(AppTheme.cyanMainSubject)
-                        Text(item.category.shortTitleTr.uppercased())
-                            .font(.system(size: 10, weight: .heavy))
-                            .foregroundStyle(AppTheme.cyanMainSubject)
-
-                        Text("•")
-                            .foregroundStyle(AppTheme.textMuted)
-
-                        Text(item.grammarRuleTag)
-                            .font(.system(size: 10, weight: .heavy, design: .monospaced))
-                            .foregroundStyle(AppTheme.purplePreposition)
-                    }
-
+                    Text(item.category.shortTitleTr)
+                        .font(AppTheme.Typography.caption)
+                        .foregroundStyle(AppTheme.textSecondary)
                     Text(item.grammarRuleTitleTr)
-                        .font(.subheadline.weight(.bold))
+                        .font(AppTheme.Typography.titleMedium)
                         .foregroundStyle(AppTheme.textPrimary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
 
-                Spacer()
+                Spacer(minLength: 8)
 
-                if item.isResolved {
-                    Text("ÇÖZÜLDÜ ✓")
-                        .font(.system(size: 10, weight: .heavy))
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 5)
-                        .background(AppTheme.emeraldSuccess.opacity(0.22))
-                        .foregroundStyle(AppTheme.emeraldSuccess)
-                        .clipShape(Capsule())
-                } else {
-                    Text("\(item.failedCount)x Hata")
-                        .font(.system(size: 10, weight: .heavy))
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 5)
-                        .background(AppTheme.coralConjunction.opacity(0.20))
-                        .foregroundStyle(AppTheme.coralConjunction)
-                        .clipShape(Capsule())
-                }
+                Text(item.isResolved ? "Çözüldü" : "\(item.failedCount) kez")
+                    .font(AppTheme.Typography.meta)
+                    .foregroundStyle(item.isResolved ? AppTheme.Colors.success : AppTheme.textMuted)
             }
 
-            Text("\"\(item.stemPreview)\"")
-                .font(.caption.italic())
+            Text(item.stemPreviewDisplay)
+                .font(.system(size: 15, weight: .regular, design: .serif))
                 .foregroundStyle(AppTheme.textSecondary)
-                .lineSpacing(3)
+                .lineSpacing(4)
+                .fixedSize(horizontal: false, vertical: true)
 
-            // Yanlış Seçilen Şık vs Doğru Şık
-            HStack(spacing: 10) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(item.isSkipped ? "BOŞ BIRAKILDI" : "YANLIŞ ŞIK (\(item.selectedWrongOptionId))")
-                        .font(.system(size: 9, weight: .heavy))
-                        .foregroundStyle(AppTheme.coralConjunction)
-                    Text(item.selectedWrongOptionText)
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(AppTheme.textPrimary)
-                        .lineLimit(2)
-                }
-                .padding(10)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(AppTheme.coralConjunction.opacity(0.12))
-                .clipShape(RoundedRectangle(cornerRadius: 10))
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("DOĞRU ŞIK (\(item.correctOptionId))")
-                        .font(.system(size: 9, weight: .heavy))
-                        .foregroundStyle(AppTheme.emeraldSuccess)
-                    Text(item.correctOptionText)
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(AppTheme.textPrimary)
-                        .lineLimit(2)
-                }
-                .padding(10)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(AppTheme.emeraldSuccess.opacity(0.12))
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+            // Senin cevabın ve doğru cevap
+            HStack(alignment: .top, spacing: 8) {
+                answerCompareCell(
+                    label: item.isSkipped ? "Senin cevabın" : "Senin cevabın \(item.selectedWrongOptionId)",
+                    text: item.isSkipped ? "Boş bıraktın" : item.selectedWrongOptionText,
+                    tint: AppTheme.Colors.error
+                )
+                answerCompareCell(
+                    label: "Doğru cevap \(item.correctOptionId)",
+                    text: item.correctOptionText,
+                    tint: AppTheme.Colors.success
+                )
             }
 
-            // 🟢 Neyi Doğru Yakaladın? (Açık)
+            // Neyi doğru yakaladın (açık)
             HStack(alignment: .top, spacing: 8) {
-                Text("🟢")
-                    .font(.caption)
+                Image(systemName: "checkmark.circle")
+                    .font(.system(size: 13))
+                    .foregroundStyle(AppTheme.emeraldSuccess)
                 Text(item.praiseTextTr)
                     .font(.caption)
                     .foregroundStyle(AppTheme.textPrimary)
@@ -401,22 +312,24 @@ public struct MistakeVaultScreen: View {
             .background(AppTheme.emeraldSuccess.opacity(0.08))
             .clipShape(RoundedRectangle(cornerRadius: 10))
 
-            // ⚠️ Tuzak Nedeni & 🎯 Sınav Kısa Yolu (Free kullanıcıda .blur(radius: 6))
+            // Tuzak nedeni ve kural (Free kullanıcıda .blur(radius: 6))
             ZStack {
                 VStack(alignment: .leading, spacing: 8) {
                     HStack(alignment: .top, spacing: 8) {
-                        Text("⚠️")
-                            .font(.caption)
+                        Image(systemName: "exclamationmark.triangle")
+                            .font(.system(size: 13))
+                            .foregroundStyle(AppTheme.coralConjunction)
                         Text(item.trapReasonTr)
                             .font(.caption)
                             .foregroundStyle(AppTheme.textPrimary)
                     }
 
                     HStack(alignment: .top, spacing: 8) {
-                        Text("🎯")
-                            .font(.caption)
+                        Image(systemName: "scope")
+                            .font(.system(size: 13))
+                            .foregroundStyle(AppTheme.amberMainVerb)
                         Text(item.winningRuleTr)
-                            .font(.caption.weight(.bold))
+                            .font(.caption.weight(.medium))
                             .foregroundStyle(AppTheme.amberMainVerb)
                     }
                 }
@@ -431,13 +344,13 @@ public struct MistakeVaultScreen: View {
                         viewModel.onEvent(.openPaywall)
                     } label: {
                         HStack(spacing: 6) {
-                            Image(systemName: "lock.fill")
-                            Text("Tuzağı ve Sınav Kısa Yolunu Aç (Pro)")
-                                .font(.caption2.weight(.heavy))
+                            Image(systemName: "lock")
+                            Text("Tuzağı ve kuralı gör · Pro")
+                                .font(.caption2.weight(.medium))
                         }
-                        .padding(.horizontal, 14)
+                        .padding(.horizontal, 12)
                         .padding(.vertical, 8)
-                        .background(AppTheme.proCrownGradient)
+                        .background(AppTheme.Colors.primary500)
                         .foregroundStyle(Color.white)
                         .clipShape(Capsule())
                     }
@@ -449,20 +362,20 @@ public struct MistakeVaultScreen: View {
                 viewModel.onEvent(.startMistakeReviewQuestion(item))
             } label: {
                 HStack(spacing: 8) {
-                    Image(systemName: item.isResolved ? "arrow.clockwise.circle.fill" : "bolt.shield.fill")
+                    Image(systemName: item.isResolved ? "arrow.clockwise" : "bolt.shield")
                     Text(
                         item.isResolved
-                            ? "Bu Kuralı Tekrar Pratik Et"
-                            : "Bu Kuralı Şimdi Test Et (+0.25 Puan Kurtar)"
+                            ? "Bu kuralı tekrar çalış"
+                            : "Bu kuralı test et · +0.25 puan"
                     )
-                    .font(.caption.weight(.bold))
+                    .font(.caption.weight(.medium))
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 12)
                 .background(
                     item.isResolved
                         ? AnyShapeStyle(AppTheme.surfaceElevated)
-                        : AnyShapeStyle(AppTheme.primaryActionGradient)
+                        : AnyShapeStyle(AppTheme.Colors.primary500)
                 )
                 .foregroundStyle(Color.white)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -472,24 +385,24 @@ public struct MistakeVaultScreen: View {
         .padding(16)
         .background(AppTheme.surfaceCard)
         .overlay(
-            RoundedRectangle(cornerRadius: 18)
+            RoundedRectangle(cornerRadius: 16)
                 .stroke(
                     item.isResolved ? AppTheme.emeraldSuccess.opacity(0.40) : AppTheme.borderSubtle,
                     lineWidth: 1
                 )
         )
-        .clipShape(RoundedRectangle(cornerRadius: 18))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
     private func emptyVaultStateCard(state: MistakeVaultViewState) -> some View {
         VStack(spacing: 12) {
-            Image(systemName: "checkmark.seal.fill")
+            Image(systemName: "checkmark.seal")
                 .font(.largeTitle)
                 .foregroundStyle(AppTheme.emeraldSuccess)
-            Text("Bu Filtrede Açık Hata Bulunmuyor!")
-                .font(.headline.weight(.bold))
+            Text("Bu filtrede açık hata yok")
+                .font(.headline.weight(.medium))
                 .foregroundStyle(AppTheme.textPrimary)
-            Text("Mikro-Sprint veya Seviye Tespitinde yanlış yaptığın sorular otomatik olarak buraya eklenir.")
+            Text("Mikro-sprint, check-in ve denemede yanlış yaptığın ya da boş bıraktığın sorular buraya eklenir")
                 .font(.caption)
                 .foregroundStyle(AppTheme.textSecondary)
                 .multilineTextAlignment(.center)
@@ -497,7 +410,7 @@ public struct MistakeVaultScreen: View {
         .padding(28)
         .frame(maxWidth: .infinity)
         .background(AppTheme.surfaceCard)
-        .clipShape(RoundedRectangle(cornerRadius: 18))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 }
 

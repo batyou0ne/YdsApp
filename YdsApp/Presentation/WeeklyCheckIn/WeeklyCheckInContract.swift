@@ -38,7 +38,7 @@ public struct WeeklyCheckInViewState: Equatable, Sendable {
         activeDistractorQuestion: SprintQuestion? = nil,
         activeDistractorWrongOption: QuestionOption? = nil,
         isPaywallSheetPresented: Bool = false,
-        paywallTriggerReasonTr: String = "Çeldirici Koçu kural detaylarını ve soru tipi karnesi derin analizini açmak için Pro'ya geç.",
+        paywallTriggerReasonTr: String = "Çeldirici koçunun kuralları ve soru tipi karnesinin ayrıntısı Pro'da.",
         isDismissed: Bool = false
     ) {
         self.phase = phase

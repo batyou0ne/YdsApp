@@ -9,22 +9,22 @@ public enum VocabQuizDimension: String, Codable, CaseIterable, Equatable, Sendab
     public var titleTr: String {
         switch self {
         case .meaning:
-            return "1. Boyut: Akademik Anlam"
+            return "1. boyut · akademik anlam"
         case .preposition:
-            return "2. Boyut: Zorunlu Edat"
+            return "2. boyut · edat kalıbı"
         case .synonym:
-            return "3. Boyut: YÖKDİL İkizi (Eş Anlam)"
+            return "3. boyut · eş anlam"
         }
     }
 
     public var badgeTr: String {
         switch self {
         case .meaning:
-            return "ANLAM"
+            return "Anlam"
         case .preposition:
-            return "EDAT"
+            return "Edat"
         case .synonym:
-            return "YDS İKİZİ"
+            return "Eş anlam"
         }
     }
 }

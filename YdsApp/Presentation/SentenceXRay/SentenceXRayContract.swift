@@ -23,7 +23,7 @@ public struct SentenceXRayViewState: Equatable, Sendable {
         selectedSegmentId: String? = nil,
         isTranslationVisible: Bool = false,
         isPaywallPresented: Bool = false,
-        paywallReasonTr: String = "Ücretsiz planda günde 1 Cümle Röntgeni açabilirsin. Sınırsız Cümle Röntgeni ve alan filtreleri için YÖKDİL Pro'ya geç.",
+        paywallReasonTr: String = "Ücretsiz planda günde 1 cümle röntgeni var. Sınırsız röntgen ve diğer alanlar Pro'da.",
         scoreToastMessageTr: String? = nil,
         masteredItemIds: Set<String> = []
     ) {
@@ -59,14 +59,14 @@ public struct SentenceXRayViewState: Equatable, Sendable {
     public var progressPositionText: String {
         let total = max(1, items.count)
         let current = items.isEmpty ? 0 : (currentIndex + 1)
-        return "Cümle \(current) / \(total) • \(selectedTrack.titleTr)"
+        return "Cümle \(current) / \(total) · \(selectedTrack.titleTr)"
     }
 
     public var freeXRayQuotaBadgeText: String {
         if profile.subscriptionTier.isPro {
-            return "PRO • Sınırsız Röntgen"
+            return "Pro · sınırsız"
         } else {
-            return "Günlük Ücretsiz Röntgen Hakkı: \(profile.dailyFreeXRayRemaining)/1"
+            return "Bugün \(profile.dailyFreeXRayRemaining)/1 ücretsiz röntgen hakkın var"
         }
     }
 

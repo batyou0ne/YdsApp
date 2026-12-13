@@ -11,15 +11,15 @@ public enum OnboardingStep: Int, CaseIterable, Equatable, Sendable {
     public var stepTitleTr: String {
         switch self {
         case .step1ExamAndTrack:
-            return "Adım 1/5 • YÖKDİL Alanı ve Amacın"
+            return "Adım 1/5 · alan ve amaç"
         case .step2ScoreAndTimeGoal:
-            return "Adım 2/5 • Puan ve Zaman Hedefi"
+            return "Adım 2/5 · puan ve süre"
         case .step3DiagnosticTest:
-            return "Adım 3/5 • Seviyeni Belirle"
+            return "Adım 3/5 · seviye"
         case .step4DiagnosisAndPrescription:
-            return "Adım 4/5 • Teşhis Raporu ve Günlük Reçeten"
+            return "Adım 4/5 · rapor ve günlük plan"
         case .step5StrategicPaywall:
-            return "Adım 5/5 • Pro Antrenman Kilidi"
+            return "Adım 5/5 · plan seçimi"
         }
     }
 
@@ -28,7 +28,7 @@ public enum OnboardingStep: Int, CaseIterable, Equatable, Sendable {
     }
 }
 
-/// Adım 3 "Nasıl Başlamak İstersin?" yol seçenekleri.
+/// Adım 3 "Nasıl başlamak istersin" yol seçenekleri.
 public enum OnboardingStartPath: String, CaseIterable, Equatable, Sendable {
     /// Yol A: Beyan puanı (Adım 2) + 2 teyit sorusu
     case declaredScore = "DECLARED_SCORE"
@@ -39,8 +39,8 @@ public enum OnboardingStartPath: String, CaseIterable, Equatable, Sendable {
 
     public var titleTr: String {
         switch self {
-        case .declaredScore: return "Son Sınav Puanım Var"
-        case .quickDiagnostic: return "3 Dakikalık Hızlı Teşhis"
+        case .declaredScore: return "Son sınav puanım var"
+        case .quickDiagnostic: return "3 dakikalık seviye testi"
         case .freshStart: return "Sıfırdan Başlıyorum"
         }
     }
@@ -235,7 +235,7 @@ public struct OnboardingViewState: Equatable, Sendable {
     }
 
     public var formattedProjectedGain: String {
-        String(format: "+%.2f Puan Hedefi", max(0.0, targetScore - declaredBaselineScore))
+        String(format: "+%.2f puan hedef", max(0.0, targetScore - declaredBaselineScore))
     }
 }
 

@@ -12,17 +12,17 @@ public enum SegmentRole: String, Codable, CaseIterable, Equatable, Sendable {
     public var titleTr: String {
         switch self {
         case .mainSubject:
-            return "Ana Özne"
+            return "Ana özne"
         case .mainVerb:
-            return "Ana Yüklem"
+            return "Ana yüklem"
         case .conjunction:
             return "Bağlaç & Kutup"
         case .nonEssentialClause:
-            return "Yan Cümlecik / İki Virgül Arası"
+            return "Yan cümlecik (iki virgül arası)"
         case .prepositionTrigger:
-            return "Zorunlu Edat Kalıbı"
+            return "Edat kalıbı"
         case .standard:
-            return "Tamamlayıcı Öğe"
+            return "Tamamlayıcı öğe"
         }
     }
 
@@ -58,8 +58,8 @@ public enum ConjunctionDirection: String, Codable, Equatable, Sendable {
 
     public var descriptionTr: String {
         switch self {
-        case .contrast: return "Zıtlık / Yön Değiştirici (⇄)"
-        case .parallel: return "Paralel / Neden-Sonuç Akışı (⇉)"
+        case .contrast: return "Zıtlık, yön değiştirir (⇄)"
+        case .parallel: return "Paralel ya da neden-sonuç (⇉)"
         }
     }
 }

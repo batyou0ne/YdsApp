@@ -19,7 +19,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Immune to", "Reluctant to", "Indifferent to"],
             examExampleSentenceEn: "Immunocompromised patients are highly susceptible TO opportunistic respiratory infections.",
             examExampleSentenceTr: "Bağışıklığı baskılanmış hastalar fırsatçı solunum yolu enfeksiyonlarına karşı oldukça savunmasızdır.",
-            examTipTr: "Boşluktan sonra 'to + hastalık/enfeksiyon' görürsen şıklarda ilk arayacağın üçlü: Susceptible TO = Vulnerable TO = Prone TO!"
+            examTipTr: "Boşluktan sonra 'to + hastalık/enfeksiyon' görürsen şıklarda ilk arayacağın üçlü: Susceptible TO = Vulnerable TO = Prone TO."
         ),
         Vocab3DCard(
             id: "v3d-health-2",
@@ -79,7 +79,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Susceptible to", "Prone to", "Subject to"],
             examExampleSentenceEn: "Memory T-cells render the host virtually immune TO subsequent viral reinfection.",
             examExampleSentenceTr: "Bellek T-hücreleri, konağı sonraki viral yeniden enfeksiyonlara karşı neredeyse bağışık hale getirir.",
-            examTipTr: "Dikkat! Türkçede '-e karşı bağışık' dediğimiz için 'against' şıkkı büyük tuzaktır; İngilizcede 'immune TO' veya 'resistant TO' kullanılır!"
+            examTipTr: "Dikkat. Türkçede '-e karşı bağışık' dediğimiz için 'against' şıkkı büyük tuzaktır; İngilizcede 'immune TO' veya 'resistant TO' kullanılır."
         ),
         Vocab3DCard(
             id: "v3d-health-6",
@@ -94,7 +94,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Provide with", "Endow with", "Supplement with"],
             examExampleSentenceEn: "Ischemic stroke occurs when a cerebral artery blockage deprives neural tissue OF oxygen.",
             examExampleSentenceTr: "İskemik inme, beyin arterindeki bir tıkanıklığın sinir dokusunu oksijenden mahrum bırakmasıyla ortaya çıkar.",
-            examTipTr: "TÜRKÇE TUZAĞI: '-den mahrum bırakmak' diye çevrildiği için herkes 'FROM' seçer ama doğru edat her zaman 'Deprive OF'tur!"
+            examTipTr: "TÜRKÇE TUZAĞI: '-den mahrum bırakmak' diye çevrildiği için herkes 'FROM' seçer ama doğru edat her zaman 'Deprive OF'tur."
         ),
         Vocab3DCard(
             id: "v3d-health-7",
@@ -109,7 +109,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Alleviate", "Mitigate", "Ameliorate"],
             examExampleSentenceEn: "Asthmatic airway constriction is frequently exacerbated BY cold air and urban pollutants.",
             examExampleSentenceTr: "Astıma bağlı solunum yolu daralması soğuk hava ve kentsel kirleticiler tarafından sıkça şiddetlendirilir.",
-            examTipTr: "Cümlede 'Exacerbate / Aggravate' gördüğün anda o cümleye (-) eksi kutup damgasını vur!"
+            examTipTr: "Cümlede 'Exacerbate / Aggravate' gördüğün anda o cümleye (-) eksi kutup damgasını vur."
         ),
         Vocab3DCard(
             id: "v3d-health-8",
@@ -139,7 +139,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Lead to", "Result in", "Give rise to"],
             examExampleSentenceEn: "Nearly 30 percent of autoimmune flare-ups stem FROM chronic psychological stress.",
             examExampleSentenceTr: "Otoimmün alevlenmelerin yaklaşık yüzde 30'u kronik psikolojik stresten kaynaklanmaktadır.",
-            examTipTr: "'Stem FROM / Result FROM' (-den kaynaklanmak: Önce Sonuç, Sonra Neden) ile 'Result IN / Lead TO' (-e yol açmak: Önce Neden, Sonra Sonuç) farkına dikkat!"
+            examTipTr: "'Stem FROM / Result FROM' (-den kaynaklanmak: Önce Sonuç, Sonra Neden) ile 'Result IN / Lead TO' (-e yol açmak: Önce Neden, Sonra Sonuç) farkına dikkat."
         ),
         Vocab3DCard(
             id: "v3d-health-10",
@@ -154,7 +154,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Deviate from", "Abstain from", "Object to"],
             examExampleSentenceEn: "Long-term remission requires that hypertension patients strictly adhere TO their medication regimen.",
             examExampleSentenceTr: "Uzun süreli iyileşme, hipertansiyon hastalarının ilaç rejimlerine sıkı sıkıya uymasını gerektirir.",
-            examTipTr: "Kurala/tedaviye uymak dörtlüsü: Adhere TO = Conform TO = Comply WITH = Abide BY!"
+            examTipTr: "Kurala/tedaviye uymak dörtlüsü: Adhere TO = Conform TO = Comply WITH = Abide BY."
         ),
         Vocab3DCard(
             id: "v3d-health-11",
@@ -218,7 +218,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Eliminate", "Disregard", "Rule out"],
             examExampleSentenceEn: "Dark matter is estimated to account FOR approximately 85 percent of total cosmic mass.",
             examExampleSentenceTr: "Karanlık maddenin toplam kozmik kütlenin yaklaşık yüzde 85'ini oluşturduğu tahmin edilmektedir.",
-            examTipTr: "Boşluktan sonra '% (percent), majority, bulk, quarter' varsa cevap '%99' 'account FOR'dur!"
+            examTipTr: "Boşluktan sonra '% (percent), majority, bulk, quarter' varsa cevap '%99' 'account FOR'dur."
         ),
         Vocab3DCard(
             id: "v3d-natural-3",
@@ -233,7 +233,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Isolate from", "Preserve from", "Diverge from"],
             examExampleSentenceEn: "Photovoltaic cells directly convert solar radiation INTO electrical current via semiconductors.",
             examExampleSentenceTr: "Fotovoltaik hücreler, yarı iletkenler aracılığıyla güneş radyasyonunu doğrudan elektrik akımına dönüştürür.",
-            examTipTr: "Dönüşüm fiilleri ('convert, transform, turn') sonuç ürünü gösterirken her zaman 'INTO' edatı alır!"
+            examTipTr: "Dönüşüm fiilleri ('convert, transform, turn') sonuç ürünü gösterirken her zaman 'INTO' edatı alır."
         ),
         Vocab3DCard(
             id: "v3d-natural-4",
@@ -248,7 +248,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Facilitate", "Accelerate", "Catalyze"],
             examExampleSentenceEn: "Signal transmission across deep-space probes is often impeded BY solar electromagnetic storms.",
             examExampleSentenceTr: "Derin uzay sondaları arasındaki sinyal iletimi sıklıkla güneş elektromanyetik fırtınaları tarafından engellenir.",
-            examTipTr: "Engellemek dörtlüsü: Impede = Hinder = Hamper = Obstruct. Zıttı: Facilitate (kolaylaştırmak)!"
+            examTipTr: "Engellemek dörtlüsü: Impede = Hinder = Hamper = Obstruct. Zıttı: Facilitate (kolaylaştırmak)."
         ),
         Vocab3DCard(
             id: "v3d-natural-5",
@@ -278,7 +278,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Squander", "Deplete", "Contaminate"],
             examExampleSentenceEn: "Geothermal plants harness subterranean thermal energy FOR zero-emission electricity generation.",
             examExampleSentenceTr: "Jeotermal santraller, sıfır emisyonlu elektrik üretimi için yeraltı ısı enerjisinden yararlanır.",
-            examTipTr: "YÖKDİL Fen'de 'solar, wind, tidal, geothermal energy' kelimeleriyle en çok eşleşen fiil 'Harness'tir!"
+            examTipTr: "YÖKDİL Fen'de 'solar, wind, tidal, geothermal energy' kelimeleriyle en çok eşleşen fiil 'Harness'tir."
         ),
         Vocab3DCard(
             id: "v3d-natural-7",
@@ -323,7 +323,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Repel from", "Diverge from", "Recede from"],
             examExampleSentenceEn: "When continental tectonic plates collide WITH one another, massive mountain ranges are uplifted.",
             examExampleSentenceTr: "Kıtasal tektonik plakalar birbiriyle çarpıştığında devasa sıradağlar yükselir.",
-            examTipTr: "Fizik (parçacık hızlandırıcı), astronomi (asteroit) ve jeoloji (deprem/plaka) sorularında 'collide WITH' bankodur!"
+            examTipTr: "Fizik (parçacık hızlandırıcı), astronomi (asteroit) ve jeoloji (deprem/plaka) sorularında 'collide WITH' bankodur."
         ),
         Vocab3DCard(
             id: "v3d-natural-10",
@@ -353,7 +353,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Combine with", "Extract from", "Separate from"],
             examExampleSentenceEn: "Aerospace engineers are substituting lightweight carbon-fiber composites FOR conventional aluminum alloys.",
             examExampleSentenceTr: "Havacılık mühendisleri, geleneksel alüminyum alaşımların yerine hafif karbon fiber kompozitleri koymaktadır.",
-            examTipTr: "ALTIN FARK: 'Substitute A FOR B' (B'nin yerine A'yı koymak -> FOR alır) ama 'Replace B WITH A' (WITH alır)!"
+            examTipTr: "ALTIN FARK: 'Substitute A FOR B' (B'nin yerine A'yı koymak -> FOR alır) ama 'Replace B WITH A' (WITH alır)."
         ),
         Vocab3DCard(
             id: "v3d-natural-12",
@@ -368,7 +368,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Independent of", "Irrelevant to", "Disproportionate"],
             examExampleSentenceEn: "According to Hooke's law, the extension of an elastic spring is directly proportional TO the applied force.",
             examExampleSentenceTr: "Hooke yasasına göre, esnek bir yayın uzaması uygulanan kuvvetle doğru orantılıdır.",
-            examTipTr: "Türkçede 'ile orantılı' dendiği için 'WITH' şıkkı tuzaktır! İngilizcede her zaman 'proportional TO' kullanılır."
+            examTipTr: "Türkçede 'ile orantılı' dendiği için 'WITH' şıkkı tuzaktır. İngilizcede her zaman 'proportional TO' kullanılır."
         )
     ]
 
@@ -402,7 +402,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Bolster", "Reinforce", "Consolidate"],
             examExampleSentenceEn: "Public trust in democratic institutions is severely undermined BY rampant disinformation campaigns.",
             examExampleSentenceTr: "Demokratik kurumlara olan kamu güveni, yaygın dezenformasyon kampanyaları tarafından ciddi şekilde sarsılmaktadır.",
-            examTipTr: "Sosyal Bilimler sınavlarının 1 numaralı fiili! 'Undermine / Erode' (zayıflatmak -) <-> Zıttı: 'Bolster / Reinforce' (güçlendirmek +)."
+            examTipTr: "Sosyal Bilimler sınavlarının 1 numaralı fiili. 'Undermine / Erode' (zayıflatmak -) <-> Zıttı: 'Bolster / Reinforce' (güçlendirmek +)."
         ),
         Vocab3DCard(
             id: "v3d-social-3",
@@ -417,7 +417,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Stem from", "Originate in", "Refrain from"],
             examExampleSentenceEn: "Decades of diplomatic tension across Europe eventually culminated IN the outbreak of the First World War.",
             examExampleSentenceTr: "Avrupa genelinde on yıllar süren diplomatik gerilim sonunda Birinci Dünya Savaşı'nın patlak vermesiyle sonuçlandı.",
-            examTipTr: "'Culminate IN' her zaman 'IN' edatı alır ve uzun bir sürecin ulaştığı nihai sonucu gösterir!"
+            examTipTr: "'Culminate IN' her zaman 'IN' edatı alır ve uzun bir sürecin ulaştığı nihai sonucu gösterir."
         ),
         Vocab3DCard(
             id: "v3d-social-4",
@@ -432,7 +432,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Extrinsic to", "Alien to", "Superficial"],
             examExampleSentenceEn: "Philosophers have long debated the contradictions inherent IN utilitarian ethical frameworks.",
             examExampleSentenceTr: "Filozoflar, faydacı etik çerçevelerin doğasında var olan çelişkileri uzun süredir tartışmaktadır.",
-            examTipTr: "EDAT FARKI: 'Inherent IN' (IN alır) ama eş anlamlısı 'Intrinsic TO' (TO alır)!"
+            examTipTr: "EDAT FARKI: 'Inherent IN' (IN alır) ama eş anlamlısı 'Intrinsic TO' (TO alır)."
         ),
         Vocab3DCard(
             id: "v3d-social-5",
@@ -462,7 +462,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Refute", "Reject", "Repudiate"],
             examExampleSentenceEn: "Enlightenment thinkers subscribed TO the belief that human reason could reform societal institutions.",
             examExampleSentenceTr: "Aydınlanma düşünürleri, insan aklının toplumsal kurumları ıslah edebileceği inancını benimsemişti.",
-            examTipTr: "AKADEMİK ANLAM TUZAĞI: YDS'de 'subscribe to a theory/view' asla 'abone olmak' değildir; 'bir görüşü benimsemek/kabul etmek' demektir!"
+            examTipTr: "AKADEMİK ANLAM TUZAĞI: YDS'de 'subscribe to a theory/view' asla 'abone olmak' değildir; 'bir görüşü benimsemek/kabul etmek' demektir."
         ),
         Vocab3DCard(
             id: "v3d-social-7",
@@ -522,7 +522,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Ignorance of", "Misconception about", "Disregard for"],
             examExampleSentenceEn: "Cuneiform clay tablets offer invaluable insight INTO the commercial networks of Bronze Age Anatolia.",
             examExampleSentenceTr: "Çivi yazılı kil tabletler, Tunç Çağı Anadolu'sunun ticaret ağlarına dair paha biçilmez bir kavrayış sunar.",
-            examTipTr: "YDS'nin en çok sorduğu isim+edat ikilisi: 'provide / offer / gain insight INTO' (...-ya ışık tutmak / derin kavrayış sağlamak)!"
+            examTipTr: "YDS'nin en çok sorduğu isim+edat ikilisi: 'provide / offer / gain insight INTO' (...-ya ışık tutmak / derin kavrayış sağlamak)."
         ),
         Vocab3DCard(
             id: "v3d-social-11",
@@ -537,7 +537,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Detrimental to", "Hostile to", "Adverse to"],
             examExampleSentenceEn: "Political stability and transparent property laws are highly conducive TO foreign direct investment.",
             examExampleSentenceTr: "Siyasi istikrar ve şeffaf mülkiyet yasaları, doğrudan yabancı yatırım için son derece elverişlidir.",
-            examTipTr: "'Conducive TO' (+ elverişli) <-> Zıttı: 'Detrimental TO' (- zararlı). İkisi de 'TO' alır!"
+            examTipTr: "'Conducive TO' (+ elverişli) <-> Zıttı: 'Detrimental TO' (- zararlı). İkisi de 'TO' alır."
         ),
         Vocab3DCard(
             id: "v3d-social-12",
@@ -552,7 +552,7 @@ public enum Vocab3DSeedData {
             twinDistractors: ["Conflate with", "Confuse with", "Merge with"],
             examExampleSentenceEn: "Sociologists carefully distinguish cultural assimilation FROM pluralistic integration.",
             examExampleSentenceTr: "Sosyologlar, kültürel asimilasyonu çoğulcu entegrasyondan titizlikle ayırt eder.",
-            examTipTr: "'Distinguish / Differentiate A FROM B' veya 'BETWEEN A and B'. Zıttı: 'Conflate A WITH B' (ikisini birbirine karıştırmak)!"
+            examTipTr: "'Distinguish / Differentiate A FROM B' veya 'BETWEEN A and B'. Zıttı: 'Conflate A WITH B' (ikisini birbirine karıştırmak)."
         )
     ]
 }

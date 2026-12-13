@@ -36,7 +36,7 @@ public enum LessonCategoryType: String, Codable, CaseIterable, Equatable, Sendab
         case .translation:
             return "Çeviri"
         case .clozeTest:
-            return "Cloze Test"
+            return "Cloze test"
         case .dialogue:
             return "Diyalog"
         }
@@ -85,7 +85,7 @@ public struct LessonItem: Codable, Identifiable, Equatable, Sendable {
         durationMinutes: Int = 25,
         questionCount: Int = 20,
         instructorName: String = "Akademik Sınav Enstitüsü",
-        instructorSubtitle: String = "Resmî İçerik • ÖSYM Müfredatı",
+        instructorSubtitle: String = "Resmî İçerik · ÖSYM Müfredatı",
         isFollowingInstructor: Bool = true,
         summaryTr: String,
         examTipsTr: [String],

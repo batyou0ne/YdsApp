@@ -165,40 +165,12 @@ public struct DashboardScreen: View {
             Text("Alan kitapçığı")
                 .font(AppTheme.Typography.caption)
                 .foregroundStyle(AppTheme.textSecondary)
-            HStack(spacing: 4) {
-                ForEach(AcademicTrack.yokdilTracks, id: \.self) { track in
-                    let isSelected = state.profile.academicTrack == track
-                    let isLocked = !isSelected && !state.profile.subscriptionTier.isPro
-                    Button {
-                        viewModel.onEvent(.selectAcademicTrackFilter(track))
-                    } label: {
-                        HStack(spacing: 4) {
-                            Text(track.shortTitleTr)
-                                .font(AppTheme.Typography.label)
-                            if isLocked {
-                                Image(systemName: "lock")
-                                    .font(.system(size: 11))
-                            }
-                        }
-                        .foregroundStyle(isSelected ? AppTheme.textPrimary : AppTheme.textSecondary)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 32)
-                        .background(
-                            RoundedRectangle(cornerRadius: 8)
-                                .fill(isSelected ? AppTheme.Colors.surface : Color.clear)
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 8)
-                                .stroke(isSelected ? AppTheme.borderSubtle : Color.clear, lineWidth: 1)
-                        )
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(isSelected ? .isSelected : [])
-                }
+            TrackSegmentedControl(
+                selected: state.profile.academicTrack,
+                isPro: state.profile.subscriptionTier.isPro
+            ) { track in
+                viewModel.onEvent(.selectAcademicTrackFilter(track))
             }
-            .padding(4)
-            .background(AppTheme.Colors.muted)
-            .clipShape(RoundedRectangle(cornerRadius: 12))
         }
     }
 

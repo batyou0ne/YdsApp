@@ -20,7 +20,7 @@ public struct XRayTokenFlowView: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 16) {
             if isXRayActive {
                 roleLegendBar
                     .transition(.opacity.combined(with: .move(edge: .top)))
@@ -38,8 +38,8 @@ public struct XRayTokenFlowView: View {
                     .transition(.opacity)
             }
         }
-        .animation(.spring(response: 0.45, dampingFraction: 0.8), value: isXRayActive)
-        .animation(.spring(response: 0.45, dampingFraction: 0.8), value: selectedSegmentId)
+        .animation(AppTheme.standardAnimation, value: isXRayActive)
+        .animation(AppTheme.standardAnimation, value: selectedSegmentId)
     }
 
     // MARK: - Plain Reading Mode (isXRayActive == false)
@@ -53,10 +53,10 @@ public struct XRayTokenFlowView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             HStack(spacing: 6) {
-                Image(systemName: "hand.tap.fill")
+                Image(systemName: "hand.tap")
                     .font(.caption)
                     .foregroundStyle(AppTheme.cyanMainSubject)
-                Text("Ana Özne, Ana Yüklem, Bağlaç Kutupları ve [Yan Cümlecikleri] görmek için 'Röntgeni Aç' butonuna dokun.")
+                Text("Özneyi, ana yüklemi, bağlaçları ve yan cümlecikleri görmek için röntgeni aç")
                     .font(.caption)
                     .foregroundStyle(AppTheme.textSecondary)
             }
@@ -82,10 +82,10 @@ public struct XRayTokenFlowView: View {
                     roleBadge(for: segment)
 
                     if let direction = segment.conjunctionDirection {
-                        Text("\(direction.iconSymbol) \(direction == .contrast ? "ZITLIK" : "PARALEL")")
-                            .font(.system(size: 10, weight: .heavy))
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 3)
+                        Text("\(direction.iconSymbol) \(direction == .contrast ? "Zıtlık" : "Paralel")")
+                            .font(.system(size: 10, weight: .medium))
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
                             .background(AppTheme.coralConjunction.opacity(0.24))
                             .foregroundStyle(AppTheme.coralConjunction)
                             .clipShape(Capsule())
@@ -98,12 +98,12 @@ public struct XRayTokenFlowView: View {
                     Spacer()
 
                     if segment.examLogicTipTr != nil {
-                        HStack(spacing: 3) {
-                            Image(systemName: isSelected ? "lightbulb.fill" : "lightbulb")
+                        HStack(spacing: 4) {
+                            Image(systemName: isSelected ? "lightbulb" : "lightbulb")
                             Text(isSelected ? "İpucu Açık" : "İpucunu Gör")
                         }
-                        .font(.system(size: 10, weight: .bold))
-                        .foregroundStyle(isSelected ? AppTheme.emeraldSuccess : AppTheme.textSecondary)
+                        .font(.system(size: 10, weight: .medium))
+                        .foregroundStyle(isSelected ? AppTheme.textPrimary : AppTheme.textSecondary)
                     }
                 }
 
@@ -118,13 +118,13 @@ public struct XRayTokenFlowView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(segmentBackgroundColor(for: segment.role, isSelected: isSelected))
             .overlay(
-                RoundedRectangle(cornerRadius: 14)
+                RoundedRectangle(cornerRadius: 12)
                     .stroke(
                         isSelected ? roleColor : roleColor.opacity(isNonEssential ? 0.20 : 0.45),
                         lineWidth: isSelected ? 2.0 : 1.0
                     )
             )
-            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .clipShape(RoundedRectangle(cornerRadius: 12))
             .opacity(isNonEssential ? 0.40 : 1.0)
         }
         .buttonStyle(.plain)
@@ -134,24 +134,24 @@ public struct XRayTokenFlowView: View {
         let badgeTitle: String
         switch segment.role {
         case .mainSubject:
-            badgeTitle = "ÖZNE"
+            badgeTitle = "Özne"
         case .mainVerb:
-            badgeTitle = "ANA YÜKLEM"
+            badgeTitle = "Ana yüklem"
         case .conjunction:
-            badgeTitle = "BAĞLAÇ"
+            badgeTitle = "Bağlaç"
         case .nonEssentialClause:
-            badgeTitle = "[YAN CÜMLECİK / ATLA]"
+            badgeTitle = "Yan cümlecik · atla"
         case .prepositionTrigger:
-            badgeTitle = "ZORUNLU EDAT KALIBI"
+            badgeTitle = "Edat kalıbı"
         case .standard:
-            badgeTitle = "TAMAMLAYICI"
+            badgeTitle = "Tamamlayıcı"
         }
 
         let color = AppTheme.roleColor(for: segment.role)
         return Text(badgeTitle)
-            .font(.system(size: 10, weight: .heavy))
+            .font(.system(size: 10, weight: .medium))
             .padding(.horizontal, 8)
-            .padding(.vertical, 3)
+            .padding(.vertical, 4)
             .background(color.opacity(0.22))
             .foregroundStyle(color)
             .clipShape(Capsule())
@@ -169,9 +169,9 @@ public struct XRayTokenFlowView: View {
         }
 
         return Text("KUTUP: \(polarity.symbol)")
-            .font(.system(size: 10, weight: .heavy))
-            .padding(.horizontal, 7)
-            .padding(.vertical, 3)
+            .font(.system(size: 10, weight: .medium))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
             .background(color.opacity(0.20))
             .foregroundStyle(color)
             .clipShape(Capsule())
@@ -180,22 +180,22 @@ public struct XRayTokenFlowView: View {
     private var roleLegendBar: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                legendChip(title: "ÖZNE", color: AppTheme.cyanMainSubject)
-                legendChip(title: "ANA YÜKLEM", color: AppTheme.amberMainVerb)
-                legendChip(title: "BAĞLAÇ (⇄/⇉)", color: AppTheme.coralConjunction)
-                legendChip(title: "EDAT KALIBI", color: AppTheme.purplePreposition)
-                legendChip(title: "[YAN CÜMLECİK %40]", color: AppTheme.textSecondary)
+                legendChip(title: "Özne", color: AppTheme.cyanMainSubject)
+                legendChip(title: "Ana yüklem", color: AppTheme.amberMainVerb)
+                legendChip(title: "Bağlaç ⇄ ⇉", color: AppTheme.coralConjunction)
+                legendChip(title: "Edat kalıbı", color: AppTheme.purplePreposition)
+                legendChip(title: "Yan cümlecik", color: AppTheme.textSecondary)
             }
         }
     }
 
     private func legendChip(title: String, color: Color) -> some View {
-        HStack(spacing: 5) {
+        HStack(spacing: 4) {
             Circle()
                 .fill(color)
                 .frame(width: 7, height: 7)
             Text(title)
-                .font(.system(size: 10, weight: .bold))
+                .font(.system(size: 10, weight: .medium))
                 .foregroundStyle(color)
         }
         .padding(.horizontal, 8)
@@ -207,7 +207,7 @@ public struct XRayTokenFlowView: View {
     private func segmentFontWeight(for role: SegmentRole) -> Font.Weight {
         switch role {
         case .mainSubject, .mainVerb, .conjunction, .prepositionTrigger:
-            return .bold
+            return .semibold
         case .nonEssentialClause, .standard:
             return .regular
         }

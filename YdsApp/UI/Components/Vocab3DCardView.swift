@@ -15,7 +15,7 @@ public struct Vocab3DCardView: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: 20) {
             masteryDimensionRingsHeader
 
             headwordAndMandatoryPrepositionBanner
@@ -30,16 +30,16 @@ public struct Vocab3DCardView: View {
 
             examTipCard
         }
-        .padding(18)
+        .padding(20)
         .background(AppTheme.surfaceCard)
         .overlay(
-            RoundedRectangle(cornerRadius: 22)
+            RoundedRectangle(cornerRadius: 16)
                 .stroke(
                     card.isFullyLearned ? AppTheme.emeraldSuccess.opacity(0.75) : AppTheme.borderSubtle,
                     lineWidth: card.isFullyLearned ? 2.0 : 1.0
                 )
         )
-        .clipShape(RoundedRectangle(cornerRadius: 22))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
     // MARK: - 1. 3D Mastery Rings / Badges Header
@@ -47,26 +47,26 @@ public struct Vocab3DCardView: View {
     private var masteryDimensionRingsHeader: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text(card.track.titleTr.uppercased())
-                    .font(.system(size: 10, weight: .heavy))
+                Text(card.track.titleTr)
+                    .font(.system(size: 10, weight: .medium))
                     .foregroundStyle(AppTheme.cyanMainSubject)
 
                 Spacer()
 
                 if card.isFullyLearned {
-                    HStack(spacing: 5) {
-                        Image(systemName: "checkmark.seal.fill")
-                        Text("TAM ÖĞRENİLDİ (3/3 BOYUT)")
+                    HStack(spacing: 4) {
+                        Image(systemName: "checkmark.seal")
+                        Text("Tam öğrenildi · 3/3 boyut")
                     }
-                    .font(.system(size: 10, weight: .heavy))
+                    .font(.system(size: 10, weight: .medium))
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
                     .background(AppTheme.emeraldSuccess.opacity(0.22))
                     .foregroundStyle(AppTheme.emeraldSuccess)
                     .clipShape(Capsule())
                 } else {
-                    Text("\(card.masteryProgress.masteredDimensionCount)/3 Boyut Doğrulandı")
-                        .font(.system(size: 10, weight: .bold))
+                    Text("\(card.masteryProgress.masteredDimensionCount)/3 boyut doğrulandı")
+                        .font(.system(size: 10, weight: .medium))
                         .padding(.horizontal, 10)
                         .padding(.vertical, 4)
                         .background(AppTheme.amberMainVerb.opacity(0.18))
@@ -84,14 +84,14 @@ public struct Vocab3DCardView: View {
                 )
 
                 dimensionStatusBadge(
-                    title: "2. Edat (\(card.mandatoryPreposition.uppercased()))",
+                    title: "2. Edat (\(card.mandatoryPreposition.lowercased()))",
                     isMastered: card.masteryProgress.isPrepositionMastered,
                     accentColor: AppTheme.purplePreposition,
                     dimension: .preposition
                 )
 
                 dimensionStatusBadge(
-                    title: "3. YÖKDİL İkizi",
+                    title: "3. Eş anlam",
                     isMastered: card.masteryProgress.isSynonymMastered,
                     accentColor: AppTheme.amberMainVerb,
                     dimension: .synonym
@@ -111,16 +111,16 @@ public struct Vocab3DCardView: View {
         } label: {
             HStack(spacing: 4) {
                 Image(systemName: isMastered ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 11, weight: .bold))
+                    .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(isMastered ? AppTheme.emeraldSuccess : accentColor)
 
                 Text(title)
-                    .font(.system(size: 10, weight: .bold))
+                    .font(.system(size: 10, weight: .medium))
                     .foregroundStyle(isMastered ? AppTheme.emeraldSuccess : AppTheme.textPrimary)
                     .lineLimit(1)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 7)
+            .padding(.vertical, 8)
             .padding(.horizontal, 6)
             .background(
                 (isMastered ? AppTheme.emeraldSuccess : accentColor)
@@ -143,13 +143,13 @@ public struct Vocab3DCardView: View {
     private var headwordAndMandatoryPrepositionBanner: some View {
         HStack(alignment: .center, spacing: 10) {
             Text(card.headword)
-                .font(.system(size: 28, weight: .heavy, design: .rounded))
+                .font(.system(size: 28, weight: .regular, design: .serif).monospacedDigit())
                 .foregroundStyle(AppTheme.textPrimary)
 
-            Text(card.mandatoryPreposition.uppercased())
-                .font(.system(size: 18, weight: .black, design: .rounded))
+            Text(card.mandatoryPreposition.lowercased())
+                .font(.system(size: 18, weight: .medium))
                 .padding(.horizontal, 12)
-                .padding(.vertical, 5)
+                .padding(.vertical, 4)
                 .background(AppTheme.purplePreposition.opacity(0.26))
                 .foregroundStyle(AppTheme.purplePreposition)
                 .overlay(
@@ -160,15 +160,15 @@ public struct Vocab3DCardView: View {
 
             Spacer()
 
-            Text(card.partOfSpeech.uppercased())
-                .font(.caption2.weight(.heavy))
+            Text(card.partOfSpeech)
+                .font(.caption2.weight(.medium))
                 .padding(.horizontal, 8)
                 .padding(.vertical, 4)
                 .background(AppTheme.surfaceElevated)
                 .foregroundStyle(AppTheme.textSecondary)
                 .clipShape(Capsule())
         }
-        .padding(14)
+        .padding(16)
         .background(AppTheme.backgroundDark.opacity(0.65))
         .clipShape(RoundedRectangle(cornerRadius: 16))
     }
@@ -178,29 +178,29 @@ public struct Vocab3DCardView: View {
     private var dimensionOneMeaningCard: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text("1. BOYUT • AKADEMİK TÜRKÇE ANLAM")
-                    .font(.system(size: 10, weight: .heavy))
+                Text("1. boyut · akademik anlam")
+                    .font(.system(size: 10, weight: .medium))
                     .foregroundStyle(AppTheme.cyanMainSubject)
                 Spacer()
                 if card.masteryProgress.isMeaningMastered {
-                    Text("Doğrulandı ✓")
-                        .font(.system(size: 10, weight: .bold))
+                    Text("Doğrulandı")
+                        .font(.system(size: 10, weight: .medium))
                         .foregroundStyle(AppTheme.emeraldSuccess)
                 }
             }
 
             Text(card.academicMeaningTr)
-                .font(.subheadline.weight(.bold))
+                .font(.subheadline.weight(.medium))
                 .foregroundStyle(AppTheme.textPrimary)
         }
-        .padding(14)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(AppTheme.cyanMainSubject.opacity(0.10))
         .overlay(
-            RoundedRectangle(cornerRadius: 14)
+            RoundedRectangle(cornerRadius: 12)
                 .stroke(AppTheme.cyanMainSubject.opacity(0.35), lineWidth: 1)
         )
-        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
     // MARK: - 4. Dimension 2: Mandatory Preposition Trigger
@@ -208,31 +208,31 @@ public struct Vocab3DCardView: View {
     private var dimensionTwoPrepositionCard: some View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
-                Text("2. BOYUT • ZORUNLU EDAT KALIBI")
-                    .font(.system(size: 10, weight: .heavy))
+                Text("2. boyut · edat kalıbı")
+                    .font(.system(size: 10, weight: .medium))
                     .foregroundStyle(AppTheme.purplePreposition)
-                Text("Sınavda boşluktan hemen sonra '\(card.mandatoryPreposition.uppercased())' edatı aranır.")
+                Text("Sınavda boşluktan hemen sonra '\(card.mandatoryPreposition.lowercased())' edatı aranır.")
                     .font(.caption)
                     .foregroundStyle(AppTheme.textSecondary)
             }
 
             Spacer()
 
-            Text("\(card.headword) + \(card.mandatoryPreposition.uppercased())")
-                .font(.caption.weight(.heavy))
+            Text("\(card.headword) + \(card.mandatoryPreposition.lowercased())")
+                .font(.caption.weight(.medium))
                 .padding(.horizontal, 10)
                 .padding(.vertical, 6)
                 .background(AppTheme.purplePreposition.opacity(0.22))
                 .foregroundStyle(AppTheme.purplePreposition)
                 .clipShape(Capsule())
         }
-        .padding(14)
+        .padding(16)
         .background(AppTheme.purplePreposition.opacity(0.10))
         .overlay(
-            RoundedRectangle(cornerRadius: 14)
+            RoundedRectangle(cornerRadius: 12)
                 .stroke(AppTheme.purplePreposition.opacity(0.35), lineWidth: 1)
         )
-        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
     // MARK: - 5. Dimension 3: YDS Twins (Synonyms)
@@ -240,13 +240,13 @@ public struct Vocab3DCardView: View {
     private var dimensionThreeTwinsCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("3. BOYUT • YÖKDİL İKİZLERİ (EŞ ANLAM & PARAGRAF EŞLEŞTİRME)")
-                    .font(.system(size: 10, weight: .heavy))
+                Text("3. boyut · eş anlam")
+                    .font(.system(size: 10, weight: .medium))
                     .foregroundStyle(AppTheme.amberMainVerb)
                 Spacer()
                 if card.masteryProgress.isSynonymMastered {
-                    Text("Doğrulandı ✓")
-                        .font(.system(size: 10, weight: .bold))
+                    Text("Doğrulandı")
+                        .font(.system(size: 10, weight: .medium))
                         .foregroundStyle(AppTheme.emeraldSuccess)
                 }
             }
@@ -255,10 +255,10 @@ public struct Vocab3DCardView: View {
                 HStack(spacing: 8) {
                     ForEach(card.ydsTwins, id: \.self) { twin in
                         HStack(spacing: 4) {
-                            Image(systemName: "equal.circle.fill")
+                            Image(systemName: "equal.circle")
                                 .font(.caption2)
                             Text(twin)
-                                .font(.caption.weight(.heavy))
+                                .font(.caption.weight(.medium))
                         }
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
@@ -273,25 +273,25 @@ public struct Vocab3DCardView: View {
                 }
             }
         }
-        .padding(14)
+        .padding(16)
         .background(AppTheme.amberMainVerb.opacity(0.10))
         .overlay(
-            RoundedRectangle(cornerRadius: 14)
+            RoundedRectangle(cornerRadius: 12)
                 .stroke(AppTheme.amberMainVerb.opacity(0.35), lineWidth: 1)
         )
-        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
     // MARK: - 6. Academic Sentence Example
 
     private var academicSentenceExampleCard: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("GERÇEK SINAV CÜMLESİ ÖRNEĞİ")
-                .font(.system(size: 10, weight: .heavy))
+            Text("Sınav cümlesi örneği")
+                .font(.system(size: 10, weight: .medium))
                 .foregroundStyle(AppTheme.textSecondary)
 
             Text(card.examExampleSentenceEn)
-                .font(.system(.subheadline, design: .serif).weight(.semibold))
+                .font(.system(.subheadline, design: .serif).weight(.medium))
                 .foregroundStyle(AppTheme.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -300,10 +300,10 @@ public struct Vocab3DCardView: View {
                 .foregroundStyle(AppTheme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(14)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(AppTheme.backgroundDark.opacity(0.55))
-        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
     // MARK: - 7. Exam Shortcut Tip
@@ -314,9 +314,9 @@ public struct Vocab3DCardView: View {
                 .font(.subheadline)
                 .foregroundStyle(AppTheme.emeraldSuccess)
 
-            VStack(alignment: .leading, spacing: 3) {
-                Text("SINAV TUZAĞI & KISAYOL KOÇU")
-                    .font(.system(size: 10, weight: .heavy))
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Sınav tuzağı ve kısayol")
+                    .font(.system(size: 10, weight: .medium))
                     .foregroundStyle(AppTheme.emeraldSuccess)
                 Text(card.examTipTr)
                     .font(.caption.weight(.medium))
@@ -324,13 +324,13 @@ public struct Vocab3DCardView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(14)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(AppTheme.emeraldSuccess.opacity(0.12))
         .overlay(
-            RoundedRectangle(cornerRadius: 14)
+            RoundedRectangle(cornerRadius: 12)
                 .stroke(AppTheme.emeraldSuccess.opacity(0.35), lineWidth: 1)
         )
-        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 }

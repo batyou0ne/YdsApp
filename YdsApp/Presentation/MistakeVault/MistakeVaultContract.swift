@@ -58,11 +58,10 @@ public struct MistakeVaultViewState: Equatable, Sendable {
 
     public var recoverableScorePointsText: String {
         if unresolvedCount == 0 {
-            return "Tebrikler! Kumbaradaki tüm sınav tuzaklarını çözdün ve puanlarını geri kazandın!"
+            return "Kumbarada açık hata kalmadı"
         }
         return String(
-            format: "Kumbaradaki %d Hatayı Kapatarak +%.2f Puan Geri Kazanabilirsin!",
-            unresolvedCount,
+            format: "Kapatırsan +%.2f puan geri gelir",
             totalRecoverablePoints
         )
     }

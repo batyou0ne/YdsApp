@@ -107,19 +107,19 @@ public final class Vocab3DViewModel: ObservableObject {
 
         switch dimension {
         case .meaning:
-            promptTitleTr = "1. Boyut: Akademik Anlam Doğrulaması"
+            promptTitleTr = "1. boyut · akademik anlam"
             promptStem = "'\(card.formattedWithPreposition)' akademik kelimesinin YÖKDİL karşılığı nedir?"
             correctOption = card.academicMeaningTr
             distractors = card.meaningDistractorsTr
 
         case .preposition:
-            promptTitleTr = "2. Boyut: Zorunlu Edat Doğrulaması"
+            promptTitleTr = "2. boyut · edat kalıbı"
             promptStem = "\(card.headword) ___ (Boşluğa gelmesi gereken zorunlu edat hangisidir?)"
             correctOption = card.mandatoryPreposition
             distractors = card.prepositionDistractors
 
         case .synonym:
-            promptTitleTr = "3. Boyut: YÖKDİL İkizi (Eş Anlam) Doğrulaması"
+            promptTitleTr = "3. boyut · eş anlam"
             promptStem = "'\(card.formattedWithPreposition)' paketinin yakın anlam ve paragraf sorularındaki YDS ikizi hangisidir?"
             correctOption = card.ydsTwins.first ?? card.formattedWithPreposition
             distractors = card.twinDistractors
@@ -370,7 +370,7 @@ public final class Vocab3DViewModel: ObservableObject {
         await userStudyRepository.saveUserProfile(updatedProfile)
         updateState(
             profile: updatedProfile,
-            lastEvaluationFeedbackTr: .some("Tebrikler! \(tier.displayNameTr) aktif edildi. Tüm YÖKDİL Sağlık, Fen ve Sosyal 3B Kelime paketleri açıldı!"),
+            lastEvaluationFeedbackTr: .some("\(tier.displayNameTr) etkin. Sağlık, Fen ve Sosyal kelime paketlerinin hepsi açık."),
             isPaywallPresented: false
         )
     }

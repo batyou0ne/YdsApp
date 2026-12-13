@@ -8,9 +8,9 @@ public enum Vocab3DInteractionMode: String, CaseIterable, Equatable, Sendable {
     public var titleTr: String {
         switch self {
         case .explore3DCard:
-            return "3B Öğrenme Kartı"
+            return "Kart"
         case .dimensionQuiz:
-            return "3 Boyutlu Ustalık Testi"
+            return "Üç boyut testi"
         }
     }
 
@@ -81,7 +81,7 @@ public struct Vocab3DViewState: Equatable, Sendable {
         lastEvaluationFeedbackTr: String? = nil,
         lastEarnedScoreDeltaText: String? = nil,
         isPaywallPresented: Bool = false,
-        paywallReasonTr: String = "YÖKDİL Sağlık, Fen ve Sosyal Bilimler 3 boyutlu kelime paketleri arasında sınırsız geçiş için YÖKDİL Pro'ya yükselt."
+        paywallReasonTr: String = "Sağlık, Fen ve Sosyal kelime paketlerinin hepsi Pro'da."
     ) {
         self.profile = profile
         self.selectedTrack = selectedTrack
@@ -109,17 +109,16 @@ public struct Vocab3DViewState: Equatable, Sendable {
 
     public var masterySummaryBannerTr: String {
         String(
-            format: "Tam Öğrenilen (3/3 Boyut): %d/%d Kelime • Tahmini Puan: %.2f",
+            format: "Tam öğrenilen %d/%d kelime",
             fullyLearnedCount,
-            cards.count,
-            profile.currentEstimatedScore
+            cards.count
         )
     }
 
     public var progressPositionText: String {
         let total = max(1, cards.count)
         let current = cards.isEmpty ? 0 : (currentIndex + 1)
-        return "Kelime \(current) / \(total) • \(selectedTrack.titleTr)"
+        return "Kelime \(current) / \(total) · \(selectedTrack.titleTr)"
     }
 
     public var canGoPrevious: Bool {

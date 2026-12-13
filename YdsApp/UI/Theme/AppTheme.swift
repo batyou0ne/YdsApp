@@ -145,11 +145,13 @@ public enum AppTheme {
     /// Kılçık çizgi: birincil metnin %8'i
     public static let borderSubtle = Colors.neutral900.opacity(0.08)
 
-    public static let emeraldSuccess = Colors.success
+    /// Eski "zümrüt" vurgu: artık tek vurgunun metin tonu (ikinci bir yeşil olmasın)
+    public static let emeraldSuccess = Colors.primary700
     public static let amberMainVerb = Colors.warning
     public static let coralConjunction = Colors.error
     public static let cyanMainSubject = Colors.primary700
-    public static let purplePreposition = Color(hex: "8A5CF5")
+    /// Edat kalıbı rengi: mürekkep mavisi (eski mor yerine)
+    public static let purplePreposition = Color(hex: "41628F")
     public static let proGold = Colors.primary500
 
     public static let textPrimary = Colors.neutral900

@@ -91,7 +91,7 @@ final class LivingScoreEngineTests: XCTestCase {
         XCTAssertEqual(outcomeAtCap.earnedDelta, 0.00, accuracy: 0.001)
         XCTAssertEqual(outcomeAtCap.updatedProfile.todayEarnedScoreDelta, 1.50, accuracy: 0.001)
         XCTAssertEqual(outcomeAtCap.updatedProfile.currentEstimatedScore, 50.10, accuracy: 0.001)
-        XCTAssertTrue(outcomeAtCap.explanation.headlineTr.contains("Tavan"))
+        XCTAssertTrue(outcomeAtCap.explanation.headlineTr.contains("sınırına"))
     }
 
     // MARK: - 3. Yanlış Cevap: Puan Sert Düşmez & Günde En Fazla -0.25 Düşüş
@@ -259,7 +259,7 @@ final class LivingScoreEngineTests: XCTestCase {
         XCTAssertEqual(outcome.earnedDelta, 12.00, accuracy: 0.001)
         XCTAssertEqual(outcome.scoreEvent.source, .checkIn)
         XCTAssertLessThanOrEqual(outcome.updatedProfile.scoreConfidenceMargin ?? 5.0, 2.0)
-        XCTAssertTrue(outcome.explanation.headlineTr.contains("Check-In"))
+        XCTAssertTrue(outcome.explanation.headlineTr.contains("check-in"))
     }
 
     // MARK: - 7. Yuvarlama (Çeyrek & Yirmide Bir)
@@ -339,13 +339,13 @@ final class LivingScoreEngineTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(reportCardDay4.estimatedTotalScore, 45.00)
     }
 
-    // MARK: - 10. Format Gösterimi "48.75 ➔ 49.15 (+0.40 puan)"
+    // MARK: - 10. Format Gösterimi "48.75 → 49.15 (+0.40 puan)"
     func testScoreTransitionDisplayFormat() {
         let formatted = CalculateEstimatedScoreUseCase.formatScoreTransition(
             before: 48.75,
             after: 49.15
         )
-        XCTAssertEqual(formatted, "48.75 ➔ 49.15 (+0.40 puan)")
+        XCTAssertEqual(formatted, "48.75 → 49.15 (+0.40 puan)")
 
         let event = ScoreEvent(
             source: .sprint,
@@ -353,7 +353,7 @@ final class LivingScoreEngineTests: XCTestCase {
             scoreBefore: 48.75,
             scoreAfter: 49.15
         )
-        XCTAssertEqual(event.transitionDisplayTr, "48.75 ➔ 49.15 (+0.40 puan)")
+        XCTAssertEqual(event.transitionDisplayTr, "48.75 → 49.15 (+0.40 puan)")
     }
 
     // MARK: - 11. Geriye Uyumlu JSON Decode

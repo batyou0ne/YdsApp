@@ -35,26 +35,26 @@ public enum SentenceXRaySeedData {
                     id: "xh1-s3",
                     text: "affecting millions of elderly individuals worldwide",
                     role: .nonEssentialClause,
-                    examLogicTipTr: "Sınav Kısayolu: İsimden hemen sonra gelen 'affecting...' (etkileyen) kısmı sadece 'disorders' kelimesini süslüyor. Çeviri sorularında süreyi korumak için bu kısmı ilk okumada atla!"
+                    examLogicTipTr: "Sınav Kısayolu: İsimden hemen sonra gelen 'affecting...' (etkileyen) kısmı sadece 'disorders' kelimesini süslüyor. Çeviri sorularında süreyi korumak için bu kısmı ilk okumada atla."
                 ),
                 SentenceSegment(
                     id: "xh1-s4",
                     text: "rarely manifest overt symptoms in their initial stages,",
                     role: .mainVerb,
-                    examLogicTipTr: "DİKKAT! 'rarely' (nadiren) kelimesi cümlede 'not' olmasa bile cümleyi OLUMSUZ (-) kutba çevirir!",
+                    examLogicTipTr: "DİKKAT. 'rarely' (nadiren) kelimesi cümlede 'not' olmasa bile cümleyi OLUMSUZ (-) kutba çevirir.",
                     segmentPolarity: .negative
                 ),
                 SentenceSegment(
                     id: "xh1-s5",
                     text: "newly developed biomarker assays",
                     role: .mainSubject,
-                    examLogicTipTr: "İşte virgülden sonraki gerçek ANA ÖZNE! Çeviri şıklarında özne olarak mutlaka 'yeni geliştirilen biyobelirteç testleri' aranmalı."
+                    examLogicTipTr: "İşte virgülden sonraki gerçek ANA ÖZNE. Çeviri şıklarında özne olarak mutlaka 'yeni geliştirilen biyobelirteç testleri' aranmalı."
                 ),
                 SentenceSegment(
                     id: "xh1-s6",
                     text: "can detect",
                     role: .mainVerb,
-                    examLogicTipTr: "ANA YÜKLEM! Türkçe çeviri şıklarında cümlenin en sonu mutlaka 'tespit edebilmektedir / saptayabilir' ile bitmek zorunda. Bitmeyen 3 şıkkı anında ele!",
+                    examLogicTipTr: "ANA YÜKLEM. Türkçe çeviri şıklarında cümlenin en sonu mutlaka 'tespit edebilmektedir / saptayabilir' ile bitmek zorunda. Bitmeyen 3 şıkkı anında ele.",
                     segmentPolarity: .positive
                 ),
                 SentenceSegment(
@@ -85,7 +85,7 @@ public enum SentenceXRaySeedData {
                     id: "xh2-s2",
                     text: "which is frequently attributed to prolonged antibiotic administration,",
                     role: .nonEssentialClause,
-                    examLogicTipTr: "İki virgül arası bilgi! Sınavda bu kısmı paranteze al ve üstünü çiz; ana özne doğrudan virgülden sonraki yükleme bağlanır."
+                    examLogicTipTr: "İki virgül arası bilgi. Sınavda bu kısmı paranteze al ve üstünü çiz; ana özne doğrudan virgülden sonraki yükleme bağlanır."
                 ),
                 SentenceSegment(
                     id: "xh2-s3",
@@ -111,7 +111,7 @@ public enum SentenceXRaySeedData {
                     id: "xh2-s6",
                     text: "patients become susceptible to",
                     role: .prepositionTrigger,
-                    examLogicTipTr: "ALTIN EDAT KALIBI: 'susceptible TO' = 'vulnerable TO' = 'prone TO' (-e karşı açık/savunmasız). Boşluktan sonra 'to' varsa gözün kapalı işaretle!"
+                    examLogicTipTr: "ALTIN EDAT KALIBI: 'susceptible TO' = 'vulnerable TO' = 'prone TO' (-e karşı açık/savunmasız). Boşluktan sonra 'to' varsa gözün kapalı işaretle."
                 ),
                 SentenceSegment(
                     id: "xh2-s7",
@@ -142,7 +142,7 @@ public enum SentenceXRaySeedData {
                     id: "xh3-s2",
                     text: "mRNA vaccine technology was initially engineered solely to contain infectious outbreaks,",
                     role: .nonEssentialClause,
-                    examLogicTipTr: "'initially' (başlangıçta) ve 'solely' (yalnızca) kelimeleri yan cümlede geçmişteki dar amacı gösterir; ana cümlede 'now' ile kapsam genişleyecek!"
+                    examLogicTipTr: "'initially' (başlangıçta) ve 'solely' (yalnızca) kelimeleri yan cümlede geçmişteki dar amacı gösterir; ana cümlede 'now' ile kapsam genişleyecek."
                 ),
                 SentenceSegment(
                     id: "xh3-s3",
@@ -154,7 +154,7 @@ public enum SentenceXRaySeedData {
                     id: "xh3-s4",
                     text: "are now adapting",
                     role: .mainVerb,
-                    examLogicTipTr: "ANA YÜKLEM: 'şimdi uyarlamaktadır'. Çeviri şıklarında yüklemi 'uyarlamaktadır' olmayan tüm şıkları saniyesinde ele!",
+                    examLogicTipTr: "ANA YÜKLEM: 'şimdi uyarlamaktadır'. Çeviri şıklarında yüklemi 'uyarlamaktadır' olmayan tüm şıkları saniyesinde ele.",
                     segmentPolarity: .positive
                 ),
                 SentenceSegment(
@@ -195,7 +195,7 @@ public enum SentenceXRaySeedData {
                     id: "xh4-s2",
                     text: "not only",
                     role: .conjunction,
-                    examLogicTipTr: "'not only ... but also' (yalnızca ... değil, aynı zamanda ...): Paralel bağlaçtır (⇉). Sol taraf eksi (-) ise sağ taraf da eksi (-) olmak zorundadır!",
+                    examLogicTipTr: "'not only ... but also' (yalnızca ... değil, aynı zamanda ...): Paralel bağlaçtır (⇉). Sol taraf eksi (-) ise sağ taraf da eksi (-) olmak zorundadır.",
                     conjunctionDirection: .parallel,
                     segmentPolarity: .negative
                 ),
@@ -203,7 +203,7 @@ public enum SentenceXRaySeedData {
                     id: "xh4-s3",
                     text: "compromises",
                     role: .mainVerb,
-                    examLogicTipTr: "YÖKDİL Sağlık Favori Fiili: 'compromise' sağlık metinlerinde 'uzlaşmak' DEĞİL, 'tehlikeye atmak / bozmak / zayıflatmak' demektir!",
+                    examLogicTipTr: "YÖKDİL Sağlık Favori Fiili: 'compromise' sağlık metinlerinde 'uzlaşmak' DEĞİL, 'tehlikeye atmak / bozmak / zayıflatmak' demektir.",
                     segmentPolarity: .negative
                 ),
                 SentenceSegment(
@@ -247,7 +247,7 @@ public enum SentenceXRaySeedData {
                     id: "xh5-s1",
                     text: "Since",
                     role: .conjunction,
-                    examLogicTipTr: "Cümle başındaki 'Since' yan cümlede Present Tense varsa '%99' '-dığı için / چونکه (Because/As)' anlamındadır! ('-den beri' olması için ana cümlede have/has V3 gerekir).",
+                    examLogicTipTr: "Cümle başındaki 'Since' yan cümlede Present Tense varsa '%99' '-dığı için / چونکه (Because/As)' anlamındadır. ('-den beri' olması için ana cümlede have/has V3 gerekir).",
                     conjunctionDirection: .parallel,
                     segmentPolarity: .positive
                 ),
@@ -255,7 +255,7 @@ public enum SentenceXRaySeedData {
                     id: "xh5-s2",
                     text: "the blood-brain barrier plays a pivotal role in shielding",
                     role: .prepositionTrigger,
-                    examLogicTipTr: "'play a pivotal role IN + V-ing' (... konusunda hayati rol oynamak) ve 'shield / protect FROM' (-den korumak) ikilisine dikkat!",
+                    examLogicTipTr: "'play a pivotal role IN + V-ing' (... konusunda hayati rol oynamak) ve 'shield / protect FROM' (-den korumak) ikilisine dikkat.",
                     segmentPolarity: .positive
                 ),
                 SentenceSegment(
@@ -298,7 +298,7 @@ public enum SentenceXRaySeedData {
                     id: "xh6-s1",
                     text: "No matter how",
                     role: .conjunction,
-                    examLogicTipTr: "'No matter how + Sıfat/Zarf' = 'However + Sıfat/Zarf' (Ne kadar ... olursa olsun). Hemen arkasından mutlaka bir sıfat ('potent') gelir!",
+                    examLogicTipTr: "'No matter how + Sıfat/Zarf' = 'However + Sıfat/Zarf' (Ne kadar ... olursa olsun). Hemen arkasından mutlaka bir sıfat ('potent') gelir.",
                     conjunctionDirection: .contrast,
                     segmentPolarity: .neutral
                 ),
@@ -312,7 +312,7 @@ public enum SentenceXRaySeedData {
                     id: "xh6-s3",
                     text: "a novel pharmacological compound",
                     role: .mainSubject,
-                    examLogicTipTr: "ANA ÖZNE: 'Yeni (novel) bir farmakolojik bileşik'. Sınavda 'novel' = 'yeni/özgün' demektir, 'roman' tuzağına düşme!"
+                    examLogicTipTr: "ANA ÖZNE: 'Yeni (novel) bir farmakolojik bileşik'. Sınavda 'novel' = 'yeni/özgün' demektir, 'roman' tuzağına düşme."
                 ),
                 SentenceSegment(
                     id: "xh6-s4",
@@ -325,7 +325,7 @@ public enum SentenceXRaySeedData {
                     id: "xh6-s5",
                     text: "statistically significant superiority over",
                     role: .prepositionTrigger,
-                    examLogicTipTr: "ALTIN EDAT: 'superiority OVER' / 'advantage OVER' (bir şeye kıyasla üstünlük/avantaj). 'to' veya 'than' ile karıştırma!"
+                    examLogicTipTr: "ALTIN EDAT: 'superiority OVER' / 'advantage OVER' (bir şeye kıyasla üstünlük/avantaj). 'to' veya 'than' ile karıştırma."
                 ),
                 SentenceSegment(
                     id: "xh6-s6",
@@ -351,7 +351,7 @@ public enum SentenceXRaySeedData {
                     id: "xn1-s1",
                     text: "Despite",
                     role: .conjunction,
-                    examLogicTipTr: "'Despite / In spite of' (-e rağmen): Zıtlık bağlacıdır (⇄) ve arkasından TAM CÜMLE DEĞİL, İsim Öbeği (Noun Phrase) alır!",
+                    examLogicTipTr: "'Despite / In spite of' (-e rağmen): Zıtlık bağlacıdır (⇄) ve arkasından TAM CÜMLE DEĞİL, İsim Öbeği (Noun Phrase) alır.",
                     conjunctionDirection: .contrast,
                     segmentPolarity: .positive
                 ),
@@ -365,7 +365,7 @@ public enum SentenceXRaySeedData {
                     id: "xn1-s3",
                     text: "the inadequacy of grid-scale battery storage infrastructure",
                     role: .mainSubject,
-                    examLogicTipTr: "ANA ÖZNE: Asıl özne ilk 'of'tan önceki 'the inadequacy' (yetersizlik) kelimesidir! Olumsuz (-) kutbu hemen belli eder.",
+                    examLogicTipTr: "ANA ÖZNE: Asıl özne ilk 'of'tan önceki 'the inadequacy' (yetersizlik) kelimesidir. Olumsuz (-) kutbu hemen belli eder.",
                     segmentPolarity: .negative
                 ),
                 SentenceSegment(
@@ -396,7 +396,7 @@ public enum SentenceXRaySeedData {
                     id: "xn2-s1",
                     text: "As",
                     role: .conjunction,
-                    examLogicTipTr: "'As' arkasından değişim/artış/azalış fiili ('thaw rapidly') geldiğinde 'dıkça / -iken' (paralel süreç ⇉) anlamı verir!",
+                    examLogicTipTr: "'As' arkasından değişim/artış/azalış fiili ('thaw rapidly') geldiğinde 'dıkça / -iken' (paralel süreç ⇉) anlamı verir.",
                     conjunctionDirection: .parallel,
                     segmentPolarity: .negative
                 ),
@@ -416,7 +416,7 @@ public enum SentenceXRaySeedData {
                     id: "xn2-s4",
                     text: "trapped within frozen sediments for millennia",
                     role: .nonEssentialClause,
-                    examLogicTipTr: "KISALTMA (Reduction): 'which have been trapped' yerine doğrudan V3 ('trapped' = hapsolmuş) kullanılmış. İki virgül arası gibi düşünüp atlayabilirsin!"
+                    examLogicTipTr: "KISALTMA (Reduction): 'which have been trapped' yerine doğrudan V3 ('trapped' = hapsolmuş) kullanılmış. İki virgül arası gibi düşünüp atlayabilirsin."
                 ),
                 SentenceSegment(
                     id: "xn2-s5",
@@ -429,7 +429,7 @@ public enum SentenceXRaySeedData {
                     id: "xn2-s6",
                     text: "the atmosphere, thereby accelerating the greenhouse feedback loop.",
                     role: .prepositionTrigger,
-                    examLogicTipTr: "'thereby + V-ing' (böylece ...-erek): YDS Çeviri ve Cloze Test sorularının en sevdiği sonuç bağlama kalıbıdır!"
+                    examLogicTipTr: "'thereby + V-ing' (böylece ...-erek): YDS Çeviri ve Cloze Test sorularının en sevdiği sonuç bağlama kalıbıdır."
                 )
             ]
         ),
@@ -465,7 +465,7 @@ public enum SentenceXRaySeedData {
                     id: "xn3-s4",
                     text: "nevertheless,",
                     role: .conjunction,
-                    examLogicTipTr: "Noktalı virgül + 'nevertheless / however / nonetheless' (buna rağmen / ancak): Keskin zıtlık (⇄) başlatır! Artıdan (+) eksiye (-) geçişin sinyalidir.",
+                    examLogicTipTr: "Noktalı virgül + 'nevertheless / however / nonetheless' (buna rağmen / ancak): Keskin zıtlık (⇄) başlatır. Artıdan (+) eksiye (-) geçişin sinyalidir.",
                     conjunctionDirection: .contrast,
                     segmentPolarity: .negative
                 ),
@@ -507,7 +507,7 @@ public enum SentenceXRaySeedData {
                     id: "xn4-s1",
                     text: "Inasmuch as",
                     role: .conjunction,
-                    examLogicTipTr: "YDS Üst Düzey Bağlaç: 'Inasmuch as' = 'Since' = 'Because' (-dığı için / mademki). Gördüğün yerde 'Because' yazıp geçebilirsin!",
+                    examLogicTipTr: "YDS Üst Düzey Bağlaç: 'Inasmuch as' = 'Since' = 'Because' (-dığı için / mademki). Gördüğün yerde 'Because' yazıp geçebilirsin.",
                     conjunctionDirection: .parallel,
                     segmentPolarity: .positive
                 ),
@@ -556,7 +556,7 @@ public enum SentenceXRaySeedData {
                     id: "xn5-s1",
                     text: "Unless",
                     role: .conjunction,
-                    examLogicTipTr: "'Unless' (-medikçe / -madıkça = If ... not): İçinde gizli olumsuzluk barındırır! Ana cümlede genellikle olumsuz bir sonuç ('unlikely', 'cannot', 'fail') ister.",
+                    examLogicTipTr: "'Unless' (-medikçe / -madıkça = If ... not): İçinde gizli olumsuzluk barındırır. Ana cümlede genellikle olumsuz bir sonuç ('unlikely', 'cannot', 'fail') ister.",
                     conjunctionDirection: .parallel,
                     segmentPolarity: .negative
                 ),
@@ -570,7 +570,7 @@ public enum SentenceXRaySeedData {
                     id: "xn5-s3",
                     text: "it remains highly unlikely that",
                     role: .mainVerb,
-                    examLogicTipTr: "ANA YÜKLEM ÇERÇEVESİ: 'pek olası görünmemektedir'. 'Unless' ile %100 uyumlu olumsuz (-) beklenti!",
+                    examLogicTipTr: "ANA YÜKLEM ÇERÇEVESİ: 'pek olası görünmemektedir'. 'Unless' ile %100 uyumlu olumsuz (-) beklenti.",
                     segmentPolarity: .negative
                 ),
                 SentenceSegment(
@@ -605,13 +605,13 @@ public enum SentenceXRaySeedData {
                     id: "xn6-s1",
                     text: "The refraction angles",
                     role: .mainSubject,
-                    examLogicTipTr: "ANA ÖZNE: 'Kırılma açıları' (Çoğul!). Aradaki uzun sıfat cümleciğine aldanma, ana fiil çoğul olmak zorunda."
+                    examLogicTipTr: "ANA ÖZNE: 'Kırılma açıları' (Çoğul.). Aradaki uzun sıfat cümleciğine aldanma, ana fiil çoğul olmak zorunda."
                 ),
                 SentenceSegment(
                     id: "xn6-s2",
                     text: "experienced by seismic waves as they propagate through distinct strata of the Earth's crust",
                     role: .nonEssentialClause,
-                    examLogicTipTr: "Sınav Kısayolu: 'experienced by...' ile başlayan 12 kelimelik kısım sadece 'kırılma açılarını' tanımlıyor. Paranteze al [ ... ] ve doğrudan ana yükleme atla!"
+                    examLogicTipTr: "Sınav Kısayolu: 'experienced by...' ile başlayan 12 kelimelik kısım sadece 'kırılma açılarını' tanımlıyor. Paranteze al [ ... ] ve doğrudan ana yükleme atla."
                 ),
                 SentenceSegment(
                     id: "xn6-s3",
@@ -624,7 +624,7 @@ public enum SentenceXRaySeedData {
                     id: "xn6-s4",
                     text: "geophysicists with",
                     role: .prepositionTrigger,
-                    examLogicTipTr: "ALTIN EDAT: 'provide / supply / equip + Kişi + WITH + Nesne'!"
+                    examLogicTipTr: "ALTIN EDAT: 'provide / supply / equip + Kişi + WITH + Nesne'"
                 ),
                 SentenceSegment(
                     id: "xn6-s5",
@@ -656,7 +656,7 @@ public enum SentenceXRaySeedData {
                     id: "xs1-s1",
                     text: "Even though",
                     role: .conjunction,
-                    examLogicTipTr: "'Even though / Although' + 'traditionally' (geleneksel olarak): Akademik metinlerde 'Eskiden böyle sanılırdı AMA yeni bulgular tam tersini söylüyor' kalıbının %100 habercisidir!",
+                    examLogicTipTr: "'Even though / Although' + 'traditionally' (geleneksel olarak): Akademik metinlerde 'Eskiden böyle sanılırdı AMA yeni bulgular tam tersini söylüyor' kalıbının %100 habercisidir.",
                     conjunctionDirection: .contrast,
                     segmentPolarity: .neutral
                 ),
@@ -676,7 +676,7 @@ public enum SentenceXRaySeedData {
                     id: "xs1-s4",
                     text: "reveal that",
                     role: .mainVerb,
-                    examLogicTipTr: "ANA YÜKLEM: 'ortaya koymaktadır ki...'. Çeviri şıklarında cümlenin sonu 'ortaya koymaktadır' ile bitmeli!",
+                    examLogicTipTr: "ANA YÜKLEM: 'ortaya koymaktadır ki...'. Çeviri şıklarında cümlenin sonu 'ortaya koymaktadır' ile bitmeli.",
                     segmentPolarity: .positive
                 ),
                 SentenceSegment(
@@ -700,7 +700,7 @@ public enum SentenceXRaySeedData {
                     id: "xs2-s1",
                     text: "The rapid proliferation of the printing press across fifteenth-century Europe",
                     role: .mainSubject,
-                    examLogicTipTr: "ANA ÖZNE: 'proliferation' (hızla yayılma / çoğalma). Tarih olarak 'fifteenth-century' verildiği için yüklem Past (V2) olmak zorundadır!"
+                    examLogicTipTr: "ANA ÖZNE: 'proliferation' (hızla yayılma / çoğalma). Tarih olarak 'fifteenth-century' verildiği için yüklem Past (V2) olmak zorundadır."
                 ),
                 SentenceSegment(
                     id: "xs2-s2",
@@ -728,7 +728,7 @@ public enum SentenceXRaySeedData {
                     id: "xs2-s5",
                     text: "paved the way for",
                     role: .mainVerb,
-                    examLogicTipTr: "2. ANA YÜKLEM & KALIP: 'pave the way FOR' (-e zemin hazırlamak / yolunu açmak). YÖKDİL'de her yıl mutlaka şıklarda yer alır!",
+                    examLogicTipTr: "2. ANA YÜKLEM & KALIP: 'pave the way FOR' (-e zemin hazırlamak / yolunu açmak). YÖKDİL'de her yıl mutlaka şıklarda yer alır.",
                     segmentPolarity: .positive
                 ),
                 SentenceSegment(
@@ -752,7 +752,7 @@ public enum SentenceXRaySeedData {
                     id: "xs3-s1",
                     text: "Much as",
                     role: .conjunction,
-                    examLogicTipTr: "TUZAK AVcISI: Cümle başındaki 'Much as' miktar bildirmez; tam olarak 'Although / Even though' (-e rağmen / -se de) demektir!",
+                    examLogicTipTr: "TUZAK AVcISI: Cümle başındaki 'Much as' miktar bildirmez; tam olarak 'Although / Even though' (-e rağmen / -se de) demektir.",
                     conjunctionDirection: .contrast,
                     segmentPolarity: .negative
                 ),
@@ -804,7 +804,7 @@ public enum SentenceXRaySeedData {
                     id: "xs4-s2",
                     text: "neoclassical economic theory, which presupposes that individuals act with complete rationality when making financial decisions,",
                     role: .nonEssentialClause,
-                    examLogicTipTr: "Virgüle kadar olan 16 kelimelik kısım 'Contrary to' edat öbeğidir; asla ana özne olamaz!"
+                    examLogicTipTr: "Virgüle kadar olan 16 kelimelik kısım 'Contrary to' edat öbeğidir; asla ana özne olamaz."
                 ),
                 SentenceSegment(
                     id: "xs4-s3",
@@ -816,7 +816,7 @@ public enum SentenceXRaySeedData {
                     id: "xs4-s4",
                     text: "contend that",
                     role: .mainVerb,
-                    examLogicTipTr: "ANA YÜKLEM: 'contend that' = 'argue / maintain / assert that' (... olduğunu savunmaktadır / ileri sürmektedir). 'Memnun olmak (content)' ile karıştırma!",
+                    examLogicTipTr: "ANA YÜKLEM: 'contend that' = 'argue / maintain / assert that' (... olduğunu savunmaktadır / ileri sürmektedir). 'Memnun olmak (content)' ile karıştırma.",
                     segmentPolarity: .positive
                 ),
                 SentenceSegment(
@@ -863,13 +863,13 @@ public enum SentenceXRaySeedData {
                     id: "xs5-s5",
                     text: "long before transitioning to",
                     role: .prepositionTrigger,
-                    examLogicTipTr: "'transition TO' (-e geçiş yapmak): Zaman bağlacı 'long before' (...-den çok önce) ile kronolojik sırayı ters yüz eder!"
+                    examLogicTipTr: "'transition TO' (-e geçiş yapmak): Zaman bağlacı 'long before' (...-den çok önce) ile kronolojik sırayı ters yüz eder."
                 ),
                 SentenceSegment(
                     id: "xs5-s6",
                     text: "sedentary agriculture.",
                     role: .standard,
-                    examLogicTipTr: "'sedentary' (yerleşik / hareketsiz): Arkeolojide 'yerleşik yaşam', tıpta ise 'hareketsiz yaşam tarzı' anlamında çıkar!"
+                    examLogicTipTr: "'sedentary' (yerleşik / hareketsiz): Arkeolojide 'yerleşik yaşam', tıpta ise 'hareketsiz yaşam tarzı' anlamında çıkar."
                 )
             ]
         ),
@@ -886,7 +886,7 @@ public enum SentenceXRaySeedData {
                     id: "xs6-s1",
                     text: "While",
                     role: .conjunction,
-                    examLogicTipTr: "Cümle başındaki 'While': Bir tarafta olumlu (+) 'foster productivity', diğer tarafta olumsuz (-) 'exacerbate inequality' olduğu için '%100 ZITLIK' (-iken / -e karşın) bağlacıdır!",
+                    examLogicTipTr: "Cümle başındaki 'While': Bir tarafta olumlu (+) 'foster productivity', diğer tarafta olumsuz (-) 'exacerbate inequality' olduğu için '%100 ZITLIK' (-iken / -e karşın) bağlacıdır.",
                     conjunctionDirection: .contrast,
                     segmentPolarity: .positive
                 ),
@@ -906,7 +906,7 @@ public enum SentenceXRaySeedData {
                     id: "xs6-s4",
                     text: "tends to exacerbate",
                     role: .mainVerb,
-                    examLogicTipTr: "ANA YÜKLEM: 'exacerbate' (kötüleştirmek / derinleştirmek / şiddetlendirmek = aggravate / worsen). YDS'nin en popüler olumsuz (-) fiilidir!",
+                    examLogicTipTr: "ANA YÜKLEM: 'exacerbate' (kötüleştirmek / derinleştirmek / şiddetlendirmek = aggravate / worsen). YDS'nin en popüler olumsuz (-) fiilidir.",
                     segmentPolarity: .negative
                 ),
                 SentenceSegment(
@@ -1007,7 +1007,7 @@ public enum SentenceXRaySeedData {
                     id: "xg2-s4",
                     text: "but also whether",
                     role: .conjunction,
-                    examLogicTipTr: "'whether ... or not' (-ip -mediği): Edatlardan ('hinges on') sonra 'if' GELMEZ, sadece 'whether' gelir!",
+                    examLogicTipTr: "'whether ... or not' (-ip -mediği): Edatlardan ('hinges on') sonra 'if' GELMEZ, sadece 'whether' gelir.",
                     conjunctionDirection: .parallel,
                     segmentPolarity: .positive
                 ),

@@ -114,7 +114,7 @@ public struct CheckInReport: Identifiable, Codable, Equatable, Sendable {
         self.questionIds = questionIds
     }
 
-    /// "53.75 ➔ 56.25 (+2.50 puan)" formatı
+    /// "53.75 → 56.25 (+2.50 puan)" formatı
     public var scoreTransitionDisplayTr: String {
         CalculateEstimatedScoreUseCase.formatScoreTransition(before: scoreBefore, after: scoreAfter)
     }
@@ -193,7 +193,7 @@ public struct CheckInReminderPolicy: Sendable {
     public static let targetWeekdaySaturday: Int = 7 // Cumartesi
     public static let defaultPreferredHour: Int = 10 // Sabah 10:00
 
-    public static let notificationTitleTr = "Haftalık YDS Check-In Hazır!"
+    public static let notificationTitleTr = "Haftalık YÖKDİL check-in hazır"
     public static let notificationBodyTr = "Bu haftaki çalışmaların sınav puanını artırdı mı? 15 soruluk 20 dakikalık check-in mini denemen seni bekliyor."
 
     public init() {}

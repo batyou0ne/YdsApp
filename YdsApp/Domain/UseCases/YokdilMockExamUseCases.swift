@@ -254,7 +254,7 @@ public struct EvaluateYokdilMockExamUseCase: Sendable {
             parts.append(String(format: "En çok puan kaybettiğin bölüm: %@ (−%.2f puan). Önümüzdeki hafta önceliğin bu bölüm.", weakest.titleTr, weakest.lostPoints))
         }
         if blank > 0 {
-            parts.append(String(format: "%d soruyu boş bıraktın. YÖKDİL'de yanlış doğruyu götürmez: rastgele işaretlemek bile ortalama +%.2f puan demekti. Asla boş bırakma!", blank, blankGain))
+            parts.append(String(format: "%d soruyu boş bıraktın. YÖKDİL'de yanlış doğruyu götürmez: rastgele işaretlemek bile ortalama +%.2f puan demekti. Boş bırakma.", blank, blankGain))
         }
         return parts.joined(separator: " ")
     }

@@ -72,7 +72,7 @@ public struct GenerateDailyPrescriptionUseCase: Sendable {
                     stepType: .vocab3D,
                     referenceItemId: card.id,
                     titleTr: "3B Kelime: \(card.formattedWithPreposition)",
-                    subtitleTr: "\(card.academicMeaningTr) • İkizi: \(card.ydsTwins.first ?? "")",
+                    subtitleTr: "\(card.academicMeaningTr) · İkizi: \(card.ydsTwins.first ?? "")",
                     estimatedScoreImpact: 0.05,
                     isCompleted: isCompleted,
                     isLockedForFreeTier: isLocked
@@ -95,7 +95,7 @@ public struct GenerateDailyPrescriptionUseCase: Sendable {
                     stepType: .sentenceXRay,
                     referenceItemId: xray.id,
                     titleTr: "Cümle Röntgeni: \(xray.skeletonSummaryTr)",
-                    subtitleTr: "\(xray.track.shortTitleTr) • Kutup: \(xray.clausePolarityLeft.symbol) / \(xray.clausePolarityRight.symbol)",
+                    subtitleTr: "\(xray.track.shortTitleTr) · Kutup: \(xray.clausePolarityLeft.symbol) / \(xray.clausePolarityRight.symbol)",
                     estimatedScoreImpact: 0.08,
                     isCompleted: isCompleted,
                     isLockedForFreeTier: isLocked
@@ -118,7 +118,7 @@ public struct GenerateDailyPrescriptionUseCase: Sendable {
                     stepType: .microSprint,
                     referenceItemId: question.id,
                     titleTr: "\(question.sprintMode.titleTr) (\(question.category.shortTitleTr))",
-                    subtitleTr: "\(question.timeLimitSeconds) sn hedef süre • Çeldirici Koçu aktif",
+                    subtitleTr: "\(question.timeLimitSeconds) sn hedef süre · Çeldirici Koçu aktif",
                     estimatedScoreImpact: 0.06,
                     isCompleted: isCompleted,
                     isLockedForFreeTier: isLocked

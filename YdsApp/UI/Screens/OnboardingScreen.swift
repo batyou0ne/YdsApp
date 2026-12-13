@@ -52,7 +52,7 @@ public struct OnboardingScreen: View {
                             Image(systemName: "chevron.left")
                             Text("Geri")
                         }
-                        .font(.subheadline.weight(.semibold))
+                        .font(.subheadline.weight(.medium))
                         .foregroundStyle(AppTheme.textSecondary)
                     }
                     .buttonStyle(.plain)
@@ -61,7 +61,7 @@ public struct OnboardingScreen: View {
                 Spacer()
 
                 Text(state.currentStep.stepTitleTr)
-                    .font(.caption.weight(.bold))
+                    .font(.caption.weight(.medium))
                     .foregroundStyle(AppTheme.cyanMainSubject)
 
                 Spacer()
@@ -79,19 +79,19 @@ public struct OnboardingScreen: View {
     // MARK: - Adım 1: Hedef Sınav & Alan
     private func step1ExamAndTrackView(state: OnboardingViewState) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 22) {
+            VStack(alignment: .leading, spacing: 24) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("YÖKDİL Alanını ve Amacını Seç")
-                        .font(.title2.weight(.heavy))
+                    Text("YÖKDİL alanını ve hedefini seç")
+                        .font(AppTheme.Typography.display)
                         .foregroundStyle(AppTheme.textPrimary)
-                    Text("Okuma parçaları, kelime paketleri ve deneme sınavları seçtiğin alan kitapçığına (Fen / Sağlık / Sosyal) göre hazırlanır.")
+                    Text("Okuma parçaları, kelime paketleri ve deneme sınavları seçtiğin alan kitapçığına (Fen, Sağlık, Sosyal) göre hazırlanır")
                         .font(.subheadline)
                         .foregroundStyle(AppTheme.textSecondary)
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("1. YÖKDİL Alan Kitapçığın")
-                        .font(.subheadline.weight(.bold))
+                    Text("1. YÖKDİL alan kitapçığın")
+                        .font(.subheadline.weight(.medium))
                         .foregroundStyle(AppTheme.textPrimary)
 
                     ForEach(AcademicTrack.yokdilTracks, id: \.self) { track in
@@ -99,15 +99,15 @@ public struct OnboardingScreen: View {
                         Button {
                             viewModel.onEvent(.selectTrack(track))
                         } label: {
-                            HStack(spacing: 14) {
+                            HStack(spacing: 16) {
                                 Image(systemName: track.iconSystemName)
                                     .font(.title2)
-                                    .foregroundStyle(isSelected ? AppTheme.cyanMainSubject : AppTheme.textSecondary)
+                                    .foregroundStyle(isSelected ? AppTheme.textPrimary : AppTheme.textSecondary)
                                     .frame(width: 34)
 
-                                VStack(alignment: .leading, spacing: 3) {
+                                VStack(alignment: .leading, spacing: 4) {
                                     Text(track.titleTr)
-                                        .font(.subheadline.weight(.bold))
+                                        .font(.subheadline.weight(.medium))
                                         .foregroundStyle(AppTheme.textPrimary)
                                     Text(track.descriptionTr)
                                         .font(.caption)
@@ -117,23 +117,23 @@ public struct OnboardingScreen: View {
                                 Spacer()
 
                                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                                    .foregroundStyle(isSelected ? AppTheme.cyanMainSubject : AppTheme.textSecondary)
+                                    .foregroundStyle(isSelected ? AppTheme.textPrimary : AppTheme.textSecondary)
                             }
-                            .padding(14)
+                            .padding(16)
                             .background(AppTheme.surfaceCard)
                             .overlay(
-                                RoundedRectangle(cornerRadius: 14)
-                                    .stroke(isSelected ? AppTheme.cyanMainSubject : AppTheme.borderSubtle, lineWidth: isSelected ? 2 : 1)
+                                RoundedRectangle(cornerRadius: 12)
+                                    .stroke(isSelected ? AppTheme.Colors.primary500 : Color.clear, lineWidth: isSelected ? 2 : 1)
                             )
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
                         }
                         .buttonStyle(.plain)
                     }
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("2. YÖKDİL Puanına Neden İhtiyacın Var?")
-                        .font(.subheadline.weight(.bold))
+                    Text("2. YÖKDİL puanı ne için")
+                        .font(.subheadline.weight(.medium))
                         .foregroundStyle(AppTheme.textPrimary)
 
                     ForEach(YokdilGoal.allCases, id: \.self) { goal in
@@ -143,22 +143,22 @@ public struct OnboardingScreen: View {
                         } label: {
                             HStack {
                                 Text(goal.titleTr)
-                                    .font(.subheadline.weight(.semibold))
+                                    .font(.subheadline.weight(.medium))
                                     .foregroundStyle(AppTheme.textPrimary)
                                 Spacer()
                                 Text(String(format: "Hedef %.0f", goal.suggestedTargetScore))
-                                    .font(.caption.weight(.bold))
-                                    .foregroundStyle(isSelected ? AppTheme.emeraldSuccess : AppTheme.textSecondary)
+                                    .font(.caption.weight(.medium))
+                                    .foregroundStyle(isSelected ? AppTheme.textPrimary : AppTheme.textSecondary)
                                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                                    .foregroundStyle(isSelected ? AppTheme.emeraldSuccess : AppTheme.textSecondary)
+                                    .foregroundStyle(isSelected ? AppTheme.textPrimary : AppTheme.textSecondary)
                             }
                             .padding(12)
                             .background(AppTheme.surfaceCard)
                             .overlay(
-                                RoundedRectangle(cornerRadius: 14)
-                                    .stroke(isSelected ? AppTheme.emeraldSuccess : AppTheme.borderSubtle, lineWidth: isSelected ? 2 : 1)
+                                RoundedRectangle(cornerRadius: 12)
+                                    .stroke(isSelected ? AppTheme.Colors.primary500 : Color.clear, lineWidth: isSelected ? 2 : 1)
                             )
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
                         }
                         .buttonStyle(.plain)
                     }
@@ -171,11 +171,11 @@ public struct OnboardingScreen: View {
                 Button {
                     viewModel.onEvent(.proceedToNextStep)
                 } label: {
-                    Text("Puan Hedefine Geç (Adım 2/5)")
-                        .font(.headline.weight(.bold))
+                    Text("Devam et")
+                        .font(.headline.weight(.medium))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 16)
-                        .background(AppTheme.primaryActionGradient)
+                        .background(AppTheme.Colors.primary500)
                         .foregroundStyle(Color.white)
                         .clipShape(RoundedRectangle(cornerRadius: 16))
                 }
@@ -188,24 +188,24 @@ public struct OnboardingScreen: View {
     // MARK: - Adım 2: Puan & Zaman Hedefi
     private func step2ScoreAndTimeView(state: OnboardingViewState) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 22) {
+            VStack(alignment: .leading, spacing: 24) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Mevcut Seviyen ve Hedef Puanın")
-                        .font(.title2.weight(.heavy))
+                    Text("Seviyen ve hedefin")
+                        .font(AppTheme.Typography.display)
                         .foregroundStyle(AppTheme.textPrimary)
                     Text("İlerlemeyi ezberlenen kelime sayısıyla değil, 0.00 - 100.00 arası gerçek tahmini sınav puanıyla ölçüyoruz.")
                         .font(.subheadline)
                         .foregroundStyle(AppTheme.textSecondary)
                 }
 
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 16) {
                     HStack {
-                        Text("Tahmini Mevcut Puanın")
-                            .font(.subheadline.weight(.semibold))
+                        Text("Tahmini puanın")
+                            .font(.subheadline.weight(.medium))
                             .foregroundStyle(AppTheme.textSecondary)
                         Spacer()
                         Text(state.formattedDeclaredScore)
-                            .font(.title3.weight(.heavy))
+                            .font(.title3.weight(.medium))
                             .foregroundStyle(AppTheme.amberMainVerb)
                     }
                     Slider(
@@ -222,14 +222,14 @@ public struct OnboardingScreen: View {
                 .background(AppTheme.surfaceCard)
                 .clipShape(RoundedRectangle(cornerRadius: 16))
 
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 16) {
                     HStack {
-                        Text("Hedef Sınav Puanın")
-                            .font(.subheadline.weight(.semibold))
+                        Text("Hedef puanın")
+                            .font(.subheadline.weight(.medium))
                             .foregroundStyle(AppTheme.textSecondary)
                         Spacer()
                         Text(state.formattedTargetScore)
-                            .font(.title3.weight(.heavy))
+                            .font(.title3.weight(.medium))
                             .foregroundStyle(AppTheme.emeraldSuccess)
                     }
                     Slider(
@@ -242,8 +242,8 @@ public struct OnboardingScreen: View {
                     )
                     .tint(AppTheme.emeraldSuccess)
 
-                    Text("Hedeflenen Sıçrama: \(state.formattedProjectedGain)")
-                        .font(.caption.weight(.bold))
+                    Text("Hedeflenen artış \(state.formattedProjectedGain)")
+                        .font(.caption.weight(.medium))
                         .foregroundStyle(AppTheme.cyanMainSubject)
                 }
                 .padding(16)
@@ -251,8 +251,8 @@ public struct OnboardingScreen: View {
                 .clipShape(RoundedRectangle(cornerRadius: 16))
 
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Sınava Kalan Süre")
-                        .font(.subheadline.weight(.semibold))
+                    Text("Sınava kalan süre")
+                        .font(.subheadline.weight(.medium))
                         .foregroundStyle(AppTheme.textSecondary)
 
                     HStack(spacing: 10) {
@@ -262,10 +262,10 @@ public struct OnboardingScreen: View {
                                 viewModel.onEvent(.updateDaysRemaining(days))
                             } label: {
                                 Text("\(days) Gün")
-                                    .font(.subheadline.weight(.bold))
+                                    .font(.subheadline.weight(.medium))
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 12)
-                                    .background(isSelected ? AppTheme.cyanMainSubject.opacity(0.22) : AppTheme.surfaceElevated)
+                                    .background(isSelected ? AppTheme.Colors.surface : AppTheme.Colors.muted)
                                     .foregroundStyle(isSelected ? AppTheme.cyanMainSubject : AppTheme.textPrimary)
                                     .clipShape(RoundedRectangle(cornerRadius: 12))
                             }
@@ -280,11 +280,11 @@ public struct OnboardingScreen: View {
                 Button {
                     viewModel.onEvent(.proceedToNextStep)
                 } label: {
-                    Text("Seviye Belirlemeye Geç (Adım 3/5)")
-                        .font(.headline.weight(.bold))
+                    Text("Devam et")
+                        .font(.headline.weight(.medium))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 16)
-                        .background(AppTheme.primaryActionGradient)
+                        .background(AppTheme.Colors.primary500)
                         .foregroundStyle(Color.white)
                         .clipShape(RoundedRectangle(cornerRadius: 16))
                 }
@@ -309,7 +309,7 @@ public struct OnboardingScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Nasıl Başlamak İstersin?")
+                    Text("Nasıl başlamak istersin")
                         .font(AppTheme.Typography.display)
                         .foregroundStyle(AppTheme.Colors.neutral900)
                     Text("Sana en uygun başlangıç yolunu seç; seviyeni sınav stresi olmadan, oyun tadında birlikte belirleyelim.")
@@ -329,15 +329,15 @@ public struct OnboardingScreen: View {
                         viewModel.onEvent(.confirmStartPath)
                     } label: {
                         HStack(spacing: 8) {
-                            Text(state.selectedStartPath == .freshStart ? "Sıfırdan Başla" : "Bu Yolla Başla")
+                            Text(state.selectedStartPath == .freshStart ? "Sıfırdan Başla" : "Bu yolla başla")
                                 .font(AppTheme.Typography.bodyLarge)
-                                .fontWeight(.bold)
+                                .fontWeight(.medium)
                             Image(systemName: "arrow.right")
-                                .font(.subheadline.weight(.bold))
+                                .font(.subheadline.weight(.medium))
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 16)
-                        .background(AppTheme.primaryActionGradient)
+                        .background(AppTheme.Colors.primary500)
                         .foregroundStyle(AppTheme.Colors.textOnPrimary)
                         .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.card))
                     }
@@ -368,14 +368,14 @@ public struct OnboardingScreen: View {
             viewModel.onEvent(.selectStartPath(path))
         } label: {
             VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .top, spacing: 14) {
+                HStack(alignment: .top, spacing: 16) {
                     ZStack {
                         Circle()
-                            .fill(isSelected ? AppTheme.Colors.primary100 : AppTheme.Colors.muted)
+                            .fill(isSelected ? AppTheme.Colors.muted : AppTheme.Colors.muted)
                             .frame(width: 44, height: 44)
 
                         Image(systemName: path.iconSystemName)
-                            .font(.system(size: 20, weight: .semibold))
+                            .font(.system(size: 20, weight: .medium))
                             .foregroundStyle(isSelected ? AppTheme.Colors.primary700 : AppTheme.Colors.neutral700)
                     }
 
@@ -386,16 +386,14 @@ public struct OnboardingScreen: View {
                                 .foregroundStyle(AppTheme.Colors.neutral900)
 
                             if path.isRecommended {
-                                HStack(spacing: 3) {
-                                    Image(systemName: "sparkles")
-                                        .font(.system(size: 9, weight: .bold))
+                                HStack(spacing: 4) {
                                     Text("Önerilen")
                                         .font(AppTheme.Typography.caption)
-                                        .fontWeight(.bold)
+                                        .fontWeight(.medium)
                                 }
                                 .padding(.horizontal, 8)
-                                .padding(.vertical, 3)
-                                .background(AppTheme.Colors.primary100)
+                                .padding(.vertical, 4)
+                                .background(AppTheme.Colors.muted)
                                 .foregroundStyle(AppTheme.Colors.primary700)
                                 .clipShape(Capsule())
                             }
@@ -439,16 +437,16 @@ public struct OnboardingScreen: View {
                     HStack(spacing: 8) {
                         Text(state.diagnosticProgressText)
                             .font(AppTheme.Typography.label)
-                            .fontWeight(.bold)
+                            .fontWeight(.medium)
                             .padding(.horizontal, 10)
-                            .padding(.vertical, 5)
-                            .background(AppTheme.Colors.primary100)
+                            .padding(.vertical, 4)
+                            .background(AppTheme.Colors.muted)
                             .foregroundStyle(AppTheme.Colors.primary700)
                             .clipShape(Capsule())
 
                         Text(state.levelIndicatorText)
                             .font(AppTheme.Typography.caption)
-                            .fontWeight(.semibold)
+                            .fontWeight(.medium)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 4)
                             .background(AppTheme.Colors.muted)
@@ -473,7 +471,7 @@ public struct OnboardingScreen: View {
                                     .animation(AppTheme.quickAnimation, value: state.remainingTimeFraction)
                                     .frame(width: 28, height: 28)
                                 Text("\(state.remainingSeconds)")
-                                    .font(.system(size: 10, weight: .bold, design: .rounded))
+                                    .font(.system(size: 10, weight: .medium))
                                     .foregroundStyle(state.remainingSeconds <= 5 ? AppTheme.Colors.error : AppTheme.Colors.neutral900)
                             }
                             Text("sn")
@@ -487,7 +485,7 @@ public struct OnboardingScreen: View {
                     // Kategori başlığı
                     Text(question.category.titleTr)
                         .font(AppTheme.Typography.caption)
-                        .fontWeight(.bold)
+                        .fontWeight(.medium)
                         .foregroundStyle(AppTheme.Colors.primary700)
 
                     // Soru Kökü
@@ -531,23 +529,23 @@ public struct OnboardingScreen: View {
                     // Canlı Puan İpucu (Hafif, oyun tadında animasyonlu geribildirim)
                     if let hint = state.liveScoreHintText {
                         HStack(spacing: 10) {
-                            Image(systemName: state.lastAnswerWasCorrect == true ? "sparkles" : "waveform.path.ecg")
-                                .font(.system(size: 16, weight: .bold))
+                            Image(systemName: state.lastAnswerWasCorrect == true ? "checkmark.circle" : "waveform.path.ecg")
+                                .font(.system(size: 16, weight: .medium))
                                 .foregroundStyle(state.lastAnswerWasCorrect == true ? AppTheme.Colors.success : AppTheme.Colors.warning)
 
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(hint)
                                     .font(AppTheme.Typography.label)
-                                    .fontWeight(.bold)
+                                    .fontWeight(.medium)
                                     .foregroundStyle(AppTheme.Colors.neutral900)
-                                Text(state.lastAnswerWasCorrect == true ? "Harika gidiyorsun! Kalibrasyon anında güncellendi." : "Önemli değil! Motor senin için en doğru dengeyi arıyor.")
+                                Text(state.lastAnswerWasCorrect == true ? "Doğru. Tahminin güncellendi" : "Yanlış. Sıradaki soru seviyene göre seçilecek")
                                     .font(AppTheme.Typography.caption)
                                     .foregroundStyle(AppTheme.Colors.neutral500)
                             }
                             Spacer()
                         }
                         .padding(12)
-                        .background(state.lastAnswerWasCorrect == true ? AppTheme.Colors.primary100.opacity(0.7) : AppTheme.Colors.muted)
+                        .background(state.lastAnswerWasCorrect == true ? AppTheme.Colors.muted : AppTheme.Colors.muted)
                         .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.chip))
                         .overlay(
                             RoundedRectangle(cornerRadius: AppTheme.Radius.chip)
@@ -560,11 +558,11 @@ public struct OnboardingScreen: View {
                     if let feedback = state.feedbackOption?.distractorCoachFeedback {
                         VStack(alignment: .leading, spacing: 8) {
                             HStack {
-                                Image(systemName: state.lastAnswerWasCorrect == true ? "sparkles" : "lightbulb.fill")
+                                Image(systemName: state.lastAnswerWasCorrect == true ? "checkmark.circle" : "lightbulb")
                                     .foregroundStyle(state.lastAnswerWasCorrect == true ? AppTheme.Colors.success : AppTheme.Colors.warning)
-                                Text("Anlık Teşhis Notu")
+                                Text("Not")
                                     .font(AppTheme.Typography.caption)
-                                    .fontWeight(.bold)
+                                    .fontWeight(.medium)
                                     .foregroundStyle(state.lastAnswerWasCorrect == true ? AppTheme.Colors.success : AppTheme.Colors.warning)
                             }
 
@@ -580,10 +578,10 @@ public struct OnboardingScreen: View {
 
                             Text(feedback.winningRuleTr)
                                 .font(AppTheme.Typography.caption)
-                                .fontWeight(.semibold)
+                                .fontWeight(.medium)
                                 .foregroundStyle(AppTheme.Colors.primary700)
                         }
-                        .padding(14)
+                        .padding(16)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(AppTheme.Colors.muted)
                         .clipShape(RoundedRectangle(cornerRadius: 16))
@@ -593,10 +591,10 @@ public struct OnboardingScreen: View {
                         } label: {
                             Text(advanceButtonTitle(state: state))
                                 .font(AppTheme.Typography.bodyLarge)
-                                .fontWeight(.bold)
+                                .fontWeight(.medium)
                                 .frame(maxWidth: .infinity)
-                                .padding(.vertical, 15)
-                                .background(AppTheme.primaryActionGradient)
+                                .padding(.vertical, 16)
+                                .background(AppTheme.Colors.primary500)
                                 .foregroundStyle(AppTheme.Colors.textOnPrimary)
                                 .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.card))
                         }
@@ -619,7 +617,7 @@ public struct OnboardingScreen: View {
 
     private func advanceButtonTitle(state: OnboardingViewState) -> String {
         let maxQ = state.adaptiveSession?.maxQuestions ?? state.diagnosticQuestions.count
-        return (state.currentQuestionIndex + 1 < maxQ) ? "Sonraki Teşhis Sorusuna Geç" : "Teşhis Raporumu ve Reçetemi Üret"
+        return (state.currentQuestionIndex + 1 < maxQ) ? "Sonraki soru" : "Raporumu hazırla"
     }
 
     // MARK: - Adım 4: Teşhis ve Reçete Ekranı
@@ -627,27 +625,27 @@ public struct OnboardingScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 if let result = state.diagnosticResult {
-                    VStack(alignment: .leading, spacing: 14) {
+                    VStack(alignment: .leading, spacing: 16) {
                         HStack {
-                            Text("STRATEJİK TEŞHİS RAPORUN HAZIR")
+                            Text("Seviye raporun hazır")
                                 .font(AppTheme.Typography.label)
-                                .fontWeight(.heavy)
+                                .fontWeight(.medium)
                                 .foregroundStyle(AppTheme.Colors.primary700)
 
                             Spacer()
 
                             // Güven Seviyesi Rozeti
                             if let outcome = state.diagnosticOutcome {
-                                HStack(spacing: 5) {
+                                HStack(spacing: 4) {
                                     Circle()
                                         .fill(confidenceColor(outcome.confidenceLevel))
                                         .frame(width: 7, height: 7)
                                     Text(outcome.confidenceLevel.titleTr)
                                         .font(AppTheme.Typography.caption)
-                                        .fontWeight(.bold)
+                                        .fontWeight(.medium)
                                         .foregroundStyle(AppTheme.Colors.neutral700)
                                 }
-                                .padding(.horizontal, 9)
+                                .padding(.horizontal, 8)
                                 .padding(.vertical, 4)
                                 .background(AppTheme.Colors.muted)
                                 .clipShape(Capsule())
@@ -657,38 +655,38 @@ public struct OnboardingScreen: View {
                         // Puan Kıyaslaması (Tahmini Puan ± Güven Aralığı ve Hedef Puan)
                         HStack(alignment: .firstTextBaseline, spacing: 12) {
                             VStack(alignment: .leading, spacing: 4) {
-                                Text("Mevcut Tahmini Puan")
+                                Text("Tahmini puan")
                                     .font(AppTheme.Typography.caption)
                                     .foregroundStyle(AppTheme.Colors.neutral500)
                                 Text(state.formattedOutcomeScoreWithRange ?? String(format: "%.2f", result.calibratedProfile.currentEstimatedScore))
-                                    .font(.system(size: 34, weight: .heavy, design: .rounded))
+                                    .font(.system(size: 34, weight: .regular, design: .serif).monospacedDigit())
                                     .foregroundStyle(AppTheme.Colors.neutral900)
                             }
 
                             Image(systemName: "arrow.right")
-                                .font(.title2.weight(.bold))
+                                .font(.title2.weight(.medium))
                                 .foregroundStyle(AppTheme.Colors.primary500)
 
                             VStack(alignment: .leading, spacing: 4) {
-                                Text("Hedef Puan")
+                                Text("Hedef puan")
                                     .font(AppTheme.Typography.caption)
                                     .foregroundStyle(AppTheme.Colors.neutral500)
                                 Text(String(format: "%.2f", result.calibratedProfile.targetScore))
-                                    .font(.system(size: 34, weight: .heavy, design: .rounded))
+                                    .font(.system(size: 34, weight: .regular, design: .serif).monospacedDigit())
                                     .foregroundStyle(AppTheme.Colors.primary700)
                             }
                         }
 
                         Text(String(format: "Hedefine ulaşmak için +%.2f puana ihtiyacın var.", result.neededScore))
                             .font(AppTheme.Typography.bodyMedium)
-                            .fontWeight(.bold)
+                            .fontWeight(.medium)
                             .foregroundStyle(AppTheme.Colors.warning)
 
                         // Düşük güven bilgilendirme notu
                         if state.diagnosticOutcome?.confidenceLevel == .low {
                             HStack(spacing: 8) {
-                                Image(systemName: "sparkles")
-                                    .foregroundStyle(AppTheme.Colors.primary700)
+                                Image(systemName: "info.circle")
+                                    .foregroundStyle(AppTheme.textMuted)
                                 Text("Birkaç gün çalışınca puanını netleştireceğiz.")
                                     .font(AppTheme.Typography.caption)
                                     .fontWeight(.medium)
@@ -696,14 +694,14 @@ public struct OnboardingScreen: View {
                             }
                             .padding(10)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(AppTheme.Colors.primary100.opacity(0.6))
+                            .background(AppTheme.Colors.muted)
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                         }
 
                         // Beyan-ölçüm uyuşmazlığı notu
                         if let mismatchNote = state.diagnosticOutcome?.declaredScoreMismatchNoteTr {
                             HStack(alignment: .top, spacing: 8) {
-                                Image(systemName: "info.circle.fill")
+                                Image(systemName: "info.circle")
                                     .foregroundStyle(AppTheme.Colors.warning)
                                 Text(mismatchNote)
                                     .font(AppTheme.Typography.caption)
@@ -719,9 +717,9 @@ public struct OnboardingScreen: View {
 
                         // En Zayıf 2 Alan
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Öncelikli Gelişim Alanların")
+                            Text("Önce çalışman gereken soru tipleri")
                                 .font(AppTheme.Typography.label)
-                                .fontWeight(.bold)
+                                .fontWeight(.medium)
                                 .foregroundStyle(AppTheme.Colors.neutral900)
 
                             HStack(spacing: 8) {
@@ -731,7 +729,7 @@ public struct OnboardingScreen: View {
                                             .font(.caption2)
                                         Text(category.titleTr)
                                             .font(AppTheme.Typography.caption)
-                                            .fontWeight(.semibold)
+                                            .fontWeight(.medium)
                                     }
                                     .padding(.horizontal, 10)
                                     .padding(.vertical, 6)
@@ -747,7 +745,7 @@ public struct OnboardingScreen: View {
                                 .foregroundStyle(AppTheme.Colors.primary700)
                             Text(result.diagnosticSummaryHeadlineTr)
                                 .font(AppTheme.Typography.bodyMedium)
-                                .fontWeight(.bold)
+                                .fontWeight(.medium)
                                 .foregroundStyle(AppTheme.Colors.neutral900)
                         }
 
@@ -755,25 +753,25 @@ public struct OnboardingScreen: View {
                             .font(AppTheme.Typography.caption)
                             .foregroundStyle(AppTheme.Colors.neutral500)
                     }
-                    .padding(18)
+                    .padding(20)
                     .background(AppTheme.Colors.surface)
                     .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.card))
                     .glowShadow(AppTheme.Shadows.card)
 
                     if let prescription = state.previewPrescription {
                         VStack(alignment: .leading, spacing: 12) {
-                            Text("Günün 15 Dakikalık Reçetesi (14 Adım)")
+                            Text("Günün 15 dakikalık planı · 14 adım")
                                 .font(AppTheme.Typography.titleMedium)
                                 .foregroundStyle(AppTheme.Colors.neutral900)
 
-                            Text("• 5x 3 Boyutlu Kelime & Edat Kartı\n• 2x 5 Satırlık Akademik Cümle Röntgeni\n• 5x Zayıf Alan Mikro-Sprint Sorusu\n• 2x Hata Kumbarası Tuzak Tekrarı")
+                            Text("5 kelime kartı\n2 cümle röntgeni\n5 mikro-sprint sorusu, zayıf soru tiplerinden\n2 hata tekrarı")
                                 .font(AppTheme.Typography.caption)
                                 .foregroundStyle(AppTheme.Colors.neutral500)
                                 .lineSpacing(4)
 
-                            Text("Beklenen Günlük Puan Artışı: +\(String(format: "%.2f", prescription.expectedScoreDeltaRangeMin)) ile +\(String(format: "%.2f", prescription.expectedScoreDeltaRangeMax)) puan")
+                            Text("Beklenen günlük artış +\(String(format: "%.2f", prescription.expectedScoreDeltaRangeMin)) ile +\(String(format: "%.2f", prescription.expectedScoreDeltaRangeMax)) puan")
                                 .font(AppTheme.Typography.caption)
-                                .fontWeight(.bold)
+                                .fontWeight(.medium)
                                 .foregroundStyle(AppTheme.Colors.success)
                         }
                         .padding(16)
@@ -785,12 +783,12 @@ public struct OnboardingScreen: View {
                     Button {
                         viewModel.onEvent(.proceedToNextStep)
                     } label: {
-                        Text("Kişisel Reçetemi Aktifleştir (Adım 5/5)")
+                        Text("Planımı başlat")
                             .font(AppTheme.Typography.bodyLarge)
-                            .fontWeight(.bold)
+                            .fontWeight(.medium)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 16)
-                            .background(AppTheme.primaryActionGradient)
+                            .background(AppTheme.Colors.primary500)
                             .foregroundStyle(AppTheme.Colors.textOnPrimary)
                             .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.card))
                     }
