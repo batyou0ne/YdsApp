@@ -1,157 +1,133 @@
 import SwiftUI
 
-/// Canlı Tahmini Sınav Puanı İbresi (Örn: 46.25 -> 58.50 • Bugün +0.40 puan)
+/// Tahmini YÖKDİL puanı göstergesi: ekranın tek zengin öğesi.
+/// Yay puanı, koyu çentik hedefi gösterir; sağdaki üç satır başlangıç, hedef ve kalan farkı.
 public struct ScoreGaugeView: View {
+    public let headerText: String
+    public let streakDays: Int
     public let currentScoreText: String
-    public let trajectoryText: String
+    public let todayDeltaText: String
+    public let isTodayPositive: Bool
+    public let sinceBaselineText: String
     public let targetScoreText: String
     public let neededScoreText: String
-    public let todayDeltaText: String
-    public let examTitle: String
-    public let trackTitle: String
-    public let daysRemaining: Int
-    public let streakDays: Int
     public let gaugeFraction: Double
+    public let targetFraction: Double
 
     public init(
+        headerText: String,
+        streakDays: Int,
         currentScoreText: String,
-        trajectoryText: String,
+        todayDeltaText: String,
+        isTodayPositive: Bool,
+        sinceBaselineText: String,
         targetScoreText: String,
         neededScoreText: String,
-        todayDeltaText: String,
-        examTitle: String,
-        trackTitle: String,
-        daysRemaining: Int,
-        streakDays: Int,
-        gaugeFraction: Double
+        gaugeFraction: Double,
+        targetFraction: Double
     ) {
+        self.headerText = headerText
+        self.streakDays = streakDays
         self.currentScoreText = currentScoreText
-        self.trajectoryText = trajectoryText
+        self.todayDeltaText = todayDeltaText
+        self.isTodayPositive = isTodayPositive
+        self.sinceBaselineText = sinceBaselineText
         self.targetScoreText = targetScoreText
         self.neededScoreText = neededScoreText
-        self.todayDeltaText = todayDeltaText
-        self.examTitle = examTitle
-        self.trackTitle = trackTitle
-        self.daysRemaining = daysRemaining
-        self.streakDays = streakDays
         self.gaugeFraction = gaugeFraction
+        self.targetFraction = targetFraction
     }
 
+    /// Yay saat 6 yönünden başlar, alttaki %24'lük boşluk kapalı kalır
+    private static let arcStart = 0.12
+    private static let arcSpan = 0.76
+
     public var body: some View {
-        VStack(spacing: 18) {
+        VStack(alignment: .leading, spacing: 20) {
             HStack {
-                HStack(spacing: 6) {
-                    Image(systemName: "graduationcap.fill")
-                        .foregroundStyle(AppTheme.cyanMainSubject)
-                    Text("\(examTitle) • \(trackTitle)")
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(AppTheme.textPrimary)
-                }
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
-                .background(AppTheme.surfaceElevated)
-                .clipShape(Capsule())
-
+                Text(headerText)
+                    .font(AppTheme.Typography.label)
+                    .foregroundStyle(AppTheme.textSecondary)
                 Spacer()
-
-                HStack(spacing: 10) {
-                    Label("\(streakDays) Gün", systemImage: "flame.fill")
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(AppTheme.amberMainVerb)
-                    Label("Sınava \(daysRemaining)g", systemImage: "calendar")
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(AppTheme.textSecondary)
-                }
+                Text("\(streakDays) gün seri")
+                    .font(AppTheme.Typography.meta)
+                    .foregroundStyle(AppTheme.textMuted)
             }
 
             HStack(spacing: 20) {
-                ZStack {
-                    Circle()
-                        .trim(from: 0.12, to: 0.88)
-                        .stroke(
-                            AppTheme.surfaceElevated,
-                            style: StrokeStyle(lineWidth: 14, lineCap: .round)
-                        )
-                        .rotationEffect(.degrees(90))
+                gauge
+                    .frame(width: 148, height: 148)
 
-                    Circle()
-                        .trim(from: 0.12, to: 0.12 + (0.76 * gaugeFraction))
-                        .stroke(
-                            AppTheme.primaryActionGradient,
-                            style: StrokeStyle(lineWidth: 14, lineCap: .round)
-                        )
-                        .rotationEffect(.degrees(90))
-                        .animation(.spring(response: 0.55, dampingFraction: 0.82), value: gaugeFraction)
-
-                    VStack(spacing: 2) {
-                        Text("TAHMİNİ PUAN")
-                            .font(.system(size: 9, weight: .bold))
-                            .foregroundStyle(AppTheme.textSecondary)
-                        Text(currentScoreText)
-                            .font(.system(size: 30, weight: .heavy, design: .rounded))
-                            .foregroundStyle(AppTheme.textPrimary)
-                        Text(todayDeltaText)
-                            .font(.caption2.weight(.bold))
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 2)
-                            .background(AppTheme.emeraldSuccess.opacity(0.20))
-                            .foregroundStyle(AppTheme.emeraldSuccess)
-                            .clipShape(Capsule())
-                    }
+                VStack(spacing: 12) {
+                    figureRow("Başlangıçtan beri", sinceBaselineText)
+                    Rectangle().fill(AppTheme.borderSubtle).frame(height: 1)
+                    figureRow("Hedef", targetScoreText)
+                    figureRow("Kalan", neededScoreText)
                 }
-                .frame(width: 138, height: 138)
-
-                VStack(alignment: .leading, spacing: 10) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Puan Sıçraması")
-                            .font(.caption2)
-                            .foregroundStyle(AppTheme.textSecondary)
-                        HStack(spacing: 4) {
-                            Image(systemName: "chart.line.uptrend.xyaxis")
-                                .foregroundStyle(AppTheme.emeraldSuccess)
-                            Text(trajectoryText)
-                                .font(.subheadline.weight(.bold))
-                                .foregroundStyle(AppTheme.textPrimary)
-                        }
-                    }
-
-                    Divider()
-                        .overlay(AppTheme.borderSubtle)
-
-                    HStack(spacing: 14) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Hedef Puan")
-                                .font(.caption2)
-                                .foregroundStyle(AppTheme.textSecondary)
-                            Text(targetScoreText)
-                                .font(.headline.weight(.bold))
-                                .foregroundStyle(AppTheme.cyanMainSubject)
-                        }
-
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Kalan Fark")
-                                .font(.caption2)
-                                .foregroundStyle(AppTheme.textSecondary)
-                            Text(neededScoreText)
-                                .font(.subheadline.weight(.bold))
-                                .foregroundStyle(AppTheme.amberMainVerb)
-                        }
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(maxWidth: .infinity)
             }
         }
-        .padding(18)
+        .padding(20)
         .background(AppTheme.surfaceCard)
         .overlay(
-            RoundedRectangle(cornerRadius: 20)
+            RoundedRectangle(cornerRadius: AppTheme.Radius.card)
                 .stroke(AppTheme.borderSubtle, lineWidth: 1)
         )
-        .clipShape(RoundedRectangle(cornerRadius: 20))
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.card))
+    }
+
+    private var gauge: some View {
+        let fill = Self.arcStart + Self.arcSpan * min(max(gaugeFraction, 0), 1)
+        let target = Self.arcStart + Self.arcSpan * min(max(targetFraction, 0), 1)
+        return ZStack {
+            Circle()
+                .trim(from: Self.arcStart, to: Self.arcStart + Self.arcSpan)
+                .stroke(AppTheme.Colors.muted, style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                .rotationEffect(.degrees(90))
+
+            Circle()
+                .trim(from: Self.arcStart, to: fill)
+                .stroke(AppTheme.Colors.primary500, style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                .rotationEffect(.degrees(90))
+                .animation(AppTheme.standardAnimation, value: gaugeFraction)
+
+            // Hedef çentiği: yayın üstünden geçen ince koyu çizgi
+            Circle()
+                .trim(from: target - 0.004, to: target + 0.004)
+                .stroke(AppTheme.Colors.neutral900, style: StrokeStyle(lineWidth: 18, lineCap: .butt))
+                .rotationEffect(.degrees(90))
+
+            VStack(spacing: 4) {
+                Text("Tahmini puan")
+                    .font(AppTheme.Typography.caption)
+                    .foregroundStyle(AppTheme.textSecondary)
+                Text(currentScoreText)
+                    .font(.system(size: 36, weight: .regular, design: .serif).monospacedDigit())
+                    .foregroundStyle(AppTheme.textPrimary)
+                Text(todayDeltaText)
+                    .font(AppTheme.Typography.meta)
+                    .foregroundStyle(isTodayPositive ? AppTheme.Colors.success : AppTheme.textMuted)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Tahmini puan \(currentScoreText), hedef \(targetScoreText)")
+    }
+
+    private func figureRow(_ label: String, _ value: String) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(label)
+                .font(AppTheme.Typography.caption)
+                .foregroundStyle(AppTheme.textSecondary)
+            Spacer(minLength: 8)
+            Text(value)
+                .font(.system(size: 15, weight: .medium).monospacedDigit())
+                .foregroundStyle(AppTheme.textPrimary)
+        }
     }
 }
 
-/// Soru Tipi Karnesi (Category Mastery & Potential Score Gain Card)
+/// Soru tipi karnesi: kazanılabilecek puana göre sıralı liste, ince çubuklar.
+/// Vurgu rengi yalnızca en zayıf iki soru tipinde; diğerleri nötr.
 public struct ScoreReportCardView: View {
     public let reportCard: ScoreReportCard
 
@@ -160,71 +136,81 @@ public struct ScoreReportCardView: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("Soru Tipi Karnesi (80 Soru Ağırlıklı)")
-                        .font(.headline.weight(.bold))
+        let records = reportCard.recordsRankedByPotentialGain
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .firstTextBaseline) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Soru tipi karnesi")
+                        .font(AppTheme.Typography.titleMedium)
                         .foregroundStyle(AppTheme.textPrimary)
-                    Text("Her soru 1.25 puan • Potansiyel puan kazancına göre sıralandı")
-                        .font(.caption)
+                    Text("80 soru · her soru 1.25 puan")
+                        .font(AppTheme.Typography.caption)
                         .foregroundStyle(AppTheme.textSecondary)
                 }
                 Spacer()
+                Text("Olası kazanç")
+                    .font(AppTheme.Typography.caption)
+                    .foregroundStyle(AppTheme.textMuted)
             }
+            .padding(.bottom, 8)
 
-            ForEach(reportCard.categoryRecords) { record in
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack {
-                        Image(systemName: record.category.iconName)
-                            .foregroundStyle(AppTheme.cyanMainSubject)
-                        Text(record.category.titleTr)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(AppTheme.textPrimary)
-                        Spacer()
-                        Text(String(format: "+%.2f puan cepte", record.potentialScoreGain))
-                            .font(.caption.weight(.bold))
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 4)
-                            .background(AppTheme.emeraldSuccess.opacity(0.18))
-                            .foregroundStyle(AppTheme.emeraldSuccess)
-                            .clipShape(Capsule())
-                    }
-
-                    GeometryReader { geo in
-                        ZStack(alignment: .leading) {
-                            Capsule()
-                                .fill(AppTheme.surfaceElevated)
-                                .frame(height: 8)
-                            Capsule()
-                                .fill(AppTheme.primaryActionGradient)
-                                .frame(width: max(12, geo.size.width * record.currentMasteryRatio), height: 8)
-                        }
-                    }
-                    .frame(height: 8)
-
-                    HStack {
-                        Text("Ustalık: %\(record.masteryPercentageInt) (\(record.category.examQuestionCount) Soru = \(String(format: "%.1f", record.category.maxScorePoints)) Puan)")
-                            .font(.caption2)
-                            .foregroundStyle(AppTheme.textSecondary)
-                        Spacer()
-                    }
-
-                    Text(record.diagnosticNoteTr)
-                        .font(.caption)
-                        .foregroundStyle(AppTheme.amberMainVerb)
+            ForEach(Array(records.enumerated()), id: \.element.id) { index, record in
+                if index > 0 {
+                    Rectangle().fill(AppTheme.borderSubtle).frame(height: 1)
                 }
-                .padding(12)
-                .background(AppTheme.backgroundDark.opacity(0.55))
-                .clipShape(RoundedRectangle(cornerRadius: 14))
+                row(record, isFocus: reportCard.topWeakCategories.contains(record.category))
             }
         }
-        .padding(18)
+        .padding(20)
         .background(AppTheme.surfaceCard)
         .overlay(
-            RoundedRectangle(cornerRadius: 20)
+            RoundedRectangle(cornerRadius: AppTheme.Radius.card)
                 .stroke(AppTheme.borderSubtle, lineWidth: 1)
         )
-        .clipShape(RoundedRectangle(cornerRadius: 20))
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.card))
+    }
+
+    private func row(_ record: CategoryMasteryRecord, isFocus: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 10) {
+                Image(systemName: record.category.iconName)
+                    .font(.system(size: 15))
+                    .foregroundStyle(AppTheme.textMuted)
+                    .frame(width: 20)
+                Text(record.category.titleTr)
+                    .font(AppTheme.Typography.bodyMedium.weight(.medium))
+                    .foregroundStyle(AppTheme.textPrimary)
+                    .lineLimit(1)
+                Spacer(minLength: 8)
+                Text(String(format: "+%.2f", record.potentialScoreGain))
+                    .font(.system(size: 14, weight: .medium).monospacedDigit())
+                    .foregroundStyle(isFocus ? AppTheme.Colors.primary700 : AppTheme.textSecondary)
+            }
+
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(AppTheme.Colors.muted)
+                    Capsule()
+                        .fill(isFocus ? AppTheme.Colors.primary500 : AppTheme.Colors.neutral500.opacity(0.45))
+                        .frame(width: max(4, geo.size.width * record.currentMasteryRatio))
+                }
+            }
+            .frame(height: 4)
+            .padding(.leading, 30)
+
+            Text("%\(record.masteryPercentageInt) ustalık · \(record.category.examQuestionCount) soru · \(String(format: "%.2f", record.category.maxScorePoints)) puan")
+                .font(AppTheme.Typography.meta)
+                .foregroundStyle(AppTheme.textMuted)
+                .padding(.leading, 30)
+
+            if isFocus {
+                Text(record.diagnosticNoteTr)
+                    .font(AppTheme.Typography.caption)
+                    .foregroundStyle(AppTheme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.leading, 30)
+            }
+        }
+        .padding(.vertical, 12)
     }
 }

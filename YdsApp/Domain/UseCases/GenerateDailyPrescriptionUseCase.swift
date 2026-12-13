@@ -142,7 +142,7 @@ public struct GenerateDailyPrescriptionUseCase: Sendable {
                     referenceItemId: mistake.id,
                     titleTr: "Hata Kumbarası: \(mistake.grammarRuleTitleTr)",
                     subtitleTr: mistake.isSkipped
-                        ? "Boş Bıraktığın Soru: doğru cevap \(mistake.correctOptionText)"
+                        ? "Boş bıraktığın soru · doğru cevap \(mistake.correctOptionText)"
                         : "Tuzak Tekrarı: \(mistake.selectedWrongOptionText) yerine \(mistake.correctOptionText)",
                     estimatedScoreImpact: 0.07,
                     isCompleted: isCompleted,

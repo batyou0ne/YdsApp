@@ -27,98 +27,83 @@ public extension Color {
     }
 }
 
-// MARK: - Glow Nature Design System Tokens
+// MARK: - Design Tokens
+// Yön: sakin, kesin, biraz akademik. Dünya: sınav kâğıdı, optik form ve kütüphane masası.
+// Yüzeyler sıcak-nötr kâğıt tonlarında kalır; renk yalnızca yosun yeşili vurguda ve puan göstergesinde.
 public enum AppTheme {
 
-    // MARK: 2.1 Renkler (Design Tokens)
+    // MARK: Renkler
     public enum Colors {
-        // Backgrounds
-        public static let appBackground = Color(hex: "FAFAF8")        // #FAFAF8: Kırık beyaz / açık krem zemin
-        public static let surface = Color(hex: "FFFFFF")              // #FFFFFF: Kartlar, arama, ikon butonları
-        public static let muted = Color(hex: "F2F2F0")                // #F2F2F0: Kategori chip zemini, pasif alanlar
-        public static let presentation = Color(hex: "E0DFDD")         // #E0DFDD: Mockup sunum zemini
+        // Yüzeyler (sıcak-nötr rampa)
+        public static let appBackground = Color(hex: "F7F6F2")        // Sayfa zemini: kâğıt
+        public static let surface = Color(hex: "FFFFFF")              // Kartlar
+        public static let muted = Color(hex: "EFEEE8")                // Yükseltilmiş yüzey: seçili satır, iz, girdi
+        public static let presentation = Color(hex: "E4E2DB")
 
-        // Primary (Lime / Zeytin Yeşili)
-        public static let primary500 = Color(hex: "8FB83A")           // #8FB83A: Ana lime yeşil (Add to Cart, seçili chip)
-        public static let primary400 = Color(hex: "A7CC4A")           // #A7CC4A: Banner gradient açık ucu
-        public static let primary300 = Color(hex: "C3DB74")           // #C3DB74: Banner gradient açık ucu
-        public static let primary100 = Color(hex: "E6EEC8")           // #E6EEC8: Aktif nav pill zemini, hafif vurgu
-        public static let primary700 = Color(hex: "5E7D1F")           // #5E7D1F: İkon / metin koyu yeşil
+        // Vurgu: yosun yeşili (markanın yeşili, beyaz metinle 4.5:1 üstü kontrast)
+        public static let primary500 = Color(hex: "5A7A1E")           // Birincil aksiyon dolgusu, seçim, gösterge yayı
+        public static let primary400 = Color(hex: "5A7A1E")           // Eski gradyan ucu: artık düz renk
+        public static let primary300 = Color(hex: "5A7A1E")
+        public static let primary100 = Color(hex: "EAEEDD")           // Vurgunun çok açık zemini (az kullan)
+        public static let primary700 = Color(hex: "46601A")           // Vurgu metin olarak
 
-        // Neutrals
-        public static let neutral900 = Color(hex: "121212")           // #121212: Siyah butonlar, başlıklar
-        public static let neutral700 = Color(hex: "3A3A3A")           // #3A3A3A: Gövde koyusu
-        public static let neutral500 = Color(hex: "8E8E8E")           // #8E8E8E: İkincil metin, placeholder, etiketler
-        public static let neutral300 = Color(hex: "D9D9D7")           // #D9D9D7: İnce çizgi, pasif nokta, stepper çerçevesi
-        public static let neutral100 = Color(hex: "F5F5F3")           // #F5F5F3: İnce kart zemini / progress izi
+        // Metin rolleri
+        public static let neutral900 = Color(hex: "1C1B18")           // Birincil metin
+        public static let neutral700 = Color(hex: "4F4C45")           // İkincil metin
+        public static let neutral500 = Color(hex: "75716A")           // Soluk metin, ikonlar, meta
+        public static let neutral300 = Color(hex: "DCDAD3")           // Ayırıcı / kılçık çizgi
+        public static let neutral100 = Color(hex: "F2F1EC")           // İlerleme izi
 
-        // Text
-        public static let textOnPrimary = Color(hex: "FFFFFF")        // Yeşil buton üstü metin
-        public static let textOnDark = Color(hex: "FFFFFF")           // Siyah buton üstü metin
+        public static let textOnPrimary = Color(hex: "FFFFFF")
+        public static let textOnDark = Color(hex: "FFFFFF")
 
-        // Semantics
-        public static let success = Color(hex: "6FA82B")              // #6FA82B: Doğru cevap
-        public static let error = Color(hex: "E5604F")                // #E5604F: Yanlış cevap (yumuşak mercan)
-        public static let warning = Color(hex: "F2B544")              // #F2B544: Streak / uyarı (kehribar)
+        // Anlamsal renkler (paletin içinde kalacak kadar yumuşatılmış)
+        public static let success = Color(hex: "2F7D45")
+        public static let error = Color(hex: "C4473B")
+        public static let warning = Color(hex: "A86B12")
     }
 
-    // MARK: 2.2 Tipografi Ölçeği
+    // MARK: Tipografi
+    // Arayüz SF Pro; büyük puan ve sayfa başlıkları New York (sınav kâğıdı hissi).
+    // Hiyerarşi boyut ve renkle kurulur, ağırlıkla değil (400–500, nadiren 600).
     public enum Typography {
-        /// 28 / 34 SemiBold - Ekran büyük başlıkları
-        public static let display = Font.system(size: 28, weight: .semibold, design: .rounded)
-
-        /// 20 / 26 SemiBold - "Detay" sayfa başlığı, öne çıkan başlıklar
-        public static let titleLarge = Font.system(size: 20, weight: .semibold, design: .rounded)
-
-        /// 18 / 24 SemiBold - Bölüm başlıkları ("Kategoriler", "Sana Özel Dersler")
-        public static let titleMedium = Font.system(size: 18, weight: .semibold, design: .rounded)
-
-        /// 16 / 24 Medium - Ders/kart adı, buton metni
-        public static let bodyLarge = Font.system(size: 16, weight: .medium, design: .rounded)
-
-        /// 14 / 20 Regular - Açıklama metinleri
-        public static let bodyMedium = Font.system(size: 14, weight: .regular, design: .rounded)
-
-        /// 13 / 16 Medium - Chip, küçük etiketler, "Tümünü gör"
-        public static let label = Font.system(size: 13, weight: .medium, design: .rounded)
-
-        /// 12 / 16 Regular - Alt bilgi, gri etiket ("Zorluk Seç", "Açıklama")
-        public static let caption = Font.system(size: 12, weight: .regular, design: .rounded)
-
-        /// 20 / 24 SemiBold - Sayısal vurgular (puan, süre, sayaç)
-        public static let numeric = Font.system(size: 20, weight: .semibold, design: .rounded)
+        public static let display = Font.system(size: 28, weight: .medium, design: .serif)
+        public static let titleLarge = Font.system(size: 20, weight: .medium)
+        public static let titleMedium = Font.system(size: 17, weight: .medium)
+        public static let bodyLarge = Font.system(size: 16, weight: .medium)
+        public static let bodyMedium = Font.system(size: 14, weight: .regular)
+        public static let label = Font.system(size: 13, weight: .medium)
+        public static let caption = Font.system(size: 12, weight: .regular)
+        public static let numeric = Font.system(size: 20, weight: .medium).monospacedDigit()
+        /// Meta ve küçük sayılar: tablo rakamlı küçük yazı
+        public static let meta = Font.system(size: 12, weight: .regular).monospacedDigit()
     }
 
-    // MARK: 2.3 Boşluk, Radius, Gölgeler
+    // MARK: Boşluk, Radius, Gölgeler (4px ızgara)
     public enum Spacing {
         public static let xs: CGFloat = 4
         public static let sm: CGFloat = 8
         public static let md: CGFloat = 12
         public static let base: CGFloat = 16
         public static let lg: CGFloat = 20
-        public static let screenPadding: CGFloat = 24
+        public static let screenPadding: CGFloat = 20
         public static let xl: CGFloat = 32
     }
 
     public enum Radius {
         public static let pill: CGFloat = 999
-        public static let card: CGFloat = 24
-        public static let banner: CGFloat = 28
-        public static let chip: CGFloat = 14
-        public static let input: CGFloat = 999
-        public static let sheet: CGFloat = 32
-        public static let stepper: CGFloat = 12
+        public static let card: CGFloat = 16
+        public static let banner: CGFloat = 20
+        public static let chip: CGFloat = 10
+        public static let input: CGFloat = 10
+        public static let sheet: CGFloat = 24
+        public static let stepper: CGFloat = 10
     }
 
     public enum Shadows {
-        /// shadow.soft: 0 4 16 rgba(0,0,0,0.06) - İkon butonları, arama çubuğu
-        public static let soft = ShadowConfig(color: Color.black.opacity(0.06), radius: 8, x: 0, y: 4)
-
-        /// shadow.float: 0 8 30 rgba(0,0,0,0.10) - Alt yüzer navigasyon, alt aksiyon çubuğu
-        public static let float = ShadowConfig(color: Color.black.opacity(0.10), radius: 15, x: 0, y: 8)
-
-        /// shadow.card: 0 2 12 rgba(0,0,0,0.05) - Ürün/ders kartları
-        public static let card = ShadowConfig(color: Color.black.opacity(0.05), radius: 6, x: 0, y: 2)
+        public static let soft = ShadowConfig(color: Color.black.opacity(0.05), radius: 2, x: 0, y: 1)
+        public static let float = ShadowConfig(color: Color.black.opacity(0.08), radius: 12, x: 0, y: 8)
+        public static let card = ShadowConfig(color: Color.black.opacity(0.04), radius: 2, x: 0, y: 1)
     }
 
     public struct ShadowConfig {
@@ -128,35 +113,37 @@ public enum AppTheme {
         public let y: CGFloat
     }
 
-    // MARK: Gradients & Shapes
+    // MARK: Dolgular
+    // Renkten renge gradyan yok: eski gradyan adları düz vurgu rengine bağlı kalır.
     public static let bannerGradient = LinearGradient(
-        colors: [Colors.primary400, Colors.primary300],
-        startPoint: .topLeading,
-        endPoint: .bottomTrailing
-    )
-
-    public static let primaryActionGradient = LinearGradient(
-        colors: [Colors.primary500, Colors.primary400],
-        startPoint: .topLeading,
-        endPoint: .bottomTrailing
-    )
-
-    public static let softCardGradient = LinearGradient(
-        colors: [Color.white, Color(hex: "F8F9F3")],
+        colors: [Colors.primary500, Colors.primary500],
         startPoint: .top,
         endPoint: .bottom
     )
 
-    // MARK: Animasyon Tokenları (180-280ms, easeOutCubic)
-    public static let standardAnimation = Animation.timingCurve(0.215, 0.61, 0.355, 1.0, duration: 0.24)
-    public static let quickAnimation = Animation.timingCurve(0.215, 0.61, 0.355, 1.0, duration: 0.18)
-    public static let pillTransitionAnimation = Animation.timingCurve(0.215, 0.61, 0.355, 1.0, duration: 0.25)
+    public static let primaryActionGradient = LinearGradient(
+        colors: [Colors.primary500, Colors.primary500],
+        startPoint: .top,
+        endPoint: .bottom
+    )
+
+    public static let softCardGradient = LinearGradient(
+        colors: [Colors.surface, Colors.surface],
+        startPoint: .top,
+        endPoint: .bottom
+    )
+
+    // MARK: Hareket: tek eğri cubic-bezier(0.22, 1, 0.36, 1)
+    public static let standardAnimation = Animation.timingCurve(0.22, 1, 0.36, 1, duration: 0.3)
+    public static let quickAnimation = Animation.timingCurve(0.22, 1, 0.36, 1, duration: 0.16)
+    public static let pillTransitionAnimation = Animation.timingCurve(0.22, 1, 0.36, 1, duration: 0.2)
 
     // MARK: - Geriye Dönük Uyumluluk (Legacy Screen & Seed Aliases)
     public static let backgroundDark = Colors.appBackground
     public static let surfaceCard = Colors.surface
     public static let surfaceElevated = Colors.muted
-    public static let borderSubtle = Colors.neutral300.opacity(0.6)
+    /// Kılçık çizgi: birincil metnin %8'i
+    public static let borderSubtle = Colors.neutral900.opacity(0.08)
 
     public static let emeraldSuccess = Colors.success
     public static let amberMainVerb = Colors.warning
@@ -166,7 +153,7 @@ public enum AppTheme {
     public static let proGold = Colors.primary500
 
     public static let textPrimary = Colors.neutral900
-    public static let textSecondary = Colors.neutral500
+    public static let textSecondary = Colors.neutral700
     public static let textMuted = Colors.neutral500
 
     public static let proCrownGradient = bannerGradient
@@ -219,8 +206,7 @@ public struct BouncyPressButtonStyle: ButtonStyle {
     public init() {}
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.97 : 1.0)
-            .opacity(configuration.isPressed ? 0.92 : 1.0)
+            .scaleEffect(configuration.isPressed ? 0.98 : 1.0)
             .animation(AppTheme.quickAnimation, value: configuration.isPressed)
     }
 }

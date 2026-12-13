@@ -86,40 +86,39 @@ public struct FloatingBottomNav<Tab: FloatingNavTab>: View {
                     }
                 } label: {
                     HStack(spacing: 8) {
-                        Image(systemName: isSelected ? tab.navFilledIcon : tab.navOutlineIcon)
-                            .font(.system(size: 20, weight: isSelected ? .bold : .medium))
-                            .foregroundStyle(isSelected ? AppTheme.Colors.primary700 : AppTheme.Colors.neutral700)
-
+                        Image(systemName: tab.navOutlineIcon)
+                            .font(.system(size: 18, weight: .regular))
+                            .frame(width: 22)
                         if isSelected {
                             Text(tab.navTitleTr)
                                 .font(AppTheme.Typography.label)
-                                .fontWeight(.semibold)
-                                .foregroundStyle(AppTheme.Colors.primary700)
-                                .transition(.opacity.combined(with: .scale(scale: 0.9)))
+                                .lineLimit(1)
+                                .fixedSize()
+                                .transition(.opacity)
                         }
                     }
-                    .padding(.horizontal, isSelected ? 16 : 14)
-                    .padding(.vertical, 12)
+                    .foregroundStyle(isSelected ? AppTheme.Colors.neutral900 : AppTheme.Colors.neutral500)
+                    .padding(.horizontal, isSelected ? 16 : 12)
+                    .frame(height: 44)
+                    .frame(maxWidth: isSelected ? nil : .infinity)
                     .background(
-                        Group {
-                            if isSelected {
-                                Capsule()
-                                    .fill(AppTheme.Colors.primary100)
-                            } else {
-                                Color.clear
-                            }
-                        }
+                        Capsule()
+                            .fill(isSelected ? AppTheme.Colors.muted : Color.clear)
                     )
+                    .contentShape(Capsule())
                 }
                 .bouncyPressEffect()
+                .accessibilityLabel(tab.navTitleTr)
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }
-        .padding(.horizontal, 10)
-        .frame(height: 68)
+        .padding(.horizontal, 8)
+        .frame(height: 60)
         .background(AppTheme.Colors.surface)
         .clipShape(Capsule())
+        .overlay(Capsule().stroke(AppTheme.borderSubtle, lineWidth: 1))
         .glowShadow(AppTheme.Shadows.float)
         .padding(.horizontal, AppTheme.Spacing.base)
-        .padding(.bottom, 14)
+        .padding(.bottom, 12)
     }
 }

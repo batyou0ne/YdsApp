@@ -91,10 +91,10 @@ public struct DashboardViewState: Equatable, Sendable {
     /// Deneme kartının alt satırı: geçmiş varsa son puan + değişim, yoksa format özeti.
     public var mockExamSubtitleTr: String {
         guard let trend = mockExamTrend else {
-            return "Gerçek bölüm sırası · 20 / 40 / 80 soru · bölüm karnesi"
+            return "Gerçek bölüm sırası · 20, 40 ya da 80 soru"
         }
-        var text = String(format: "Son deneme %.2f puan", trend.latestScore)
-        if let delta = trend.deltaTextTr { text += " (\(delta))" }
+        var text = String(format: "Son deneme %.2f", trend.latestScore)
+        if let delta = trend.deltaTextTr { text += " · öncekine göre \(delta)" }
         text += " · \(trend.attemptCount) deneme"
         return text
     }
@@ -112,7 +112,7 @@ public struct DashboardViewState: Equatable, Sendable {
     public var requiredDailyGainTr: String? {
         guard let countdown = examCountdown else { return nil }
         let gain = countdown.requiredDailyGain(currentScore: profile.currentEstimatedScore, targetScore: profile.targetScore)
-        return gain > 0 ? String(format: "+%.2f puan/gün", gain) : nil
+        return gain > 0 ? String(format: "+%.2f puan", gain) : nil
     }
 
     public var formattedCurrentScore: String {
@@ -128,11 +128,11 @@ public struct DashboardViewState: Equatable, Sendable {
     }
 
     public var formattedNeededScore: String {
-        String(format: "+%.2f Puan Kaldı", profile.neededScore)
+        String(format: "%.2f", profile.neededScore)
     }
 
     public var formattedTodayDelta: String {
-        String(format: "+%.2f puan", profile.todayEarnedScoreDelta)
+        String(format: "+%.2f bugün", profile.todayEarnedScoreDelta)
     }
 
     public var scoreTrajectorySummaryTr: String {
@@ -154,40 +154,62 @@ public struct DashboardViewState: Equatable, Sendable {
         let completed = dailyPrescription.completedStepsCount
         let total = max(14, dailyPrescription.totalStepsCount)
         if completed == 0 {
-            return "Günün 15 Dakikalık Antrenmanını Başlat (14 Adım)"
+            return "Günün planını başlat"
         } else if completed < total {
-            return "Günün Antrenmanına Devam Et (\(completed)/\(total) Adım)"
+            return "Devam et · \(completed)/\(total)"
         } else {
-            return "Günün Antrenmanı Tamamlandı (+0.55 Puan Eklendi!)"
+            return "Bugünün planı tamam"
         }
     }
 
     public var freeTierGatingSubtitleTr: String {
         if profile.subscriptionTier.isPro {
-            return "Pro Aktif • 14 Adımlık Tam Reçete ve Alan Filtreleri Açık"
+            return "Pro · tüm plan ve alanlar açık"
         } else {
-            return "Ücretsiz Plan • İlk 7 Adım (%50) Açık • 8. Adımda Pro Kilidi"
+            return "Ücretsiz plan · ilk 7 adım açık"
         }
     }
 
     public var checkInCardTitleTr: String {
-        checkInEligibility.isEligible ? "Haftalık Check-In Hazır!" : "Haftalık Check-In"
+        "Haftalık check-in"
     }
 
     public var checkInCardSubtitleTr: String {
         if checkInEligibility.isEligible {
-            return "15 soru • 20 dakika • Puanını kalibre et"
+            return "15 soru · 20 dakika · puanını yeniden ölçer"
         } else {
-            return "\(checkInEligibility.daysUntilNextAvailable) gün sonra tekrar açılacak"
+            return "\(checkInEligibility.daysUntilNextAvailable) gün sonra açılır"
         }
     }
 
     public var lastCheckInScoreDisplayTr: String {
         if let score = profile.lastCheckInScore ?? latestCheckInReport?.scoreAfter {
-            return String(format: "Son Check-In: %.2f puan", score)
+            return String(format: "Son check-in %.2f puan", score)
         } else {
-            return "Henüz Check-In çözülmedi"
+            return "Henüz check-in yapılmadı"
         }
+    }
+
+    /// Check-in durumu, cümle düzeninde ("Hazır", "Yarın", "3 gün sonra")
+    public var checkInStatusTr: String {
+        if checkInEligibility.isEligible { return "Hazır" }
+        if checkInEligibility.daysUntilNextAvailable == 1 { return "Yarın" }
+        return "\(checkInEligibility.daysUntilNextAvailable) gün sonra"
+    }
+
+    /// Hedefe kalan fark sıfır mı (gösterge ve metin için)
+    public var isTargetReached: Bool { profile.neededScore <= 0 }
+
+    /// Göstergedeki hedef çizgisinin yeri (0–1)
+    public var gaugeTargetFraction: Double {
+        min(max(profile.targetScore / 100.0, 0), 1)
+    }
+
+    /// Başlangıç puanından bu yana değişim, örn. "+3.50" ya da "0.00"
+    public var sinceBaselineDeltaTr: String {
+        let delta = profile.currentEstimatedScore - profile.initialEstimatedScore
+        if abs(delta) < 0.005 { return "0.00" }
+        return String(format: "%@%.2f", delta > 0 ? "+" : "−", abs(delta))
     }
 }
 
