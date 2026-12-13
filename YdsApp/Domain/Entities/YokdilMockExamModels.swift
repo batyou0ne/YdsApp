@@ -27,7 +27,7 @@ public enum YokdilMockExamFormat: String, Codable, CaseIterable, Equatable, Send
     }
 
     public var subtitleTr: String {
-        "\(questionCount) soru · \(durationMinutes) dk · gerçek bölüm sırası"
+        "\(questionCount) soru · \(durationMinutes) dk"
     }
 
     /// Bölüm başına soru sayıları (en büyük kalan yöntemiyle; toplam = `questionCount`).

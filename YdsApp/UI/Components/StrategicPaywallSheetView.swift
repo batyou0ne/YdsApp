@@ -28,6 +28,12 @@ public struct StrategicPaywallSheetView: View {
         self.onContinueFree = onContinueFree
     }
 
+    /// Hedef zaten geçildiyse "82.50 → 70.00" gibi geriye giden ok gösterme
+    private var isAboveTarget: Bool {
+        guard let current = Double(currentScoreText), let target = Double(targetScoreText) else { return false }
+        return target <= current
+    }
+
     public var body: some View {
         ScrollView {
             VStack(spacing: 20) {
@@ -36,7 +42,7 @@ public struct StrategicPaywallSheetView: View {
                         .font(AppTheme.Typography.label)
                         .foregroundStyle(AppTheme.textSecondary)
 
-                    Text("\(currentScoreText) → \(targetScoreText)")
+                    Text(isAboveTarget ? currentScoreText : "\(currentScoreText) → \(targetScoreText)")
                         .font(.system(size: 32, weight: .regular, design: .serif).monospacedDigit())
                         .foregroundStyle(AppTheme.textPrimary)
 

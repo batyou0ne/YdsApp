@@ -245,16 +245,16 @@ public struct EvaluateYokdilMockExamUseCase: Sendable {
     ) -> String {
         var parts: [String] = []
         if projected >= target {
-            parts.append(String(format: "Hedefin %.2f; bu denemeyle %.2f puan bandındasın. Hedefi korumak için haftada bir tam deneme yeterli.", target, projected))
+            parts.append("Hedefin üstündesin. Haftada bir tam deneme yeterli.")
         } else {
             let needCorrect = YokdilExamBlueprint.requiredCorrectCount(forTargetScore: target)
-            parts.append(String(format: "Hedefe %.2f puan var: gerçek sınavda en az %d/80 doğru gerekiyor.", target - projected, needCorrect))
+            parts.append("Hedef için \(needCorrect)/80 doğru gerek.")
         }
         if let weakest, weakest.lostPoints > 0 {
-            parts.append(String(format: "En çok puan kaybettiğin bölüm: %@ (−%.2f puan). Önümüzdeki hafta önceliğin bu bölüm.", weakest.titleTr, weakest.lostPoints))
+            parts.append(String(format: "Bu hafta öncelik: %@ (−%.2f puan).", weakest.titleTr, weakest.lostPoints))
         }
         if blank > 0 {
-            parts.append(String(format: "%d soruyu boş bıraktın. YÖKDİL'de yanlış doğruyu götürmez: rastgele işaretlemek bile ortalama +%.2f puan demekti. Boş bırakma.", blank, blankGain))
+            parts.append(String(format: "%d boş soru: işaretlesen ortalama +%.2f puan gelirdi.", blank, blankGain))
         }
         return parts.joined(separator: " ")
     }

@@ -142,6 +142,23 @@ public struct DashboardScreen: View {
             }
 
             Button {
+                viewModel.onEvent(.toggleDailyReminder)
+            } label: {
+                Image(systemName: viewModel.state.isDailyReminderEnabled ? "bell" : "bell.slash")
+                    .font(.system(size: 16))
+                    .foregroundStyle(viewModel.state.isDailyReminderEnabled ? AppTheme.Colors.primary500 : AppTheme.textSecondary)
+                    .frame(width: 32, height: 32)
+                    .background(AppTheme.Colors.surface)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 8)
+                            .stroke(AppTheme.borderSubtle, lineWidth: 1)
+                    )
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+            }
+            .bouncyPressEffect()
+            .accessibilityLabel(viewModel.state.isDailyReminderEnabled ? "Günlük hatırlatmayı kapat" : "Günlük hatırlatmayı aç")
+
+            Button {
                 viewModel.onEvent(.restartOnboardingDiagnostic)
             } label: {
                 Image(systemName: "stethoscope")

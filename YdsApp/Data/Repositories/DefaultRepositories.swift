@@ -441,6 +441,10 @@ public struct AppDependencyContainer: Sendable {
     public let evaluateYokdilMockExamUseCase: EvaluateYokdilMockExamUseCase
     public let yokdilExamCountdownUseCase: YokdilExamCountdownUseCase
     public let yokdilMockExamTrendUseCase: YokdilMockExamTrendUseCase
+    public let wordRaceUseCase: WordRaceUseCase
+    public let studyReminderPolicy: StudyReminderPolicy
+    public let pronunciationSpeaker: any PronunciationSpeaking
+    public let studyReminderScheduler: any StudyReminderScheduling
 
     public init(
         userStudyRepository: any UserStudyRepository = DefaultUserStudyRepository(),
@@ -453,8 +457,14 @@ public struct AppDependencyContainer: Sendable {
         mockExamHistoryRepository: any YokdilMockExamHistoryRepository = DefaultYokdilMockExamHistoryRepository(),
         runAdaptiveOnboardingDiagnosticUseCase: RunAdaptiveOnboardingDiagnosticUseCase = RunAdaptiveOnboardingDiagnosticUseCase(
             engine: AdaptiveDiagnosticEngine(randomness: SystemRandomnessProvider())
-        )
+        ),
+        pronunciationSpeaker: any PronunciationSpeaking = SystemPronunciationSpeaker(),
+        studyReminderScheduler: any StudyReminderScheduling = LocalStudyReminderScheduler()
     ) {
+        self.pronunciationSpeaker = pronunciationSpeaker
+        self.studyReminderScheduler = studyReminderScheduler
+        self.wordRaceUseCase = WordRaceUseCase()
+        self.studyReminderPolicy = StudyReminderPolicy()
         self.userStudyRepository = userStudyRepository
         self.sentenceXRayRepository = sentenceXRayRepository
         self.vocabularyRepository = vocabularyRepository

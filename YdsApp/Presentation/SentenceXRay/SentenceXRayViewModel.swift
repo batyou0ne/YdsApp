@@ -102,7 +102,7 @@ public final class SentenceXRayViewModel: ObservableObject {
             !checkEntitlementUseCase.canSwitchAcademicTrackFilter(tier: state.profile.subscriptionTier) {
             updateState(
                 isPaywallPresented: true,
-                paywallReasonTr: "YÖKDİL Sağlık, Fen, Sosyal ve Genel YDS Cümle Röntgeni filtreleri arasında sınırsız geçiş yapmak için YÖKDİL Pro'ya yükselt."
+                paywallReasonTr: "Üç alanın cümleleri Pro'da."
             )
             return
         }
@@ -153,7 +153,7 @@ public final class SentenceXRayViewModel: ObservableObject {
             updateState(
                 isXRayActive: false,
                 isPaywallPresented: true,
-                paywallReasonTr: "Günlük ücretsiz 1/1 Cümle Röntgeni hakkını kullandın. 4-5 satırlık tüm akademik cümlelerin Özne-Yüklem-Bağlaç iskeletini sınırsız açmak Pro'da."
+                paywallReasonTr: "Bugünkü ücretsiz röntgenini kullandın. Sınırsız röntgen Pro'da."
             )
             return
         }

@@ -47,6 +47,8 @@ public struct DashboardViewState: Equatable, Sendable {
     public let examCountdown: YokdilExamCountdownUseCase.Countdown?
     /// Deneme geçmişinden türetilen puan trendi (hiç deneme yoksa nil)
     public let mockExamTrend: YokdilMockExamTrend?
+    /// Günlük çalışma hatırlatması açık mı (platform servisinden okunur)
+    public let isDailyReminderEnabled: Bool
 
     public init(
         profile: UserStudyProfile = UserStudyProfile(hasCompletedOnboarding: true),
@@ -70,8 +72,10 @@ public struct DashboardViewState: Equatable, Sendable {
         isWeeklyCheckInSheetPresented: Bool = false,
         isMockExamPresented: Bool = false,
         examCountdown: YokdilExamCountdownUseCase.Countdown? = nil,
-        mockExamTrend: YokdilMockExamTrend? = nil
+        mockExamTrend: YokdilMockExamTrend? = nil,
+        isDailyReminderEnabled: Bool = false
     ) {
+        self.isDailyReminderEnabled = isDailyReminderEnabled
         self.profile = profile
         self.reportCard = reportCard
         self.dailyPrescription = dailyPrescription
@@ -166,7 +170,7 @@ public struct DashboardViewState: Equatable, Sendable {
         if profile.subscriptionTier.isPro {
             return "Pro · tüm plan ve alanlar açık"
         } else {
-            return "Ücretsiz plan · ilk 7 adım açık"
+            return "Ücretsiz · 7/14 adım açık"
         }
     }
 
@@ -228,4 +232,5 @@ public enum DashboardUiEvent: Sendable {
     case dismissWeeklyCheckIn
     case openMockExam
     case dismissMockExam
+    case toggleDailyReminder
 }

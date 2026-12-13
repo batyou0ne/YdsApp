@@ -29,6 +29,9 @@ public struct Vocab3DScreen: View {
                             onSelectDimensionQuiz: { dimension in
                                 viewModel.onEvent(.switchInteractionMode(.dimensionQuiz))
                                 viewModel.onEvent(.selectDimensionTab(dimension))
+                            },
+                            onPronounce: { text in
+                                viewModel.onEvent(.pronounce(text))
                             }
                         )
 
@@ -50,9 +53,14 @@ public struct Vocab3DScreen: View {
 
                     case .dimensionQuiz:
                         dimensionQuizView(state: state, card: card)
+
+                    case .wordRace:
+                        wordRaceView(race: state.wordRace)
                     }
 
-                    cardNavigationFooter(state: state)
+                    if state.interactionMode != .wordRace {
+                        cardNavigationFooter(state: state)
+                    }
                 }
             }
             .padding(20)
@@ -85,10 +93,103 @@ public struct Vocab3DScreen: View {
 
     // MARK: - Subviews
 
+    @ViewBuilder
+    private func wordRaceView(race: WordRaceViewState) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            switch race.phase {
+            case .ready:
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("60 saniyede kaç anlam bilirsin")
+                        .font(AppTheme.Typography.titleMedium)
+                        .foregroundStyle(AppTheme.textPrimary)
+                    Text("Kelimeyi gör, doğru anlamı seç. Kaçırdıkların sonunda listelenir")
+                        .font(AppTheme.Typography.caption)
+                        .foregroundStyle(AppTheme.textSecondary)
+                    if race.bestCorrectCount > 0 {
+                        Text("En iyin \(race.bestCorrectCount) doğru")
+                            .font(AppTheme.Typography.meta)
+                            .foregroundStyle(AppTheme.textMuted)
+                    }
+                }
+                raceButton("Yarışı başlat") { viewModel.onEvent(.startWordRace) }
+
+            case .running:
+                HStack {
+                    Text(race.timerText)
+                        .font(.system(size: 28, weight: .regular, design: .serif).monospacedDigit())
+                        .foregroundStyle(race.remainingSeconds <= 10 ? AppTheme.Colors.error : AppTheme.textPrimary)
+                    Spacer()
+                    Text("\(race.correctCount) doğru · \(race.wrongCount) yanlış")
+                        .font(AppTheme.Typography.meta)
+                        .foregroundStyle(AppTheme.textSecondary)
+                }
+                ProgressView(value: Double(race.remainingSeconds), total: Double(WordRaceUseCase.durationSeconds))
+                    .tint(AppTheme.Colors.primary500)
+                if let question = race.question {
+                    Text(question.headword)
+                        .font(.system(size: 32, weight: .regular, design: .serif))
+                        .foregroundStyle(AppTheme.textPrimary)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .padding(.vertical, 8)
+                    ForEach(Array(question.options.enumerated()), id: \.element) { index, option in
+                        QuestionOptionTile(
+                            optionLetter: ["A", "B", "C", "D", "E"][index],
+                            optionText: option,
+                            action: { viewModel.onEvent(.selectWordRaceOption(option)) }
+                        )
+                    }
+                }
+                Button("Bitir") { viewModel.onEvent(.stopWordRace) }
+                    .font(AppTheme.Typography.caption)
+                    .foregroundStyle(AppTheme.textSecondary)
+                    .frame(maxWidth: .infinity)
+
+            case .finished:
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(race.isNewBest ? "Yeni rekor" : "Süre doldu")
+                        .font(AppTheme.Typography.caption)
+                        .foregroundStyle(AppTheme.textSecondary)
+                    Text("\(race.correctCount) doğru")
+                        .font(.system(size: 36, weight: .regular, design: .serif).monospacedDigit())
+                        .foregroundStyle(AppTheme.textPrimary)
+                    if let result = race.result {
+                        Text(result.summaryTr)
+                            .font(AppTheme.Typography.meta)
+                            .foregroundStyle(AppTheme.textSecondary)
+                    }
+                    if !race.missedHeadwords.isEmpty {
+                        Text("Tekrar et: " + race.missedHeadwords.joined(separator: " · "))
+                            .font(AppTheme.Typography.bodyMedium)
+                            .foregroundStyle(AppTheme.textPrimary)
+                            .padding(.top, 4)
+                    }
+                }
+                raceButton("Tekrar yarış") { viewModel.onEvent(.startWordRace) }
+            }
+        }
+        .padding(20)
+        .background(AppTheme.Colors.surface)
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(AppTheme.borderSubtle, lineWidth: 1))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+    }
+
+    private func raceButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(AppTheme.Typography.bodyLarge)
+                .frame(maxWidth: .infinity)
+                .frame(height: 48)
+                .background(AppTheme.Colors.primary500)
+                .foregroundStyle(AppTheme.Colors.textOnPrimary)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+        }
+        .buttonStyle(.plain)
+    }
+
     private func headerSection(state: Vocab3DViewState) -> some View {
         ScreenHeader(
             title: "Kelime",
-            subtitle: "Anlam, edat ve eş anlamın üçü de doğrulanmadan kelime öğrenilmiş sayılmaz",
+            subtitle: "Anlam, edat ve eş anlam birlikte",
             scoreText: state.formattedCurrentScore
         )
     }

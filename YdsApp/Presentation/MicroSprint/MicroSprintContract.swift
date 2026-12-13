@@ -145,7 +145,7 @@ public struct MicroSprintViewState: Equatable, Sendable {
                 return "⇉ Yön doğru (\(left.symbol) ↔ \(right.symbol)): paralel ya da neden-sonuç bağlacı ara (because, since, moreover, due to)"
             }
         } else {
-            return "Seçtiğin yön (\(left.symbol) ↔ \(right.symbol)) cümledeki ipuçlarıyla uyuşmuyor. Aşağıdaki ipuçlarına bakıp tekrar dene."
+            return "Yön tutmuyor. İpuçlarına bakıp tekrar dene"
         }
     }
 

@@ -49,7 +49,7 @@ public struct MistakeVaultScreen: View {
             )
         ) {
             StrategicPaywallSheetView(
-                reasonMessageTr: "Hata Kumbarasındaki tüm sınav tuzaklarını (trapReason) ve 5 saniyelik şık eleme kurallarını (winningRule) bulanıklık olmadan açmak için YÖKDİL Pro'ya geç.",
+                reasonMessageTr: "Tuzak ve kural açıklamalarının tamamı Pro'da.",
                 currentScoreText: state.formattedCurrentScore,
                 targetScoreText: state.formattedTargetScore,
                 selectedTier: .proAnnual,
@@ -69,7 +69,7 @@ public struct MistakeVaultScreen: View {
     private func headerSection(state: MistakeVaultViewState) -> some View {
         ScreenHeader(
             title: "Hata kumbarası",
-            subtitle: "Yanlış yaptığın ya da boş bıraktığın sorular tuzak etiketiyle burada; tekrar çözünce puanı geri alırsın",
+            subtitle: "Tekrar çöz, puanı geri al",
             scoreText: state.formattedCurrentScore
         )
     }
@@ -402,7 +402,7 @@ public struct MistakeVaultScreen: View {
             Text("Bu filtrede açık hata yok")
                 .font(.headline.weight(.medium))
                 .foregroundStyle(AppTheme.textPrimary)
-            Text("Mikro-sprint, check-in ve denemede yanlış yaptığın ya da boş bıraktığın sorular buraya eklenir")
+            Text("Yanlış ya da boş bıraktığın sorular buraya düşer")
                 .font(.caption)
                 .foregroundStyle(AppTheme.textSecondary)
                 .multilineTextAlignment(.center)

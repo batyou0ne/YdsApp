@@ -124,12 +124,12 @@ public struct WeeklyCheckInScreen: View {
                     ruleRow(
                         icon: "list.number",
                         title: "15 soru",
-                        subtitle: "YÖKDİL soru dağılımıyla orantılı: kelime, edat, bağlaç, zaman, çeviri, cümle tamamlama, cloze ve paragraf"
+                        subtitle: "Gerçek sınavın soru tipi dağılımıyla"
                     )
                     ruleRow(
                         icon: "timer",
                         title: "Toplam 20 dakika",
-                        subtitle: "Soru başına yaklaşık 80 saniye. Sorular arasında gezebilir, cevabını değiştirebilir ya da boş bırakabilirsin"
+                        subtitle: "Soru başına 80 saniye. Geri dönebilir, boş bırakabilirsin"
                     )
                     ruleRow(
                         icon: "eye.slash",
@@ -143,6 +143,7 @@ public struct WeeklyCheckInScreen: View {
                     )
                 }
                 .padding(20)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .background(AppTheme.Colors.surface)
                 .overlay(RoundedRectangle(cornerRadius: AppTheme.Radius.card).stroke(AppTheme.borderSubtle, lineWidth: 1))
                 .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.card))
@@ -568,7 +569,7 @@ public struct WeeklyCheckInScreen: View {
                             .font(AppTheme.Typography.titleMedium)
                             .foregroundStyle(AppTheme.Colors.neutral900)
 
-                        Text("Yanlış veya boş bıraktığın sorular Hata Kumbarana kaydedildi. Sınav tuzaklarını ve kazanım kurallarını tek dokunuşla incele.")
+                        Text("Yanlış ve boş soruların Hata kumbarasına eklendi")
                             .font(AppTheme.Typography.caption)
                             .foregroundStyle(AppTheme.Colors.neutral500)
 

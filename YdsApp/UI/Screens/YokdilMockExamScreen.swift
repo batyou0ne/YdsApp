@@ -79,7 +79,7 @@ public struct YokdilMockExamScreen: View {
                     Text("YÖKDİL deneme sınavı")
                         .font(AppTheme.Typography.display)
                         .foregroundStyle(AppTheme.Colors.neutral900)
-                    Text("\(state.track.titleTr) kitapçığı · gerçek bölüm sırası · yanlış doğruyu götürmez")
+                    Text("\(state.track.titleTr) · gerçek bölüm sırası")
                         .font(AppTheme.Typography.bodyMedium)
                         .foregroundStyle(AppTheme.Colors.neutral500)
                     if let last = state.lastAttemptScore {
@@ -107,7 +107,7 @@ public struct YokdilMockExamScreen: View {
                         if state.isLoading {
                             ProgressView().tint(.white)
                         }
-                        Text(state.isSelectedFormatLocked ? "Pro ile Başlat" : "Denemeyi Başlat")
+                        Text(state.isSelectedFormatLocked ? "Pro ile Başlat" : "Denemeyi başlat")
                             .font(AppTheme.Typography.bodyLarge.weight(.medium))
                         Image(systemName: state.isSelectedFormatLocked ? "lock" : "play.fill")
                     }
@@ -296,7 +296,7 @@ public struct YokdilMockExamScreen: View {
                 .font(.system(size: 15))
                 .foregroundStyle(AppTheme.textMuted)
             VStack(alignment: .leading, spacing: 4) {
-                Text("\(section.titleTr) · gerçek sınavda ~\(section.recommendedMinutes) dk")
+                Text("Gerçek sınavda bu bölüme ~\(section.recommendedMinutes) dk")
                     .font(AppTheme.Typography.label.weight(.medium))
                     .foregroundStyle(AppTheme.Colors.neutral900)
                 Text(section.strategyTipTr)
@@ -369,7 +369,7 @@ public struct YokdilMockExamScreen: View {
                 Text("Soru haritası")
                     .font(AppTheme.Typography.titleMedium)
                 if state.blankCount > 0 {
-                    Text("\(state.blankCount) boş soru var. YÖKDİL'de yanlış doğruyu götürmez; bitirmeden önce hepsini işaretle.")
+                    Text("\(state.blankCount) boş soru var. Yanlış doğruyu götürmez, hepsini işaretle")
                         .font(AppTheme.Typography.caption)
                         .foregroundStyle(AppTheme.Colors.error)
                 }
@@ -449,20 +449,18 @@ public struct YokdilMockExamScreen: View {
                 VStack(alignment: .leading, spacing: AppTheme.Spacing.lg) {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Tahmini YÖKDİL puanı")
-                            .font(.system(size: 11, weight: .medium))
-                            .foregroundStyle(AppTheme.Colors.primary700)
+                            .font(AppTheme.Typography.caption)
+                            .foregroundStyle(AppTheme.textSecondary)
                         Text(String(format: "%.2f", result.projectedScore))
                             .font(.system(size: 56, weight: .regular, design: .serif).monospacedDigit())
                             .foregroundStyle(AppTheme.Colors.neutral900)
                         Text(String(format: "Hedef %.2f · gerçek sınavda ~%d/80 doğru", result.targetScore, result.projectedCorrectOutOf80))
                             .font(AppTheme.Typography.bodyMedium)
                             .foregroundStyle(AppTheme.Colors.neutral500)
-                        HStack(spacing: AppTheme.Spacing.md) {
-                            statPill("Doğru", result.correctCount, AppTheme.Colors.success)
-                            statPill("Yanlış", result.wrongCount, AppTheme.Colors.error)
-                            statPill("Boş", result.blankCount, AppTheme.Colors.neutral500)
-                        }
-                        .padding(.top, 6)
+                        Text("\(result.correctCount) doğru · \(result.wrongCount) yanlış · \(result.blankCount) boş")
+                            .font(AppTheme.Typography.meta)
+                            .foregroundStyle(AppTheme.textSecondary)
+                            .padding(.top, 4)
                     }
 
                     if let trend = state.trend, trend.attemptCount >= 2 {
@@ -471,9 +469,11 @@ public struct YokdilMockExamScreen: View {
 
                     Text(result.recommendationTr)
                         .font(AppTheme.Typography.bodyMedium)
-                        .foregroundStyle(AppTheme.Colors.neutral700)
+                        .foregroundStyle(AppTheme.Colors.neutral900)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(AppTheme.Spacing.base)
-                        .background(result.isTargetReached ? AppTheme.Colors.muted : AppTheme.Colors.warning.opacity(0.14))
+                        .background(AppTheme.Colors.surface)
+                        .overlay(RoundedRectangle(cornerRadius: AppTheme.Radius.chip).stroke(AppTheme.borderSubtle, lineWidth: 1))
                         .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.chip))
 
                     VStack(alignment: .leading, spacing: AppTheme.Spacing.md) {
@@ -511,17 +511,6 @@ public struct YokdilMockExamScreen: View {
         }
     }
 
-    private func statPill(_ title: String, _ value: Int, _ color: Color) -> some View {
-        HStack(spacing: 4) {
-            Text("\(value)").font(AppTheme.Typography.label.weight(.medium))
-            Text(title).font(AppTheme.Typography.caption)
-        }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 6)
-        .background(color.opacity(0.14))
-        .foregroundStyle(color)
-        .clipShape(Capsule())
-    }
 
     private func sectionRow(_ section: YokdilSectionResult, isWeakest: Bool) -> some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -530,13 +519,9 @@ public struct YokdilMockExamScreen: View {
                     .font(AppTheme.Typography.label.weight(.medium))
                     .foregroundStyle(AppTheme.Colors.neutral900)
                 if isWeakest {
-                    Text("Öncelik")
-                        .font(.system(size: 9, weight: .medium))
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(AppTheme.Colors.error.opacity(0.16))
+                    Text("öncelik")
+                        .font(AppTheme.Typography.meta)
                         .foregroundStyle(AppTheme.Colors.error)
-                        .clipShape(Capsule())
                 }
                 Spacer()
                 Text(String(format: "%.2f / %.2f", section.projectedPoints, section.examMaxPoints))
