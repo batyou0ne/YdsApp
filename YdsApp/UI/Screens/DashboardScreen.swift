@@ -13,55 +13,61 @@ public struct DashboardScreen: View {
     public var body: some View {
         let state = viewModel.state
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
+            VStack(alignment: .leading, spacing: 16) {
                 topStatusHeader(state: state)
+                    .padding(.bottom, 4)
 
                 if let banner = state.workoutCompletionBannerTr {
-                    HStack(spacing: 10) {
-                        Image(systemName: "sparkles")
-                            .foregroundStyle(AppTheme.emeraldSuccess)
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Image(systemName: "checkmark.circle")
+                            .font(.system(size: 15))
+                            .foregroundStyle(AppTheme.Colors.success)
                         Text(banner)
-                            .font(.caption.weight(.bold))
+                            .font(AppTheme.Typography.bodyMedium)
                             .foregroundStyle(AppTheme.textPrimary)
-                        Spacer()
+                            .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 0)
                     }
                     .padding(12)
-                    .background(AppTheme.emeraldSuccess.opacity(0.18))
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .background(AppTheme.Colors.success.opacity(0.08))
+                    .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.chip))
                 }
 
-                // 1. Canlı Puan Tahmin İbresi
+                // 1. Tahmini puan göstergesi (ekranın tek zengin öğesi)
                 ScoreGaugeView(
+                    headerText: "\(state.profile.targetExam.displayName) · \(state.profile.academicTrack.shortTitleTr)",
+                    streakDays: state.profile.streakDays,
                     currentScoreText: state.formattedCurrentScore,
-                    trajectoryText: state.scoreTrajectorySummaryTr,
+                    todayDeltaText: state.formattedTodayDelta,
+                    isTodayPositive: state.profile.todayEarnedScoreDelta > 0,
+                    sinceBaselineText: state.sinceBaselineDeltaTr,
                     targetScoreText: state.formattedTargetScore,
                     neededScoreText: state.formattedNeededScore,
-                    todayDeltaText: state.formattedTodayDelta,
-                    examTitle: state.profile.targetExam.displayName,
-                    trackTitle: state.profile.academicTrack.shortTitleTr,
-                    daysRemaining: state.daysRemainingUntilExam,
-                    streakDays: state.profile.streakDays,
-                    gaugeFraction: state.gaugeProgressFraction
+                    gaugeFraction: state.gaugeProgressFraction,
+                    targetFraction: state.gaugeTargetFraction
                 )
 
-                // 2. e-YÖKDİL Geri Sayım + Deneme Kartı
+                // 2. e-YÖKDİL geri sayım + deneme
                 yokdilMockExamCard(state: state)
 
-                // 3. Haftalık Check-In Kartı
+                // 3. Haftalık check-in
                 weeklyCheckInCard(state: state)
 
-                // 3. Akademik Alan Filtre Çubuğu (Sağlık / Fen / Sosyal / Genel)
+                // 4. Alan seçimi
                 academicTrackFilterBar(state: state)
+                    .padding(.top, 8)
 
-                // 4. Günün 15 Dakikalık Reçetesi (14 Adım + %50 Freemium Kilidi)
+                // 5. Günün planı
                 dailyPrescriptionCard(state: state)
 
-                // 5. Soru Tipi Karnesi (80 Soruluk YÖKDİL Ağırlıklı)
+                // 6. Soru tipi karnesi
                 ScoreReportCardView(reportCard: state.reportCard)
             }
-            .padding(18)
+            .padding(.horizontal, AppTheme.Spacing.screenPadding)
+            .padding(.top, 8)
+            .padding(.bottom, 24)
         }
-        .background(AppTheme.backgroundDark.ignoresSafeArea())
+        .background(AppTheme.Colors.appBackground.ignoresSafeArea())
         .onAppear {
             viewModel.onEvent(.onAppear)
         }
@@ -104,315 +110,317 @@ public struct DashboardScreen: View {
     }
 
     private func topStatusHeader(state: DashboardViewState) -> some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("YÖKDİL Strateji Merkezi")
-                    .font(.title3.weight(.heavy))
+        HStack(alignment: .center, spacing: 12) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Pano")
+                    .font(AppTheme.Typography.display)
                     .foregroundStyle(AppTheme.textPrimary)
                 Text(state.freeTierGatingSubtitleTr)
-                    .font(.caption)
-                    .foregroundStyle(state.profile.subscriptionTier.isPro ? AppTheme.emeraldSuccess : AppTheme.amberMainVerb)
+                    .font(AppTheme.Typography.caption)
+                    .foregroundStyle(AppTheme.textSecondary)
             }
 
-            Spacer()
+            Spacer(minLength: 8)
 
             if !state.profile.subscriptionTier.isPro {
                 Button {
-                    viewModel.onEvent(.openPaywall(reasonTr: "Günlük 14 adımlık reçetenin tamamını, sınırsız Cümle Röntgenini ve Çeldirici Koçunu açmak için Pro'ya geç."))
+                    viewModel.onEvent(.openPaywall(reasonTr: "Günlük planın 14 adımının tamamı, sınırsız Cümle Röntgeni ve Çeldirici Koçu Pro'da."))
                 } label: {
-                    HStack(spacing: 4) {
-                        Image(systemName: "crown.fill")
-                        Text("PRO")
-                    }
-                    .font(.caption.weight(.heavy))
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .background(AppTheme.proCrownGradient)
-                    .foregroundStyle(Color.white)
-                    .clipShape(Capsule())
+                    Text("Pro'ya geç")
+                        .font(AppTheme.Typography.label)
+                        .foregroundStyle(AppTheme.textPrimary)
+                        .padding(.horizontal, 12)
+                        .frame(height: 32)
+                        .background(AppTheme.Colors.surface)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 8)
+                                .stroke(AppTheme.borderSubtle, lineWidth: 1)
+                        )
+                        .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
-                .buttonStyle(.plain)
+                .bouncyPressEffect()
             }
 
             Button {
                 viewModel.onEvent(.restartOnboardingDiagnostic)
             } label: {
                 Image(systemName: "stethoscope")
-                    .font(.subheadline.weight(.bold))
-                    .padding(8)
-                    .background(AppTheme.surfaceCard)
-                    .foregroundStyle(AppTheme.cyanMainSubject)
-                    .clipShape(Circle())
+                    .font(.system(size: 16))
+                    .foregroundStyle(AppTheme.textSecondary)
+                    .frame(width: 32, height: 32)
+                    .background(AppTheme.Colors.surface)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 8)
+                            .stroke(AppTheme.borderSubtle, lineWidth: 1)
+                    )
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
             }
-            .buttonStyle(.plain)
-            .help("5 Soruluk Seviye Tespitini Yeniden Çalıştır")
+            .bouncyPressEffect()
+            .accessibilityLabel("Seviye tespitini yeniden yap")
         }
     }
 
     private func academicTrackFilterBar(state: DashboardViewState) -> some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 10) {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Alan kitapçığı")
+                .font(AppTheme.Typography.caption)
+                .foregroundStyle(AppTheme.textSecondary)
+            HStack(spacing: 4) {
                 ForEach(AcademicTrack.yokdilTracks, id: \.self) { track in
                     let isSelected = state.profile.academicTrack == track
+                    let isLocked = !isSelected && !state.profile.subscriptionTier.isPro
                     Button {
                         viewModel.onEvent(.selectAcademicTrackFilter(track))
                     } label: {
-                        HStack(spacing: 6) {
-                            Image(systemName: track.iconSystemName)
-                            Text(track.titleTr)
-                                .font(.caption.weight(.bold))
-                            if !isSelected && !state.profile.subscriptionTier.isPro {
-                                Image(systemName: "lock.fill")
-                                    .font(.caption2)
+                        HStack(spacing: 4) {
+                            Text(track.shortTitleTr)
+                                .font(AppTheme.Typography.label)
+                            if isLocked {
+                                Image(systemName: "lock")
+                                    .font(.system(size: 11))
                             }
                         }
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .background(isSelected ? AppTheme.cyanMainSubject.opacity(0.22) : AppTheme.surfaceCard)
-                        .foregroundStyle(isSelected ? AppTheme.cyanMainSubject : AppTheme.textSecondary)
-                        .overlay(
-                            Capsule()
-                                .stroke(isSelected ? AppTheme.cyanMainSubject : AppTheme.borderSubtle, lineWidth: 1)
+                        .foregroundStyle(isSelected ? AppTheme.textPrimary : AppTheme.textSecondary)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 32)
+                        .background(
+                            RoundedRectangle(cornerRadius: 8)
+                                .fill(isSelected ? AppTheme.Colors.surface : Color.clear)
                         )
-                        .clipShape(Capsule())
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 8)
+                                .stroke(isSelected ? AppTheme.borderSubtle : Color.clear, lineWidth: 1)
+                        )
                     }
                     .buttonStyle(.plain)
+                    .accessibilityAddTraits(isSelected ? .isSelected : [])
                 }
             }
+            .padding(4)
+            .background(AppTheme.Colors.muted)
+            .clipShape(RoundedRectangle(cornerRadius: 12))
         }
     }
 
     private func dailyPrescriptionCard(state: DashboardViewState) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 6) {
-                        Image(systemName: "bolt.heart.fill")
-                            .foregroundStyle(AppTheme.emeraldSuccess)
-                        Text("Günün 15 Dakikalık Reçetesi")
-                            .font(.headline.weight(.bold))
-                            .foregroundStyle(AppTheme.textPrimary)
-                    }
-                    Text("5x 3B Kelime • 2x Cümle Röntgeni • 5x Mikro-Sprint • 2x Hata Kumbarası")
-                        .font(.caption2)
+                    Text("Günün 15 dakikalık planı")
+                        .font(AppTheme.Typography.titleMedium)
+                        .foregroundStyle(AppTheme.textPrimary)
+                    Text("5 kelime · 2 cümle röntgeni · 5 mikro-sprint · 2 hata tekrarı")
+                        .font(AppTheme.Typography.caption)
                         .foregroundStyle(AppTheme.textSecondary)
                 }
-
-                Spacer()
-
+                Spacer(minLength: 8)
                 Text("\(state.dailyPrescription.completedStepsCount)/\(state.dailyPrescription.totalStepsCount)")
-                    .font(.subheadline.weight(.heavy))
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 4)
-                    .background(AppTheme.surfaceElevated)
-                    .foregroundStyle(AppTheme.emeraldSuccess)
-                    .clipShape(Capsule())
+                    .font(AppTheme.Typography.meta)
+                    .foregroundStyle(AppTheme.textMuted)
             }
 
-            ProgressView(value: state.dailyPrescription.progressFraction)
-                .tint(AppTheme.emeraldSuccess)
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(AppTheme.Colors.muted)
+                    Capsule()
+                        .fill(AppTheme.Colors.primary500)
+                        .frame(width: geo.size.width * state.dailyPrescription.progressFraction)
+                }
+            }
+            .frame(height: 4)
 
             Button {
                 viewModel.onEvent(.startNextPrescriptionStep)
             } label: {
-                HStack {
-                    Image(systemName: "play.fill")
-                    Text(state.prescriptionButtonTitleTr)
-                        .font(.subheadline.weight(.bold))
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
-                .background(AppTheme.primaryActionGradient)
-                .foregroundStyle(Color.white)
-                .clipShape(RoundedRectangle(cornerRadius: 14))
+                Text(state.prescriptionButtonTitleTr)
+                    .font(AppTheme.Typography.bodyLarge)
+                    .foregroundStyle(AppTheme.Colors.textOnPrimary)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 48)
+                    .background(AppTheme.Colors.primary500)
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
             }
-            .buttonStyle(.plain)
+            .bouncyPressEffect()
 
-            VStack(spacing: 8) {
-                ForEach(state.dailyPrescription.steps) { step in
+            VStack(spacing: 0) {
+                ForEach(Array(state.dailyPrescription.steps.enumerated()), id: \.element.id) { index, step in
+                    if index > 0 {
+                        Rectangle().fill(AppTheme.borderSubtle).frame(height: 1).padding(.leading, 40)
+                    }
                     Button {
                         viewModel.onEvent(.tapPrescriptionStep(step))
                     } label: {
-                        HStack(spacing: 12) {
-                            ZStack {
-                                Circle()
-                                    .fill(
-                                        step.isCompleted
-                                            ? AppTheme.emeraldSuccess.opacity(0.22)
-                                            : (step.isLockedForFreeTier ? AppTheme.amberMainVerb.opacity(0.18) : AppTheme.surfaceElevated)
-                                    )
-                                    .frame(width: 32, height: 32)
-
-                                if step.isCompleted {
-                                    Image(systemName: "checkmark")
-                                        .font(.caption.weight(.heavy))
-                                        .foregroundStyle(AppTheme.emeraldSuccess)
-                                } else if step.isLockedForFreeTier {
-                                    Image(systemName: "lock.fill")
-                                        .font(.caption)
-                                        .foregroundStyle(AppTheme.amberMainVerb)
-                                } else {
-                                    Text("\(step.stepIndex)")
-                                        .font(.caption.weight(.bold))
-                                        .foregroundStyle(AppTheme.textPrimary)
-                                }
-                            }
-
-                            VStack(alignment: .leading, spacing: 2) {
-                                HStack(spacing: 6) {
-                                    Text(step.stepType.badgeTitleTr)
-                                        .font(.system(size: 9, weight: .heavy))
-                                        .foregroundStyle(AppTheme.cyanMainSubject)
-                                    if step.isLockedForFreeTier {
-                                        Text("PRO (%50 SINIRI)")
-                                            .font(.system(size: 9, weight: .heavy))
-                                            .foregroundStyle(AppTheme.amberMainVerb)
-                                    }
-                                }
-                                Text(step.titleTr)
-                                    .font(.caption.weight(.bold))
-                                    .foregroundStyle(step.isLockedForFreeTier ? AppTheme.textSecondary : AppTheme.textPrimary)
-                                    .lineLimit(1)
-                                Text(step.subtitleTr)
-                                    .font(.caption2)
-                                    .foregroundStyle(AppTheme.textSecondary)
-                                    .lineLimit(1)
-                            }
-
-                            Spacer()
-
-                            Text(String(format: "+%.2fp", step.estimatedScoreImpact))
-                                .font(.caption2.weight(.bold))
-                                .foregroundStyle(AppTheme.emeraldSuccess)
-                        }
-                        .padding(10)
-                        .background(AppTheme.backgroundDark.opacity(0.55))
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                        prescriptionRow(step)
                     }
                     .buttonStyle(.plain)
                 }
             }
         }
-        .padding(18)
+        .padding(20)
         .background(AppTheme.surfaceCard)
         .overlay(
-            RoundedRectangle(cornerRadius: 20)
+            RoundedRectangle(cornerRadius: AppTheme.Radius.card)
                 .stroke(AppTheme.borderSubtle, lineWidth: 1)
         )
-        .clipShape(RoundedRectangle(cornerRadius: 20))
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.card))
+    }
+
+    private func prescriptionRow(_ step: DailyPrescriptionStep) -> some View {
+        HStack(spacing: 12) {
+            AnswerBubble(number: step.stepIndex, isMarked: step.isCompleted, isLocked: step.isLockedForFreeTier)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(step.titleTr)
+                    .font(AppTheme.Typography.bodyMedium.weight(.medium))
+                    .foregroundStyle(step.isLockedForFreeTier ? AppTheme.textMuted : AppTheme.textPrimary)
+                    .lineLimit(1)
+                Text(step.subtitleTr)
+                    .font(AppTheme.Typography.caption)
+                    .foregroundStyle(AppTheme.textSecondary)
+                    .lineLimit(1)
+            }
+
+            Spacer(minLength: 8)
+
+            if step.isLockedForFreeTier {
+                Text("Pro")
+                    .font(AppTheme.Typography.meta)
+                    .foregroundStyle(AppTheme.textMuted)
+            } else {
+                Text(String(format: "+%.2f", step.estimatedScoreImpact))
+                    .font(AppTheme.Typography.meta)
+                    .foregroundStyle(step.isCompleted ? AppTheme.Colors.success : AppTheme.textMuted)
+            }
+        }
+        .padding(.vertical, 10)
+        .contentShape(Rectangle())
     }
 
     private func yokdilMockExamCard(state: DashboardViewState) -> some View {
         Button {
             viewModel.onEvent(.openMockExam)
         } label: {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack(alignment: .firstTextBaseline) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(state.examSessionTitleTr)
-                            .font(AppTheme.Typography.caption.weight(.semibold))
-                            .foregroundStyle(AppTheme.Colors.neutral500)
-                        Text("\(state.daysRemainingUntilExam) gün kaldı")
-                            .font(AppTheme.Typography.titleLarge)
-                            .foregroundStyle(AppTheme.Colors.neutral900)
+            VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(state.examSessionTitleTr)
+                        .font(AppTheme.Typography.caption)
+                        .foregroundStyle(AppTheme.textSecondary)
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text("\(state.daysRemainingUntilExam) gün")
+                            .font(.system(size: 28, weight: .regular, design: .serif).monospacedDigit())
+                            .foregroundStyle(AppTheme.textPrimary)
+                        Text("kaldı")
+                            .font(AppTheme.Typography.bodyMedium)
+                            .foregroundStyle(AppTheme.textSecondary)
                     }
-                    Spacer()
                     if let gain = state.requiredDailyGainTr {
-                        Text(gain)
-                            .font(.system(size: 11, weight: .heavy))
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 4)
-                            .background(AppTheme.Colors.primary100)
-                            .foregroundStyle(AppTheme.Colors.primary700)
-                            .clipShape(Capsule())
+                        Text("Hedef için günde \(gain)")
+                            .font(AppTheme.Typography.caption)
+                            .foregroundStyle(AppTheme.textSecondary)
                     }
                 }
+
+                Rectangle().fill(AppTheme.borderSubtle).frame(height: 1)
+
                 HStack(spacing: 10) {
-                    Image(systemName: "doc.text.fill")
-                        .foregroundStyle(AppTheme.Colors.primary700)
+                    Image(systemName: "doc.text")
+                        .font(.system(size: 16))
+                        .foregroundStyle(AppTheme.textMuted)
+                        .frame(width: 20)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("YÖKDİL Deneme Sınavı")
-                            .font(AppTheme.Typography.bodyLarge.weight(.bold))
-                            .foregroundStyle(AppTheme.Colors.neutral900)
+                        Text("Deneme sınavı")
+                            .font(AppTheme.Typography.bodyMedium.weight(.medium))
+                            .foregroundStyle(AppTheme.textPrimary)
                         Text(state.mockExamSubtitleTr)
                             .font(AppTheme.Typography.caption)
-                            .foregroundStyle(AppTheme.Colors.neutral500)
+                            .foregroundStyle(AppTheme.textSecondary)
                     }
-                    Spacer()
+                    Spacer(minLength: 8)
                     Image(systemName: "chevron.right")
-                        .foregroundStyle(AppTheme.Colors.neutral300)
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(AppTheme.textMuted)
                 }
             }
-            .padding(16)
-            .background(AppTheme.Colors.surface)
+            .padding(20)
+            .background(AppTheme.surfaceCard)
+            .overlay(
+                RoundedRectangle(cornerRadius: AppTheme.Radius.card)
+                    .stroke(AppTheme.borderSubtle, lineWidth: 1)
+            )
             .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.card))
-            .shadow(color: Color.black.opacity(0.05), radius: 6, x: 0, y: 2)
         }
-        .buttonStyle(.plain)
+        .bouncyPressEffect()
     }
 
     private func weeklyCheckInCard(state: DashboardViewState) -> some View {
         Button {
             viewModel.onEvent(.openWeeklyCheckIn)
         } label: {
-            HStack(spacing: 14) {
-                ZStack {
-                    Circle()
-                        .fill(state.checkInEligibility.isEligible ? AppTheme.Colors.primary100 : AppTheme.Colors.muted)
-                        .frame(width: 48, height: 48)
+            HStack(spacing: 10) {
+                Image(systemName: "calendar")
+                    .font(.system(size: 16))
+                    .foregroundStyle(AppTheme.textMuted)
+                    .frame(width: 20)
 
-                    Image(systemName: "calendar.badge.checkmark")
-                        .font(.system(size: 20, weight: .bold))
-                        .foregroundStyle(state.checkInEligibility.isEligible ? AppTheme.Colors.primary700 : AppTheme.Colors.neutral500)
-                }
-
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 6) {
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text(state.checkInCardTitleTr)
-                            .font(AppTheme.Typography.bodyLarge)
-                            .fontWeight(.bold)
-                            .foregroundStyle(AppTheme.Colors.neutral900)
-
-                        Text(state.checkInEligibility.badgeTextTr)
-                            .font(.system(size: 9, weight: .heavy))
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(
-                                state.checkInEligibility.isEligible
-                                    ? AppTheme.Colors.success.opacity(0.16)
-                                    : AppTheme.Colors.warning.opacity(0.16)
-                            )
-                            .foregroundStyle(
-                                state.checkInEligibility.isEligible ? AppTheme.Colors.success : AppTheme.Colors.warning
-                            )
-                            .clipShape(Capsule())
+                            .font(AppTheme.Typography.bodyMedium.weight(.medium))
+                            .foregroundStyle(AppTheme.textPrimary)
+                        Text(state.checkInStatusTr)
+                            .font(AppTheme.Typography.caption.weight(.medium))
+                            .foregroundStyle(state.checkInEligibility.isEligible ? AppTheme.Colors.primary700 : AppTheme.textMuted)
                     }
-
                     Text(state.checkInCardSubtitleTr)
                         .font(AppTheme.Typography.caption)
-                        .foregroundStyle(AppTheme.Colors.neutral500)
-
+                        .foregroundStyle(AppTheme.textSecondary)
                     Text(state.lastCheckInScoreDisplayTr)
-                        .font(AppTheme.Typography.caption)
-                        .fontWeight(.semibold)
-                        .foregroundStyle(AppTheme.Colors.primary700)
+                        .font(AppTheme.Typography.meta)
+                        .foregroundStyle(AppTheme.textMuted)
                 }
 
-                Spacer()
+                Spacer(minLength: 8)
 
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(AppTheme.Colors.neutral500)
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(AppTheme.textMuted)
             }
-            .padding(16)
-            .background(AppTheme.Colors.surface)
+            .padding(20)
+            .background(AppTheme.surfaceCard)
             .overlay(
                 RoundedRectangle(cornerRadius: AppTheme.Radius.card)
                     .stroke(AppTheme.borderSubtle, lineWidth: 1)
             )
             .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.card))
-            .glowShadow(AppTheme.Shadows.card)
         }
-        .buttonStyle(.plain)
+        .bouncyPressEffect()
+    }
+}
+
+/// İmza detayı: optik formdaki cevap balonu. Boşken numaralı halka, tamamlanınca kurşun kalemle
+/// doldurulmuş gibi koyu daire. Kilitli adımda soluk kilit.
+struct AnswerBubble: View {
+    let number: Int
+    let isMarked: Bool
+    let isLocked: Bool
+
+    var body: some View {
+        ZStack {
+            Circle()
+                .fill(isMarked ? AppTheme.Colors.neutral900 : Color.clear)
+            Circle()
+                .stroke(isMarked ? AppTheme.Colors.neutral900 : AppTheme.Colors.neutral500.opacity(0.6), lineWidth: 1)
+            if isLocked && !isMarked {
+                Image(systemName: "lock")
+                    .font(.system(size: 10))
+                    .foregroundStyle(AppTheme.textMuted)
+            } else if !isMarked {
+                Text("\(number)")
+                    .font(.system(size: 11, weight: .medium, design: .monospaced))
+                    .foregroundStyle(AppTheme.textSecondary)
+            }
+        }
+        .frame(width: 28, height: 28)
+        .accessibilityLabel(isMarked ? "Adım \(number) tamamlandı" : "Adım \(number)")
     }
 }

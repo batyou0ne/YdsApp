@@ -43,11 +43,11 @@ public struct CategoryMasteryRecord: Identifiable, Codable, Equatable, Sendable 
     public var diagnosticNoteTr: String {
         let gainFormatted = String(format: "+%.2f", potentialScoreGain)
         if currentMasteryRatio >= 0.72 {
-            return "\(category.shortTitleTr) sorularında ustalaşmaya yakınsın, buradan \(gainFormatted) puan cepte!"
+            return "\(category.shortTitleTr) sorularında ustalaşmaya yakınsın; kalan \(gainFormatted) puan burada."
         } else if currentMasteryRatio >= 0.50 {
             return "\(category.shortTitleTr) refleksini hızlandırarak sınav puanına \(gainFormatted) puan ekleyebilirsin."
         } else {
-            return "En hızlı puan sıçraması alanı! \(category.shortTitleTr) tuzaklarını kapatmak sana \(gainFormatted) puan kazandırır."
+            return "En hızlı puan kazanacağın alan: \(category.shortTitleTr) tuzaklarını kapatmak \(gainFormatted) puan getirir."
         }
     }
 }
@@ -426,5 +426,12 @@ public struct MistakeVaultItem: Identifiable, Codable, Equatable, Sendable {
 
     public var estimatedScoreRecoveryPoints: Double {
         isResolved ? 0.0 : 0.25
+    }
+}
+
+public extension ScoreReportCard {
+    /// Karne satırları, kazanılabilecek puana göre büyükten küçüğe
+    var recordsRankedByPotentialGain: [CategoryMasteryRecord] {
+        categoryRecords.sorted { $0.potentialScoreGain > $1.potentialScoreGain }
     }
 }

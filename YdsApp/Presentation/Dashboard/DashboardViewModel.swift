@@ -273,7 +273,7 @@ public final class DashboardViewModel: ObservableObject {
         await refreshDashboardData()
         updateState(
             isPaywallPresented: false,
-            workoutCompletionBannerTr: "Tebrikler! \(tier.displayNameTr) aktif edildi. Tüm 14 adımlık reçete, Cümle Röntgeni ve Çeldirici Koçu kilitleri açıldı!"
+            workoutCompletionBannerTr: "\(tier.displayNameTr) etkin. Günlük planın 14 adımı, Cümle Röntgeni ve Çeldirici Koçu açık."
         )
     }
 
