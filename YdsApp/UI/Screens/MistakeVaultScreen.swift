@@ -22,7 +22,7 @@ public struct MistakeVaultScreen: View {
 
                 if let activeQuestion = state.activePracticeQuestion {
                     practiceReviewModalCard(state: state, question: activeQuestion)
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                        .riseTransition()
                 }
 
                 if state.filteredMistakes.isEmpty {

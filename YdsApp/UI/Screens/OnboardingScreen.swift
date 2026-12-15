@@ -13,6 +13,7 @@ public struct OnboardingScreen: View {
         VStack(spacing: 0) {
             headerBar(state: state)
 
+            Group {
             switch state.currentStep {
             case .step1ExamAndTrack:
                 step1ExamAndTrackView(state: state)
@@ -34,7 +35,11 @@ public struct OnboardingScreen: View {
                     onContinueFree: { viewModel.onEvent(.completeOnboardingWithSelectedTier(.free)) }
                 )
             }
+            }
+            .id(state.currentStep)
+            .riseTransition()
         }
+        .animation(AppTheme.standardAnimation, value: state.currentStep)
         .background(AppTheme.backgroundDark.ignoresSafeArea())
         .onAppear {
             viewModel.onEvent(.onAppear)
@@ -544,7 +549,7 @@ public struct OnboardingScreen: View {
                             RoundedRectangle(cornerRadius: AppTheme.Radius.chip)
                                 .stroke(state.lastAnswerWasCorrect == true ? AppTheme.Colors.primary500.opacity(0.3) : Color.clear, lineWidth: 1)
                         )
-                        .transition(.scale.combined(with: .opacity))
+                        .riseTransition()
                     }
 
                     // Distractor Coach Açıklaması
@@ -578,6 +583,7 @@ public struct OnboardingScreen: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(AppTheme.Colors.muted)
                         .clipShape(RoundedRectangle(cornerRadius: 16))
+                        .riseTransition()
 
                         Button {
                             viewModel.onEvent(.submitCurrentDiagnosticQuestion)
@@ -597,6 +603,7 @@ public struct OnboardingScreen: View {
                 }
             }
             .padding(20)
+            .animation(AppTheme.standardAnimation, value: state.isShowingInstantCoachFeedback)
         }
         .task(id: "\(state.currentQuestionIndex)-\(state.isCurrentQuestionAnswered)") {
             guard !state.isCurrentQuestionAnswered, !state.isPathChooserVisible else { return }

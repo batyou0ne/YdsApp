@@ -47,11 +47,11 @@ public struct SentenceXRayScreen: View {
 
                     if state.isXRayActive {
                         skeletonSummaryCard(item: item)
-                            .transition(.opacity.combined(with: .move(edge: .bottom)))
+                            .riseTransition()
 
                         if let selectedSegment = state.selectedSegment {
                             examLogicCoachingCard(segment: selectedSegment)
-                                .transition(.opacity.combined(with: .move(edge: .bottom)))
+                                .riseTransition()
                         }
                     }
 

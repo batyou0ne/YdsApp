@@ -341,6 +341,7 @@ public struct Vocab3DScreen: View {
                         .opacity(0.16)
                 )
                 .clipShape(RoundedRectangle(cornerRadius: 12))
+                .riseTransition()
             }
 
             if state.currentQuizState?.isAnswered == true {
@@ -372,6 +373,7 @@ public struct Vocab3DScreen: View {
                 .stroke(AppTheme.borderSubtle, lineWidth: 1)
         )
         .clipShape(RoundedRectangle(cornerRadius: 16))
+        .animation(AppTheme.standardAnimation, value: state.lastEvaluationFeedbackTr)
     }
 
     private func quizDimensionTabButton(
