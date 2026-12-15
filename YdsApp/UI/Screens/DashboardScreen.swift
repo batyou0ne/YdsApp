@@ -31,6 +31,7 @@ public struct DashboardScreen: View {
                     .padding(12)
                     .background(AppTheme.Colors.success.opacity(0.08))
                     .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.chip))
+                    .riseTransition()
                 }
 
                 // 1. Tahmini puan göstergesi (ekranın tek zengin öğesi)
@@ -66,6 +67,7 @@ public struct DashboardScreen: View {
             .padding(.horizontal, AppTheme.Spacing.screenPadding)
             .padding(.top, 8)
             .padding(.bottom, 24)
+            .animation(AppTheme.standardAnimation, value: state.workoutCompletionBannerTr)
         }
         .background(AppTheme.Colors.appBackground.ignoresSafeArea())
         .onAppear {

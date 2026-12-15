@@ -37,7 +37,7 @@ public struct MicroSprintScreen: View {
                     if state.isQuestionSubmitted {
                         if state.isCurrentAnswerCorrect, let correctOption = state.currentSelectedOption {
                             correctAnswerCelebrationCard(option: correctOption)
-                                .transition(.opacity.combined(with: .move(edge: .bottom)))
+                                .riseTransition()
                         } else if let wrongOption = state.activeDistractorCoachOption {
                             DistractorCoachSheetView(
                                 selectedWrongOption: wrongOption,
@@ -55,14 +55,14 @@ public struct MicroSprintScreen: View {
                                     viewModel.onEvent(.dismissDistractorCoachAndAdvance)
                                 }
                             )
-                            .transition(.opacity.combined(with: .move(edge: .bottom)))
+                            .riseTransition()
                         }
                     }
                 }
             }
             .padding(20)
             .animation(AppTheme.standardAnimation, value: state.isQuestionSubmitted)
-            .animation(.easeInOut(duration: 0.25), value: state.isStemBlurredExpectClues)
+            .animation(AppTheme.standardAnimation, value: state.isStemBlurredExpectClues)
         }
         .background(AppTheme.backgroundDark.ignoresSafeArea())
         .onAppear {

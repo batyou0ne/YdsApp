@@ -104,6 +104,7 @@ public struct ScoreGaugeView: View {
                 Text(currentScoreText)
                     .font(.system(size: 36, weight: .regular, design: .serif).monospacedDigit())
                     .foregroundStyle(AppTheme.textPrimary)
+                    .numericChange(currentScoreText)
                 Text(todayDeltaText)
                     .font(AppTheme.Typography.meta)
                     .foregroundStyle(isTodayPositive ? AppTheme.Colors.success : AppTheme.textMuted)

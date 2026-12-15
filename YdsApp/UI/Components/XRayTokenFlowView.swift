@@ -23,7 +23,7 @@ public struct XRayTokenFlowView: View {
         VStack(alignment: .leading, spacing: 16) {
             if isXRayActive {
                 roleLegendBar
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .riseTransition()
             }
 
             if isXRayActive {

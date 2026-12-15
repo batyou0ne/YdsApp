@@ -205,10 +205,43 @@ public extension View {
 }
 
 public struct BouncyPressButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     public init() {}
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.98 : 1.0)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1.0)
+            .opacity(configuration.isPressed && reduceMotion ? 0.85 : 1.0)
             .animation(AppTheme.quickAnimation, value: configuration.isPressed)
+    }
+}
+
+// MARK: - Hareket (tek eğri: AppTheme.standardAnimation / quickAnimation)
+
+public extension View {
+    /// Giriş/çıkış: opaklık + 8 pt yükselme. "Hareketi azalt" açıksa yalnızca opaklık.
+    func riseTransition() -> some View {
+        modifier(RiseTransitionModifier())
+    }
+
+    /// Sayı değişince rakamlar yerinde döner (puan, sayaç). "Hareketi azalt" açıksa anında değişir.
+    func numericChange<V: Equatable>(_ value: V) -> some View {
+        modifier(NumericChangeModifier(value: value))
+    }
+}
+
+private struct RiseTransitionModifier: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    func body(content: Content) -> some View {
+        content.transition(reduceMotion ? .opacity : .opacity.combined(with: .offset(y: 8)))
+    }
+}
+
+private struct NumericChangeModifier<V: Equatable>: ViewModifier {
+    let value: V
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    func body(content: Content) -> some View {
+        content
+            .contentTransition(reduceMotion ? .identity : .numericText())
+            .animation(reduceMotion ? nil : AppTheme.standardAnimation, value: value)
     }
 }

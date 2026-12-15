@@ -35,6 +35,7 @@ public struct ScreenHeader: View {
                 Text(scoreText)
                     .font(.system(size: 20, weight: .regular, design: .serif).monospacedDigit())
                     .foregroundStyle(AppTheme.textPrimary)
+                    .numericChange(scoreText)
                 Text(scoreNote ?? "tahmini puan")
                     .font(AppTheme.Typography.meta)
                     .foregroundStyle(AppTheme.textMuted)

@@ -48,6 +48,7 @@ public struct QuestionOptionTile: View {
             )
             .clipShape(RoundedRectangle(cornerRadius: 12))
             .contentShape(RoundedRectangle(cornerRadius: 12))
+            .animation(AppTheme.quickAnimation, value: tileState)
         }
         .bouncyPressEffect()
         .accessibilityLabel("\(optionLetter) şıkkı: \(optionText)")
